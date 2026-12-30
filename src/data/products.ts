@@ -17,6 +17,7 @@ export type ProductSlug =
   | "sound-tower"
   | "bespoke-4-door-flex-refrigerator"
   | "bespoke-french-door-refrigerator"
+  | "bespoke-washer-dryer"
   | "windfree-wall-mount-air-conditioner"
   | "galaxy-watch"
   | "galaxy-watch-ultra";
@@ -319,6 +320,30 @@ export const products: readonly Product[] = [
       "appliances",
       "demo",
     ],
+    priceLabel: PRICE_LABEL,
+  },
+  {
+    slug: "bespoke-washer-dryer",
+    name: "Bespoke Washer-Dryer",
+    categoryId: "home-appliances",
+    shortDescription:
+      "A front-load washer-dryer concept set into a warm, architectural laundry room.",
+    description:
+      "The Bespoke Washer-Dryer demo entry brings laundry care into the Electronics Villa catalog. Capacity, cycle specifications, and pricing are placeholders only.",
+    mediaKey: "bespoke-washer-dryer",
+    keywords: [
+      "samsung",
+      "bespoke",
+      "washer",
+      "dryer",
+      "washer dryer",
+      "laundry",
+      "washing machine",
+      "home appliance",
+      "appliances",
+      "demo",
+    ],
+    variants: DEMO_VARIANTS,
     priceLabel: PRICE_LABEL,
   },
   {

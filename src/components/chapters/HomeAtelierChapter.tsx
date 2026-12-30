@@ -56,7 +56,7 @@ export function HomeAtelierChapter() {
 
   const acSlot = productMedia["windfree-wall-mount-air-conditioner"];
   const fridgeFlex = productMedia["bespoke-4-door-flex-refrigerator"];
-  const fridgeFrench = productMedia["bespoke-french-door-refrigerator"];
+  const washerDryer = productMedia["bespoke-washer-dryer"];
 
   return (
     <section
@@ -87,8 +87,8 @@ export function HomeAtelierChapter() {
 
           <div className="lg:col-span-4 lg:col-start-9">
             <p className="text-base leading-relaxed text-stone-muted">
-              Climate systems and Bespoke kitchen appliances shown in honest,
-              quiet contrast — no dark showroom haze required.
+              Climate systems, laundry and Bespoke kitchen appliances shown in
+              honest, quiet contrast — no dark showroom haze required.
             </p>
             <a
               href="#products"
@@ -167,10 +167,10 @@ export function HomeAtelierChapter() {
                   data-atelier-parallax=""
                   className="relative h-full w-full"
                 >
-                  {mediaUrl(fridgeFrench) ? (
+                  {mediaUrl(washerDryer) ? (
                     <Image
-                      src={mediaUrl(fridgeFrench)!}
-                      alt={fridgeFrench.alt}
+                      src={mediaUrl(washerDryer)!}
+                      alt={washerDryer.alt}
                       fill
                       unoptimized
                       sizes="(min-width: 1024px) 30vw, 100vw"
@@ -181,10 +181,10 @@ export function HomeAtelierChapter() {
               </div>
               <div className="mt-3 border-b border-stone-line pb-3">
                 <h3 className="text-base font-semibold tracking-[-0.015em] text-stone-ink">
-                  Bespoke French Door Refrigerator
+                  Bespoke Washer-Dryer
                 </h3>
                 <p className="mt-1 font-mono text-[0.58rem] uppercase tracking-[0.18em] text-stone-muted">
-                  Kitchen · Price on request
+                  Laundry · Price on request
                 </p>
               </div>
             </div>

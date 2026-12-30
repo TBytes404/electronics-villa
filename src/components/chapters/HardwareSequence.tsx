@@ -10,15 +10,18 @@ import {
 } from "@/components/engine/GsapRegistry";
 import { useStorefront } from "@/components/storefront/StorefrontContext";
 import type { FilterId } from "@/data/categories";
-import { mediaUrl, productMedia, type ProductMediaKey } from "@/data/media";
+import {
+  hardwareSequenceMedia,
+  withBasePath,
+  type HardwareSequenceMediaKey,
+} from "@/data/media";
 
 interface SequenceStep {
   id: string;
   index: string;
+  name: string;
   eyebrow: string;
-  title: string;
-  description: string;
-  mediaKey: ProductMediaKey;
+  mediaKey: HardwareSequenceMediaKey;
   filterId: FilterId;
   ctaLabel: string;
   accent: string;
@@ -26,66 +29,50 @@ interface SequenceStep {
 
 const SEQUENCE_STEPS: readonly SequenceStep[] = [
   {
-    id: "seq-mobile",
+    id: "seq-galaxy-s26",
     index: "01",
+    name: "Galaxy S26 Series",
     eyebrow: "Smartphones",
-    title: "Built for the pocket.",
-    description:
-      "Flat titanium edges, crisp cameras, and everyday durability across the Galaxy S lineup.",
-    mediaKey: "galaxy-s-series",
+    mediaKey: "galaxy-s26-series",
     filterId: "smartphones",
     ctaLabel: "Browse Smartphones",
     accent: "#1B64F2",
   },
   {
-    id: "seq-foldable",
+    id: "seq-bespoke-ai",
     index: "02",
-    eyebrow: "Foldables",
-    title: "Hinge meets display.",
-    description:
-      "Compact Z Flip geometry that opens into a full screen when you need the room.",
-    mediaKey: "galaxy-z-flip",
-    filterId: "smartphones",
-    ctaLabel: "Browse Foldables",
-    accent: "#6D28D9",
-  },
-  {
-    id: "seq-laptop",
-    index: "03",
-    eyebrow: "Computing",
-    title: "Light enough to carry daily.",
-    description:
-      "Galaxy Book notebooks designed for clean desks, meetings, and travel without bulk.",
-    mediaKey: "galaxy-book-pro",
-    filterId: "laptops",
-    ctaLabel: "Browse Laptops",
+    name: "Bespoke AI",
+    eyebrow: "Home Appliances",
+    mediaKey: "bespoke-ai",
+    filterId: "home-appliances",
+    ctaLabel: "Browse Home Appliances",
     accent: "#1B64F2",
   },
   {
-    id: "seq-cinema",
-    index: "04",
+    id: "seq-samsung-vision-ai",
+    index: "03",
+    name: "Samsung Vision AI",
     eyebrow: "Televisions",
-    title: "Full wall cinema.",
-    description:
-      "Large-format Neo QLED and OLED screens paired with minimal bezels and room-filling sound.",
-    mediaKey: "neo-qled",
+    mediaKey: "samsung-vision-ai",
     filterId: "tvs",
     ctaLabel: "Browse Televisions",
     accent: "#6D28D9",
   },
 ];
 
+const SEQUENCE_TOTAL = String(SEQUENCE_STEPS.length).padStart(2, "0");
+
 /**
  * Chapter 02 — Full-bleed scroll-driven hardware sequence.
  *
  * - Desktop (>= 1024px): GSAP ScrollTrigger pinned theater with directional
- *   clip-path wipes, subtle photo zoom-out, and synchronized text beats.
+ *   clip-path wipes and synchronized action beats. Campaign artwork supplies
+ *   the headline, so the UI only overlays category and CTA controls.
  * - Tablet / Mobile (< 1024px): Non-pinned full-bleed vertical story plates
- *   with scrubbed scroll-linked parallax and zero scroll trapping.
+ *   using portrait artwork, with zero scroll trapping.
  */
 export function HardwareSequence() {
   const desktopRef = useRef<HTMLDivElement>(null);
-  const mobileRef = useRef<HTMLDivElement>(null);
   const { filterAndScroll } = useStorefront();
 
   useEffect(() => {
@@ -111,7 +98,7 @@ export function HardwareSequence() {
         "[data-seq-progress]",
       );
 
-      // Initial state: first panel & text visible; subsequent panels clipped right
+      // Initial state: first panel & action visible; subsequent panels clipped right
       panels.forEach((panel, i) => {
         gsap.set(panel, {
           clipPath: i === 0 ? "inset(0% 0% 0% 0%)" : "inset(0% 0% 0% 100%)",
@@ -121,9 +108,8 @@ export function HardwareSequence() {
       });
       texts.forEach((text, i) => {
         gsap.set(text, {
-          opacity: i === 0 ? 1 : 0,
+          autoAlpha: i === 0 ? 1 : 0,
           y: i === 0 ? 0 : 28,
-          pointerEvents: i === 0 ? "auto" : "none",
         });
       });
 
@@ -152,11 +138,10 @@ export function HardwareSequence() {
         tl.to(
           texts[i - 1],
           {
-            opacity: 0,
+            autoAlpha: 0,
             y: -24,
             duration: 0.35,
             ease: "power2.in",
-            pointerEvents: "none",
           },
           startAt + 0.15,
         )
@@ -173,11 +158,10 @@ export function HardwareSequence() {
           .to(
             texts[i],
             {
-              opacity: 1,
+              autoAlpha: 1,
               y: 0,
               duration: 0.42,
               ease: "power2.out",
-              pointerEvents: "auto",
             },
             startAt + 0.42,
           );
@@ -186,34 +170,6 @@ export function HardwareSequence() {
       return () => {
         tl.kill();
       };
-    });
-
-    // Mobile & tablet non-pinned vertical scroll-scrubbed plates
-    mm.add("(max-width: 1023px)", () => {
-      const container = mobileRef.current;
-      if (!container) return undefined;
-
-      const imgs = gsap.utils.toArray<HTMLElement>(
-        "[data-mobile-seq-img]",
-        container,
-      );
-      imgs.forEach((img) => {
-        gsap.fromTo(
-          img,
-          { scale: 1.08, yPercent: -4 },
-          {
-            scale: 1.0,
-            yPercent: 4,
-            ease: "none",
-            scrollTrigger: {
-              trigger: img.parentElement,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true,
-            },
-          },
-        );
-      });
     });
 
     return () => {
@@ -230,53 +186,54 @@ export function HardwareSequence() {
       {/* ── Desktop Pinned Full-Bleed Theater (disabled under reduced motion) ── */}
       <div
         ref={desktopRef}
-        className="relative hidden h-[100svh] w-full overflow-hidden border-t border-white/14 bg-background lg:block motion-reduce:lg:hidden"
+        className="relative hidden h-[100svh] w-full overflow-hidden border-t border-white/14 bg-[#070709] lg:block motion-reduce:lg:hidden"
       >
-        {/* Right/full-bleed photography stack */}
+        {/* Full-frame campaign artwork stack */}
         <div className="absolute inset-0">
           {SEQUENCE_STEPS.map((step) => {
-            const slot = productMedia[step.mediaKey];
-            const src = mediaUrl(slot);
+            const media = hardwareSequenceMedia[step.mediaKey];
             return (
               <div
                 key={step.id}
                 data-seq-panel=""
-                className="absolute inset-0 bg-background"
+                className="absolute inset-0 overflow-hidden bg-[#070709]"
               >
-                <div className="relative h-full w-full lg:left-[28%] lg:w-[72%]">
-                  {src ? (
-                    <Image
-                      src={src}
-                      alt={slot.alt}
-                      fill
-                      unoptimized
-                      sizes="72vw"
-                      className="object-cover"
-                    />
-                  ) : null}
-                </div>
+                <Image
+                  src={withBasePath(media.ambient)}
+                  alt=""
+                  aria-hidden="true"
+                  fill
+                  unoptimized
+                  sizes="100vw"
+                  className="object-cover"
+                />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0"
-                  style={{
-                    background:
-                      "linear-gradient(90deg, #070709 0%, #070709 28%, rgba(7,7,9,0.72) 42%, rgba(7,7,9,0.12) 68%, rgba(7,7,9,0.18) 100%)",
-                  }}
+                  className="absolute inset-0 z-10 bg-white/10"
+                />
+                <Image
+                  src={withBasePath(media.desktop.src)}
+                  alt={media.alt}
+                  fill
+                  unoptimized
+                  sizes="100vw"
+                  className="z-20 object-contain drop-shadow-[0_18px_50px_rgba(7,7,9,0.18)]"
                 />
               </div>
             );
           })}
         </div>
 
-        {/* Left synchronized architectural copy column */}
-        <div className="relative z-20 mx-auto flex h-full w-full max-w-[1440px] items-center px-12">
-          <div className="relative h-72 w-full max-w-md">
-            {SEQUENCE_STEPS.map((step) => (
-              <div
-                key={step.id}
-                data-seq-text=""
-                className="absolute inset-0 flex flex-col justify-center"
-              >
+        {/* Bottom-left action beats, kept clear of the baked-in campaign copy */}
+        <div className="pointer-events-none absolute inset-0 z-20">
+          {SEQUENCE_STEPS.map((step) => (
+            <div
+              key={step.id}
+              data-seq-text=""
+              className="absolute inset-x-0 bottom-0 flex p-5 sm:p-8 lg:px-12 lg:pb-10"
+            >
+              <div className="pointer-events-auto flex flex-wrap items-center gap-x-5 gap-y-3 border border-white/15 bg-background/90 px-4 py-3.5 backdrop-blur-md sm:px-5 sm:py-4">
+                <h2 className="sr-only">{step.name}</h2>
                 <p className="flex items-center gap-3 font-mono text-[0.64rem] font-medium uppercase tracking-[0.24em] text-muted">
                   <span
                     aria-hidden="true"
@@ -284,35 +241,30 @@ export function HardwareSequence() {
                     style={{ backgroundColor: step.accent }}
                   />
                   <span className="tabular-nums text-foreground">
-                    {step.index} / 04
+                    {step.index} / {SEQUENCE_TOTAL}
                   </span>
                   <span>{step.eyebrow}</span>
                 </p>
 
-                <h2 className="mt-5 text-balance text-5xl font-bold leading-[0.95] tracking-[-0.04em] text-foreground xl:text-[3.6rem]">
-                  {step.title}
-                </h2>
+                <span
+                  aria-hidden="true"
+                  className="hidden h-5 w-px bg-white/20 sm:block"
+                />
 
-                <p className="mt-5 max-w-[38ch] text-base leading-relaxed text-foreground/80">
-                  {step.description}
-                </p>
-
-                <div className="mt-8">
-                  <a
-                    href="#products"
-                    onClick={() => filterAndScroll(step.filterId)}
-                    className="group inline-flex min-h-11 items-center gap-3 border-b border-white/40 pb-1 font-mono text-[0.64rem] font-medium uppercase tracking-[0.18em] text-foreground transition-colors hover:border-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-                  >
-                    {step.ctaLabel}
-                    <ArrowRight
-                      aria-hidden="true"
-                      className="size-4 transition-transform duration-200 group-hover:translate-x-1"
-                    />
-                  </a>
-                </div>
+                <a
+                  href="#products"
+                  onClick={() => filterAndScroll(step.filterId)}
+                  className="group inline-flex min-h-11 items-center gap-3 font-mono text-[0.64rem] font-medium uppercase tracking-[0.18em] text-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                >
+                  {step.ctaLabel}
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="size-4 transition-transform duration-200 group-hover:translate-x-1"
+                  />
+                </a>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
 
         {/* Hairline scroll progress track */}
@@ -327,58 +279,53 @@ export function HardwareSequence() {
         </div>
       </div>
 
-      {/* ── Mobile, Tablet & Reduced-Motion Non-Pinned Vertical Story Plates ── */}
-      <div
-        ref={mobileRef}
-        className="divide-y divide-white/12 border-t border-white/14 lg:hidden motion-reduce:lg:grid motion-reduce:lg:grid-cols-2 motion-reduce:lg:divide-y-0 motion-reduce:lg:gap-px motion-reduce:lg:bg-white/12"
-      >
+      {/* ── Mobile, Tablet & Reduced-Motion Non-Pinned Story Plates ── */}
+      <div className="divide-y divide-white/12 border-t border-white/14 lg:hidden motion-reduce:lg:grid motion-reduce:lg:grid-cols-3 motion-reduce:lg:divide-y-0 motion-reduce:lg:gap-px motion-reduce:lg:bg-white/12">
         {SEQUENCE_STEPS.map((step) => {
-          const slot = productMedia[step.mediaKey];
-          const src = mediaUrl(slot);
+          const media = hardwareSequenceMedia[step.mediaKey];
           return (
             <article key={step.id} className="relative bg-background">
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0a0b0d]">
-                <div
-                  data-mobile-seq-img=""
-                  className="relative h-full w-full"
-                >
-                  {src ? (
-                    <Image
-                      src={src}
-                      alt={slot.alt}
-                      fill
-                      unoptimized
-                      sizes="100vw"
-                      className="object-cover"
-                    />
-                  ) : null}
-                </div>
-              </div>
-              <div className="px-5 py-8 sm:px-8 sm:py-10">
-                <p className="flex items-center gap-3 font-mono text-[0.6rem] font-medium uppercase tracking-[0.22em] text-muted">
-                  <span
-                    aria-hidden="true"
-                    className="inline-block h-[2px] w-6"
-                    style={{ backgroundColor: step.accent }}
+              <div className="relative aspect-[9/14] w-full overflow-hidden bg-[#070709] lg:aspect-video">
+                <picture>
+                  <source
+                    media="(min-width: 1024px)"
+                    srcSet={withBasePath(media.desktop.src)}
                   />
-                  <span className="tabular-nums text-foreground">
-                    {step.index} / 04
-                  </span>
-                  <span>{step.eyebrow}</span>
-                </p>
-                <h2 className="mt-3 text-3xl font-bold leading-[1.02] tracking-[-0.035em] text-foreground sm:text-4xl">
-                  {step.title}
-                </h2>
-                <p className="mt-3 max-w-[46ch] text-sm leading-relaxed text-foreground/80 sm:text-base">
-                  {step.description}
-                </p>
+                  <Image
+                    src={withBasePath(media.mobile.src)}
+                    alt={media.alt}
+                    fill
+                    unoptimized
+                    sizes="(min-width: 1024px) 33vw, 100vw"
+                    className="object-cover"
+                  />
+                </picture>
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 px-5 py-6 sm:px-8 sm:py-8">
+                <div>
+                  <h2 className="sr-only">{step.name}</h2>
+                  <p className="flex items-center gap-3 font-mono text-[0.6rem] font-medium uppercase tracking-[0.22em] text-muted">
+                    <span
+                      aria-hidden="true"
+                      className="inline-block h-[2px] w-6"
+                      style={{ backgroundColor: step.accent }}
+                    />
+                    <span className="tabular-nums text-foreground">
+                      {step.index} / {SEQUENCE_TOTAL}
+                    </span>
+                    <span>{step.eyebrow}</span>
+                  </p>
+                </div>
                 <a
                   href="#products"
                   onClick={() => filterAndScroll(step.filterId)}
-                  className="mt-5 inline-flex items-center gap-2 border-b border-white/35 pb-0.5 font-mono text-[0.62rem] font-medium uppercase tracking-[0.18em] text-foreground"
+                  className="group inline-flex min-h-11 items-center gap-2 border-b border-white/35 pb-0.5 font-mono text-[0.62rem] font-medium uppercase tracking-[0.18em] text-foreground transition-colors hover:border-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                 >
                   {step.ctaLabel}
-                  <ArrowRight aria-hidden="true" className="size-3.5" />
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="size-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                  />
                 </a>
               </div>
             </article>

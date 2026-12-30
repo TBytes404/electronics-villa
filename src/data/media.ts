@@ -150,6 +150,16 @@ export const productMedia = {
     tone: "indigo",
     src: "/images/products/bespoke-french-door-refrigerator.webp",
   }),
+  "bespoke-washer-dryer": defineSlot({
+    key: "bespoke-washer-dryer",
+    path: "/images/products/bespoke-washer-dryer.webp",
+    width: 1000,
+    height: 564,
+    alt: "Bespoke washer-dryer set into a warm stone laundry room with cabinetry and a woven pendant light",
+    label: "Bespoke Washer-Dryer",
+    tone: "steel",
+    src: "/images/products/bespoke-washer-dryer.webp",
+  }),
   "windfree-wall-mount-air-conditioner": defineSlot({
     key: "windfree-wall-mount-air-conditioner",
     path: "/images/products/windfree-wall-mount-air-conditioner.webp",
@@ -183,6 +193,60 @@ export const productMedia = {
 } as const satisfies Record<string, MediaSlot>;
 
 export type ProductMediaKey = keyof typeof productMedia;
+
+export interface HardwareSequenceMedia {
+  desktop: { src: string; width: number; height: number };
+  ambient: string;
+  mobile: { src: string; width: number; height: number };
+  alt: string;
+}
+
+export const hardwareSequenceMedia = {
+  "galaxy-s26-series": {
+    desktop: {
+      src: "/images/hardware/galaxy-s26-series-pc.jpg",
+      width: 1440,
+      height: 810,
+    },
+    ambient: "/images/hardware/galaxy-s26-series-pc-ambient.webp",
+    mobile: {
+      src: "/images/hardware/galaxy-s26-series-mo.jpg",
+      width: 720,
+      height: 1120,
+    },
+    alt: "Galaxy S26 Series with Galaxy AI, showing the Galaxy S26 FE, S26, S26+ and S26 Ultra in mint, silver, blue and violet.",
+  },
+  "bespoke-ai": {
+    desktop: {
+      src: "/images/hardware/bespoke-ai-pc.jpg",
+      width: 1440,
+      height: 810,
+    },
+    ambient: "/images/hardware/bespoke-ai-pc-ambient.webp",
+    mobile: {
+      src: "/images/hardware/bespoke-ai-mo.jpg",
+      width: 720,
+      height: 1120,
+    },
+    alt: "Bespoke AI home appliances, including a wall-mounted air conditioner, a front-load washer and a refrigerator.",
+  },
+  "samsung-vision-ai": {
+    desktop: {
+      src: "/images/hardware/samsung-vision-ai-pc.jpg",
+      width: 1440,
+      height: 810,
+    },
+    ambient: "/images/hardware/samsung-vision-ai-pc-ambient.webp",
+    mobile: {
+      src: "/images/hardware/samsung-vision-ai-mo.jpg",
+      width: 720,
+      height: 1120,
+    },
+    alt: "Samsung Vision AI televisions, including Micro RGB, Mini LED, The Movingstyle, The Frame and OLED models.",
+  },
+} as const satisfies Record<string, HardwareSequenceMedia>;
+
+export type HardwareSequenceMediaKey = keyof typeof hardwareSequenceMedia;
 
 export const promotionalMedia = {
   "galaxy-ai": defineSlot({
