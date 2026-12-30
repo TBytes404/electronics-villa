@@ -1,21 +1,136 @@
 {
-  "air_conditioners": "/air_conditioners/screen.jpeg",
-  "air_purifiers": "/air_purifiers/screen.jpeg",
-  "convertible_360_laptop": "/convertible_360_laptop/screen.jpeg",
-  "double_door_refrigerator": "/double_door_refrigerator/screen.jpeg",
-  "foldable_flip_phone": "/foldable_flip_phone/screen.jpeg",
-  "laptops": "/laptops/screen.jpeg",
-  "microwaves": "/microwaves/screen.jpeg",
-  "mobile_phones": "/mobile_phones/screen.jpeg",
-  "refrigerators": "/refrigerators/screen.jpeg",
-  "smart_watches": "/smart_watches/screen.jpeg",
-  "sound_bars": "/sound_bars/screen.jpeg",
-  "sound_towers": "/sound_towers/screen.jpeg",
-  "split_ac_complete_set": "/split_ac_complete_set/screen.jpeg",
-  "tablets": "/tablets/screen.jpeg",
-  "television": "/television/screen.jpeg",
-  "top_load_washing_machine": "/top_load_washing_machine/screen.jpeg",
-  "ultra_smartwatch": "/ultra_smartwatch/screen.jpeg",
-  "washing_machines": "/washing_machines/screen.jpeg",
-  "wireless_earbuds_buds": "/wireless_earbuds_buds/screen.jpeg"
+  "air_conditioners": {
+    "image": "/air_conditioners/screen.jpeg",
+    "name": "Samsung Air Conditioners",
+    "price": 37000,
+    "currency": "INR",
+    "description": "Wide range of Samsung air conditioner products starting from ₹37,000.00."
+  },
+  "air_purifiers": {
+    "image": "/air_purifiers/screen.jpeg",
+    "name": "Samsung Air Purifier",
+    "price": 15000,
+    "currency": "INR",
+    "description": "Wide range of air purifiers to keep indoor spaces clean, starting from ₹15,000.00."
+  },
+  "convertible_360_laptop": {
+    "image": "/convertible_360_laptop/screen.jpeg",
+    "name": "Samsung Galaxy Book5 Pro 360",
+    "price": 79999,
+    "currency": "INR",
+    "description": "Convertible 360 Galaxy AI PC series showcased in the catalogue alongside Galaxy Book5 Pro laptops."
+  },
+  "double_door_refrigerator": {
+    "image": "/double_door_refrigerator/screen.jpeg",
+    "name": "Samsung Double Door Refrigerator",
+    "price": 14000,
+    "currency": "INR",
+    "description": "Wide range of Samsung refrigerators starting from ₹14,000.00, including multi-door and Bespoke finishes."
+  },
+  "foldable_flip_phone": {
+    "image": "/foldable_flip_phone/screen.jpeg",
+    "name": "Samsung Galaxy Z Flip Series",
+    "price": 10000,
+    "currency": "INR",
+    "description": "Featured in the Galaxy Z Fold7 / Z Flip7 Galaxy AI catalogue banner under the mobile phones range starting from ₹10,000.00."
+  },
+  "laptops": {
+    "image": "/laptops/screen.jpeg",
+    "name": "SAMSUNG LAPTOPS",
+    "price": 64999,
+    "mrp": 79999,
+    "currency": "INR",
+    "description": "Samsung laptops including Galaxy Book5 Pro / 360 Galaxy AI PC lineup, listed at ₹64,999.00 (MRP ₹79,999.00)."
+  },
+  "microwaves": {
+    "image": "/microwaves/screen.jpeg",
+    "name": "Microwaves",
+    "price": 7500,
+    "currency": "INR",
+    "description": "Wide range of microwave ovens starting from ₹7,500.00."
+  },
+  "mobile_phones": {
+    "image": "/mobile_phones/screen.jpeg",
+    "name": "Mobiles Phones",
+    "price": 10000,
+    "currency": "INR",
+    "description": "Wide range of Samsung smart mobile phones starting from ₹10,000.00."
+  },
+  "refrigerators": {
+    "image": "/refrigerators/screen.jpeg",
+    "name": "Refrigerators",
+    "price": 14000,
+    "currency": "INR",
+    "description": "Wide range of fridges starting from ₹14,000.00, including single-door, double-door, and side-by-side models."
+  },
+  "smart_watches": {
+    "image": "/smart_watches/screen.jpeg",
+    "name": "SAMSUNG SMART WATCHES",
+    "price": 10000,
+    "currency": "INR",
+    "description": "Samsung smartwatches starting from ₹10,000.00, including Galaxy Watch7 lineup options."
+  },
+  "sound_bars": {
+    "image": "/sound_bars/screen.jpeg",
+    "name": "Sound Bars",
+    "price": 15000,
+    "currency": "INR",
+    "description": "Wide range of Samsung soundbars starting from ₹15,000.00."
+  },
+  "sound_towers": {
+    "image": "/sound_towers/screen.jpeg",
+    "name": "Sound Towers",
+    "price": 20000,
+    "currency": "INR",
+    "description": "Wide range of Samsung sound towers starting from ₹20,000.00."
+  },
+  "split_ac_complete_set": {
+    "image": "/split_ac_complete_set/screen.jpeg",
+    "name": "Samsung Split AC Complete Set",
+    "price": 37000,
+    "currency": "INR",
+    "description": "Indoor unit, outdoor condenser, and remote split AC setup under the air conditioners range starting from ₹37,000.00."
+  },
+  "tablets": {
+    "image": "/tablets/screen.jpeg",
+    "name": "Tablets",
+    "price": 12000,
+    "currency": "INR",
+    "description": "Wide range of Samsung Galaxy Tabs starting from ₹12,000.00."
+  },
+  "television": {
+    "image": "/television/screen.jpeg",
+    "name": "Television",
+    "price": 16000,
+    "currency": "INR",
+    "description": "Wide range of televisions starting from ₹16,000.00."
+  },
+  "top_load_washing_machine": {
+    "image": "/top_load_washing_machine/screen.jpeg",
+    "name": "Samsung Top Load Washing Machine",
+    "price": 12000,
+    "currency": "INR",
+    "description": "Part of the washing machines catalogue starting from ₹12,000.00."
+  },
+  "ultra_smartwatch": {
+    "image": "/ultra_smartwatch/screen.jpeg",
+    "name": "Samsung Galaxy Watch Ultra",
+    "price": 10000,
+    "currency": "INR",
+    "description": "Shown in the Galaxy Watch7 / Watch Ultra catalogue banner under smartwatches starting from ₹10,000.00."
+  },
+  "washing_machines": {
+    "image": "/washing_machines/screen.jpeg",
+    "name": "Washing Machines",
+    "price": 12000,
+    "currency": "INR",
+    "description": "Wide variety of washing machines starting from ₹12,000.00."
+  },
+  "wireless_earbuds_buds": {
+    "image": "/wireless_earbuds_buds/screen.jpeg",
+    "name": "Samsung Galaxy Buds",
+    "price": 10000,
+    "currency": "INR",
+    "description": "Listed in the showroom description as Buds; no separate catalogue price was shown in the screenshots, so mapped to the entry-level ₹10,000.00 placeholder."
+  }
 }
