@@ -13,10 +13,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Electronic Villa",
+  title: "Electronics Villa",
   description: "Powering Your Digital Life",
   appleWebApp: {
-    title: "Electronic Villa",
+    title: "Electronics Villa",
   },
 };
 
