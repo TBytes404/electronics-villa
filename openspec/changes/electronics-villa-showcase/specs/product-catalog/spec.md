@@ -11,7 +11,7 @@ The Products section SHALL render every entry from `src/lib/product-links.json` 
 
 #### Scenario: Viewing the default catalog
 - **WHEN** the Products section loads with the default filter
-- **THEN** all 19 catalog entries are present with their name, local image, formatted INR price, and description
+- **THEN** all 21 catalog entries are present with their name, local image, formatted INR price, and description
 
 #### Scenario: Entry with MRP
 - **WHEN** the visitor views the catalog entry that defines an MRP
@@ -26,7 +26,7 @@ The Products section SHALL provide an "All" control selected by default plus cat
 
 #### Scenario: Restoring all products
 - **WHEN** the visitor selects "All"
-- **THEN** all 19 products are visible again and the "All" control is active
+- **THEN** all 21 products are visible again and the "All" control is active
 
 #### Scenario: Result count update
 - **WHEN** any filter is selected

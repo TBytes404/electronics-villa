@@ -6,7 +6,7 @@ See `proposal.md` for motivation and `specs/` for the behavior contracts.
 
 - Repository: Next.js 16.5.3 (App Router, `cacheComponents`, `partialPrefetching`, React Compiler), React 19.3.1, TypeScript strict, Tailwind CSS 4.3.3 through `@tailwindcss/turbopack`, Motion 15.0.3, shadcn `base-nova` config (`components.json`), `@base-ui/react` 1.10.0, `class-variance-authority`, `cn` (with `src/lib/utils.ts` re-exporting it), `tw-animate-css`, `lucide-react`, and Geist fonts via `next/font/google` (`--font-geist-sans`, `--font-geist-mono`).
 - `src/app/page.tsx` is still the Create Next App starter. `src/app/layout.tsx` has a staged title fix ("Electronics Villa") and metadata description "Powering Your Digital Life". `src/app/globals.css` is the default light shadcn token scaffold and has a latent bug: `@theme inline` maps `--font-sans: var(--font-sans)` (self-reference) while the layout defines `--font-geist-sans`. `src/app/manifest.json` still says `MyWebSite`/`MySite` with white colors.
-- `src/lib/product-links.json` is the catalog source of truth: 19 entries keyed by snake_case slugs, each with `image` (`/<key>/screen.jpeg`), `name`, numeric `price`, `currency: "INR"`, and `description`; `laptops` also has `mrp`. The 19 JPEGs in `public/<key>/screen.jpeg` are 1024×1024 dark-studio product renders, ~0.9–1.5 MB each (~23 MB total).
+- `src/lib/product-links.json` is the catalog source of truth: 21 entries keyed by snake_case slugs, each with `image` (`/<key>/screen.jpeg`), `name`, numeric `price`, `currency: "INR"`, and `description`; `laptops` also has `mrp`. The 21 product images in `public/<key>/screen.*` include 19 original 1024×1024 dark-studio renders plus two added product images, ~0.9–1.5 MB each (~23 MB total).
 - `docs/assets/` holds two visual references: a near-black Samsung promo page with huge condensed white uppercase type, thin vertical hairline/dot accents, and floating device renders; and a dark storefront with a thin top bar, sparse wordmark, editorial hero with an outlined pill CTA, and a clean multi-column grid of large square product photos with tiny name + price metadata and no card borders.
 - No test runner exists. `AGENTS.md` requires consulting `node_modules/next/dist/docs/` before writing framework code. No main specs exist under `openspec/specs/`; `build-animated-electronics-storefront` is stale and out of scope here.
 
@@ -15,7 +15,7 @@ See `proposal.md` for motivation and `specs/` for the behavior contracts.
 **Goals:**
 
 - A statically prerenderable single page with a confident editorial dark identity derived from the `docs/assets` references, not a generic card grid.
-- A small functional surface: shell + 19-entry filterable catalog + one product detail dialog, all reusing installed dependencies.
+- A small functional surface: shell + 21-entry filterable catalog + one product detail dialog, all reusing installed dependencies.
 - Motion that feels deliberately choreographed (hero sequence, staggered reveals, shared-layout active filter indicator, smooth dialog transitions) yet is quick, non-blocking, and fully reduced-motion/no-JS safe.
 - Minimal code: one catalog adapter, one client catalog island, one Base UI dialog wrapper.
 
@@ -34,7 +34,7 @@ Create `src/data/catalog.ts` importing `product-links.json` and exporting:
 - `type CatalogKey = keyof typeof catalogJson`.
 - `CatalogProduct`: `slug`, `name`, `image`, `price`, `mrp?`, `currency`, `description`, `categoryId`, plus derived `alt` (e.g., `"${name}"` product image alt). Keep `price`/`mrp` numeric and format at render time.
 - `categories`: ordered list of seven filter groups; `categoryId` union.
-- `CATEGORY_BY_KEY: Record<CatalogKey, CategoryId>` typed so TypeScript fails if a JSON key lacks a group; the 19 keys map exactly once:
+- `CATEGORY_BY_KEY: Record<CatalogKey, CategoryId>` typed so TypeScript fails if a JSON key lacks a group; the 21 keys map exactly once:
 
 | Group label | Catalog keys |
 | --- | --- |
@@ -50,7 +50,7 @@ Create `src/data/catalog.ts` importing `product-links.json` and exporting:
 
 Overlapping entries within a group (e.g., `mobile_phones` / `foldable_flip_phone`, `laptops` / `convertible_360_laptop`) are intentionally kept as separate products because the JSON defines them separately; the demo notice and unchanged descriptions frame them honestly. No deduplication or price rewriting.
 
-- **Alternative considered:** one filter per JSON key (19 pills). Rejected as noisy for a simple demo.
+- **Alternative considered:** one filter per JSON key (21 pills). Rejected as noisy for a simple demo.
 - **Alternative considered:** hardcoding products in a component. Rejected; JSON stays the single source.
 
 ### 2. Server page with one client catalog island
@@ -118,7 +118,7 @@ Use the installed `motion` package (`motion/react`) with a small shared config i
 No test runner is committed. Verify with:
 
 1. Static checks: `npm run lint`, `npx tsc --noEmit`, `npm run build` (confirms static prerender under the experimental flags and no new packages).
-2. Browser smoke against a production build at 390×844, 768×1024, and 1280×900: all 19 cards and image requests, every filter subset and "All" restore, result-count announcement, MRP on `laptops`, pointer/Enter/Space card activation, dialog focus trap/scroll lock/close/Escape/backdrop/focus return, no horizontal overflow, no console or hydration errors.
+2. Browser smoke against a production build at 390×844, 768×1024, and 1280×900: all 21 cards and image requests, every filter subset and "All" restore, result-count announcement, MRP on `laptops`, pointer/Enter/Space card activation, dialog focus trap/scroll lock/close/Escape/backdrop/focus return, no horizontal overflow, no console or hydration errors.
 3. Motion review: hero sequence settles promptly and doesn't block interaction; reveals play once; filter update immediate; hover/press feedback subtle; reduced-motion emulation disables travel/stagger/scale; JavaScript-disabled load keeps hero, grid, and footer visible.
 4. Optional ephemeral Playwright/axe check (not committed) for accessibility landmarks, names, focus visibility, and contrast.
 

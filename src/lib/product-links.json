@@ -132,5 +132,20 @@
     "price": 10000,
     "currency": "INR",
     "description": "Listed in the showroom description as Buds; no separate catalogue price was shown in the screenshots, so mapped to the entry-level ₹10,000.00 placeholder."
+  },
+  "galaxy_watch8_classic": {
+    "image": "/galaxy_watch8_classic/screen.jpeg",
+    "name": "Samsung Galaxy Watch8 Classic",
+    "price": 29999,
+    "mrp": 34999,
+    "currency": "INR",
+    "description": "Classic round smartwatch with a rotating bezel, sleep coaching, and heart-rate tracking."
+  },
+  "sound_tower_mx_t70": {
+    "image": "/sound_tower_mx_t70/screen.jpeg",
+    "name": "Samsung Sound Tower MX-T70",
+    "price": 34990,
+    "currency": "INR",
+    "description": "Party-ready tower speaker with dual woofers, LED ring lighting, and Bluetooth multi-connection."
   }
 }

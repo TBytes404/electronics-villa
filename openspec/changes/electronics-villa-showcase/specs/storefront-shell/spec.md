@@ -32,11 +32,11 @@ The shell SHALL visibly identify the storefront as a demo and MUST NOT present c
 - **THEN** a visible demo notice states that product data and imagery are for demonstration, and no cart or purchase controls exist anywhere on the page
 
 ### Requirement: Editorial visual system
-The page SHALL use a near-black canvas, high-contrast light typography with an oversized uppercase display hero, hairline rules or dot markers as accents, generous section spacing, and square product imagery with minimal card chrome. Primary text and interactive controls MUST meet accessible contrast and expose a visible focus indicator.
+The page SHALL use a white canvas, near-black typography with a large bold and italic display hero, generous section spacing, large rounded product cards with dark image areas and light neutral info panels, and pill-shaped primary actions. Primary text and interactive controls MUST meet accessible contrast and expose a visible focus indicator.
 
 #### Scenario: Viewing the first viewport
 - **WHEN** the visitor views the page on a desktop viewport
-- **THEN** the hero dominates the viewport with the large uppercase wordmark and minimal chrome, on a dark background with readable text and an unmistakable primary action
+- **THEN** the hero dominates the viewport with the large uppercase wordmark and minimal chrome, on a light background with readable text and an unmistakable primary action
 
 #### Scenario: Keyboard focus visibility
 - **WHEN** the visitor moves focus to any link, button, or filter control with the keyboard
