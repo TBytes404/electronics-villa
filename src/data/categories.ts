@@ -5,6 +5,8 @@ export type FilterId =
   | "smartphones"
   | "tvs"
   | "laptops"
+  | "tablets"
+  | "audio"
   | "home-appliances"
   | "wearables";
 
@@ -20,6 +22,8 @@ export const categoryFilters: readonly CategoryFilter[] = [
   { id: "smartphones", label: "Smartphones" },
   { id: "tvs", label: "TVs" },
   { id: "laptops", label: "Laptops" },
+  { id: "tablets", label: "Tablets" },
+  { id: "audio", label: "Audio" },
   { id: "home-appliances", label: "Home Appliances" },
   { id: "wearables", label: "Wearables" },
 ];
@@ -28,6 +32,8 @@ export const PRODUCT_CATEGORY_IDS: readonly ProductCategoryId[] = [
   "smartphones",
   "tvs",
   "laptops",
+  "tablets",
+  "audio",
   "home-appliances",
   "wearables",
 ];
@@ -52,7 +58,7 @@ export const categoryShowcase: readonly CategoryShowcaseItem[] = [
     name: "Smartphones",
     filterId: "smartphones",
     mediaKey: "galaxy-s-series",
-    cue: "Pocket-sized concepts for everyday connection.",
+    cue: "Flagship silhouettes built for everyday precision.",
     ctaLabel: "Explore Smartphones",
   },
   {
@@ -60,7 +66,7 @@ export const categoryShowcase: readonly CategoryShowcaseItem[] = [
     name: "Televisions",
     filterId: "tvs",
     mediaKey: "neo-qled",
-    cue: "Big-screen living room centrepieces, framed for the gallery.",
+    cue: "Edge-to-edge living room cinema with commanding presence.",
     ctaLabel: "Explore Televisions",
   },
   {
@@ -68,31 +74,31 @@ export const categoryShowcase: readonly CategoryShowcaseItem[] = [
     name: "Laptops",
     filterId: "laptops",
     mediaKey: "galaxy-book-pro",
-    cue: "Portable workspace ideas with a clean, focused silhouette.",
+    cue: "Sculpted portable power for focused creative work.",
     ctaLabel: "Explore Laptops",
   },
   {
-    id: "air-conditioners",
-    name: "Air Conditioners",
-    filterId: "home-appliances",
-    mediaKey: "windfree-wall-mount-air-conditioner",
-    cue: "Comfort-first home climate concepts for modern spaces.",
-    ctaLabel: "Explore Home Appliances",
+    id: "audio",
+    name: "Audio",
+    filterId: "audio",
+    mediaKey: "q-series-soundbar",
+    cue: "Room-filling soundbars, towers, and pocket-ready earbuds.",
+    ctaLabel: "Explore Audio",
   },
   {
-    id: "refrigerators",
-    name: "Refrigerators",
-    filterId: "home-appliances",
-    mediaKey: "bespoke-4-door-flex-refrigerator",
-    cue: "Flexible kitchen storage concepts with a calm, modern presence.",
-    ctaLabel: "Explore Refrigerators",
+    id: "tablets",
+    name: "Tablets",
+    filterId: "tablets",
+    mediaKey: "galaxy-tab",
+    cue: "Expansive creative canvases paired with stylus control.",
+    ctaLabel: "Explore Tablets",
   },
   {
     id: "wearables",
     name: "Wearables",
     filterId: "wearables",
     mediaKey: "galaxy-watch-ultra",
-    cue: "Wrist-worn companions for a connected daily rhythm.",
+    cue: "Refined wrist companions crafted for a connected rhythm.",
     ctaLabel: "Explore Wearables",
   },
 ];

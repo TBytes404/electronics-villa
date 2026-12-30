@@ -1,11 +1,12 @@
+import { HardwareSequence } from "@/components/chapters/HardwareSequence";
+import { HomeAtelierChapter } from "@/components/chapters/HomeAtelierChapter";
+import { ShowroomRunway } from "@/components/chapters/ShowroomRunway";
+import { StageHero } from "@/components/chapters/StageHero";
+import { FloatingPillHeader } from "@/components/layout/FloatingPillHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { SiteHeader } from "@/components/layout/SiteHeader";
 import { AboutSection } from "@/components/sections/AboutSection";
-import { BrandHero } from "@/components/sections/BrandHero";
-import { CategoryShowcase } from "@/components/sections/CategoryShowcase";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { ProductShowcase } from "@/components/sections/ProductShowcase";
-import { PromotionalShowcase } from "@/components/sections/PromotionalShowcase";
 import { StorefrontProvider } from "@/components/storefront/StorefrontProvider";
 
 export default function Home() {
@@ -13,12 +14,13 @@ export default function Home() {
 
   return (
     <StorefrontProvider>
-      <SiteHeader />
+      <FloatingPillHeader />
       <main id="main-content" className="flex-1">
-        <BrandHero />
-        <CategoryShowcase />
+        <StageHero />
+        <HardwareSequence />
+        <HomeAtelierChapter />
+        <ShowroomRunway />
         <ProductShowcase />
-        <PromotionalShowcase />
         <AboutSection />
         <ContactSection />
       </main>

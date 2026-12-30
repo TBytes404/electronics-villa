@@ -11,6 +11,10 @@ export type ProductSlug =
   | "oled"
   | "galaxy-book-pro"
   | "galaxy-book-360"
+  | "galaxy-tab"
+  | "galaxy-buds"
+  | "q-series-soundbar"
+  | "sound-tower"
   | "bespoke-4-door-flex-refrigerator"
   | "bespoke-french-door-refrigerator"
   | "windfree-wall-mount-air-conditioner"
@@ -39,9 +43,9 @@ export const products: readonly Product[] = [
     name: "Galaxy S Series",
     categoryId: "smartphones",
     shortDescription:
-      "A demo spotlight on the Galaxy S Series, presented in the Midnight Gallery catalog.",
+      "A demo spotlight on the Galaxy S Series, presented in the Monolith Stage catalog.",
     description:
-      "Explore the Galaxy S Series through a demonstration listing built for the Electronics Villa storefront concept. Pricing, availability, and specifications are intentionally omitted; use the enquiry action for the next step in a real store conversation.",
+      "Explore the Galaxy S Series through a demonstration listing built for the Electronics Villa showroom. Pricing, availability, and technical specifications are intentionally omitted; use the enquiry action to start a store conversation.",
     mediaKey: "galaxy-s-series",
     keywords: [
       "samsung",
@@ -61,9 +65,9 @@ export const products: readonly Product[] = [
     name: "Galaxy Z Fold",
     categoryId: "smartphones",
     shortDescription:
-      "A foldable smartphone concept staged for the demo storefront gallery.",
+      "A foldable smartphone concept staged for the showroom gallery.",
     description:
-      "The Galaxy Z Fold demo entry shows how a foldable smartphone can sit inside the dark editorial product grid. All pricing and technical details remain placeholders in this demonstration catalog.",
+      "The Galaxy Z Fold demo entry highlights the large-format foldable silhouette inside Electronics Villa's catalog. Pricing and technical details remain placeholders in this demonstration.",
     mediaKey: "galaxy-z-fold",
     keywords: [
       "samsung",
@@ -83,9 +87,9 @@ export const products: readonly Product[] = [
     name: "Galaxy Z Flip",
     categoryId: "smartphones",
     shortDescription:
-      "A compact foldable concept with a playful, pocket-ready profile.",
+      "A compact foldable concept with a pocket-ready sculptural hinge.",
     description:
-      "The Galaxy Z Flip demonstration card illustrates the compact foldable format within the Electronics Villa gallery. Product specifications, availability, and pricing are not stated in this demo.",
+      "The Galaxy Z Flip demonstration card showcases the compact foldable format within the Electronics Villa showroom. Product specifications, availability, and pricing are not stated in this demo.",
     mediaKey: "galaxy-z-flip",
     keywords: [
       "samsung",
@@ -107,7 +111,7 @@ export const products: readonly Product[] = [
     shortDescription:
       "A large-format television concept framed for the home cinema showcase.",
     description:
-      "The Neo QLED demo listing introduces a television candidate in the Electronics Villa editorial layout. No screen specifications, claims, or numeric pricing are provided in this demonstration catalog.",
+      "The Neo QLED demo listing introduces a flagship television silhouette in the Electronics Villa showroom. No screen specifications, claims, or numeric pricing are provided in this demonstration catalog.",
     mediaKey: "neo-qled",
     keywords: [
       "samsung",
@@ -127,9 +131,9 @@ export const products: readonly Product[] = [
     name: "OLED",
     categoryId: "tvs",
     shortDescription:
-      "A slim, gallery-like television concept for the demo entertainment range.",
+      "A slim, gallery-inspired television concept for home entertainment.",
     description:
-      "The OLED demonstration entry showcases the television category in the storefront experience. Display specifications and pricing are intentionally left as placeholders in this demo.",
+      "The OLED demonstration entry represents the television lineup inside the storefront experience. Display specifications and pricing remain placeholders in this demo.",
     mediaKey: "oled",
     keywords: [
       "samsung",
@@ -146,9 +150,9 @@ export const products: readonly Product[] = [
     name: "Galaxy Book Pro",
     categoryId: "laptops",
     shortDescription:
-      "A portable laptop concept with a clean workspace silhouette.",
+      "A portable laptop concept with a clean, precision workspace silhouette.",
     description:
-      "Review the Galaxy Book Pro as a demonstration laptop listing inside the Electronics Villa storefront. Hardware details, availability, and pricing are purposefully omitted from this demo.",
+      "Review the Galaxy Book Pro as a demonstration laptop listing inside the Electronics Villa showroom. Hardware details, availability, and pricing are purposefully omitted from this demo.",
     mediaKey: "galaxy-book-pro",
     keywords: [
       "samsung",
@@ -168,9 +172,9 @@ export const products: readonly Product[] = [
     name: "Galaxy Book 360",
     categoryId: "laptops",
     shortDescription:
-      "A convertible laptop concept designed to flex between work and play.",
+      "A convertible laptop concept built to flex between focus and creation.",
     description:
-      "The Galaxy Book 360 demo card explores a convertible laptop format in the catalog grid. Specifications, availability, and numeric price remain unstated in this demonstration listing.",
+      "The Galaxy Book 360 demo card explores a convertible laptop format in the showroom catalog. Specifications, availability, and numeric price remain unstated in this demonstration listing.",
     mediaKey: "galaxy-book-360",
     keywords: [
       "samsung",
@@ -185,13 +189,102 @@ export const products: readonly Product[] = [
     priceLabel: PRICE_LABEL,
   },
   {
+    slug: "galaxy-tab",
+    name: "Galaxy Tab",
+    categoryId: "tablets",
+    shortDescription:
+      "An expansive tablet and stylus concept staged for creative workflows.",
+    description:
+      "The Galaxy Tab demonstration entry brings the tablet category into the Electronics Villa showroom. Screen specifications, stylus details, and pricing remain placeholders in this demo.",
+    mediaKey: "galaxy-tab",
+    keywords: [
+      "samsung",
+      "galaxy",
+      "tab",
+      "tablet",
+      "stylus",
+      "s pen",
+      "slate",
+      "demo",
+    ],
+    badge: "New",
+    variants: DEMO_VARIANTS,
+    priceLabel: PRICE_LABEL,
+  },
+  {
+    slug: "galaxy-buds",
+    name: "Galaxy Buds",
+    categoryId: "audio",
+    shortDescription:
+      "Compact wireless earbuds staged inside a metallic dark-studio charging case.",
+    description:
+      "The Galaxy Buds demonstration listing introduces personal wireless audio to the Electronics Villa showroom. Battery, driver, and codec specifications are intentionally omitted in this demo.",
+    mediaKey: "galaxy-buds",
+    keywords: [
+      "samsung",
+      "galaxy",
+      "buds",
+      "earbuds",
+      "wireless",
+      "audio",
+      "headphones",
+      "sound",
+      "demo",
+    ],
+    badge: "New",
+    variants: DEMO_VARIANTS,
+    priceLabel: PRICE_LABEL,
+  },
+  {
+    slug: "q-series-soundbar",
+    name: "Q-Series Soundbar",
+    categoryId: "audio",
+    shortDescription:
+      "A sculptural soundbar and wireless subwoofer pair for living room cinema.",
+    description:
+      "The Q-Series Soundbar demonstration entry showcases home theater audio alongside the television range. Channel counts, wattage, and pricing are intentionally omitted in this demo.",
+    mediaKey: "q-series-soundbar",
+    keywords: [
+      "samsung",
+      "soundbar",
+      "sound bar",
+      "q series",
+      "subwoofer",
+      "audio",
+      "home theater",
+      "sound",
+      "demo",
+    ],
+    priceLabel: PRICE_LABEL,
+  },
+  {
+    slug: "sound-tower",
+    name: "Sound Tower",
+    categoryId: "audio",
+    shortDescription:
+      "A freestanding party-scale audio tower staged for dynamic spaces.",
+    description:
+      "The Sound Tower demonstration card introduces large-format vertical audio to the Electronics Villa catalog. Output specifications, lighting features, and pricing remain placeholders in this demo.",
+    mediaKey: "sound-tower",
+    keywords: [
+      "samsung",
+      "sound tower",
+      "speaker",
+      "party",
+      "audio",
+      "sound",
+      "demo",
+    ],
+    priceLabel: PRICE_LABEL,
+  },
+  {
     slug: "bespoke-4-door-flex-refrigerator",
     name: "Bespoke 4-Door Flex Refrigerator",
     categoryId: "home-appliances",
     shortDescription:
       "A flexible four-door refrigerator concept for the modern kitchen.",
     description:
-      "The Bespoke 4-Door Flex Refrigerator demo entry demonstrates how kitchen appliances appear inside the Electronics Villa editorial catalog. Capacity, specifications, and pricing are placeholders only.",
+      "The Bespoke 4-Door Flex Refrigerator demo entry demonstrates how kitchen appliances sit within Electronics Villa's showroom. Capacity, specifications, and pricing are placeholders only.",
     mediaKey: "bespoke-4-door-flex-refrigerator",
     keywords: [
       "samsung",
@@ -211,9 +304,9 @@ export const products: readonly Product[] = [
     name: "Bespoke French Door Refrigerator",
     categoryId: "home-appliances",
     shortDescription:
-      "A French-door refrigerator concept with a composed, considered presence.",
+      "A French-door refrigerator concept with a calm architectural presence.",
     description:
-      "The Bespoke French Door Refrigerator demonstration listing gives the kitchen category another visual anchor in the demo storefront. No capacity, specification, or price claims are made here.",
+      "The Bespoke French Door Refrigerator demonstration listing provides a second kitchen anchor in the catalog. No capacity, specification, or price claims are made here.",
     mediaKey: "bespoke-french-door-refrigerator",
     keywords: [
       "samsung",
@@ -233,9 +326,9 @@ export const products: readonly Product[] = [
     name: "WindFree Wall-Mount Air Conditioner",
     categoryId: "home-appliances",
     shortDescription:
-      "A wall-mounted air conditioner concept for calm, comfortable rooms.",
+      "A wall-mounted climate concept framed for calm, minimalist rooms.",
     description:
-      "The WindFree Wall-Mount Air Conditioner demo card represents home climate care in the Electronics Villa catalog. Performance specifications and pricing are omitted from this demonstration listing.",
+      "The WindFree Wall-Mount Air Conditioner demo card represents home climate care inside the Electronics Villa catalog. Performance specifications and pricing are omitted from this demo.",
     mediaKey: "windfree-wall-mount-air-conditioner",
     keywords: [
       "samsung",
@@ -258,7 +351,7 @@ export const products: readonly Product[] = [
     shortDescription:
       "A wrist-worn companion concept for a connected everyday routine.",
     description:
-      "The Galaxy Watch demo listing shows how wearables fit into the storefront's dark editorial system. Sensors, battery claims, specifications, and pricing are intentionally absent in this demo.",
+      "The Galaxy Watch demo listing shows how wearables sit inside the showroom. Sensors, battery claims, specifications, and pricing are intentionally absent in this demo.",
     mediaKey: "galaxy-watch",
     keywords: [
       "samsung",
@@ -276,9 +369,9 @@ export const products: readonly Product[] = [
     name: "Galaxy Watch Ultra",
     categoryId: "wearables",
     shortDescription:
-      "A rugged wearable concept staged for the demo gallery's premium tier.",
+      "A rugged titanium wearable concept staged for the showroom's premium tier.",
     description:
-      "The Galaxy Watch Ultra demonstration card brings a bolder wearable silhouette to the Electronics Villa showcase. All technical details, availability, and pricing remain placeholders in this demo.",
+      "The Galaxy Watch Ultra demonstration card brings a bold wearable silhouette to the Electronics Villa showcase. Technical details, availability, and pricing remain placeholders in this demo.",
     mediaKey: "galaxy-watch-ultra",
     keywords: [
       "samsung",
