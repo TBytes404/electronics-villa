@@ -31,12 +31,9 @@ export interface Product {
   mediaKey: ProductMediaKey;
   keywords: readonly string[];
   badge?: string;
-  /** Explicitly labeled demo options only — never specifications. */
   variants?: readonly string[];
   priceLabel: typeof PRICE_LABEL;
 }
-
-export const DEMO_VARIANTS = ["Demo option 1", "Demo option 2"] as const;
 
 export const products: readonly Product[] = [
   {
@@ -44,9 +41,9 @@ export const products: readonly Product[] = [
     name: "Galaxy S Series",
     categoryId: "smartphones",
     shortDescription:
-      "A demo spotlight on the Galaxy S Series, presented in the Monolith Stage catalog.",
+      "Flagship Galaxy performance with a refined design for every day.",
     description:
-      "Explore the Galaxy S Series through a demonstration listing built for the Electronics Villa showroom. Pricing, availability, and technical specifications are intentionally omitted; use the enquiry action to start a store conversation.",
+      "Meet the Galaxy S Series at Electronics Villa. Explore Samsung's flagship smartphones with standout cameras, vivid displays and smooth performance designed around your daily routine. Visit our Samsung Authorised Brand Showroom to compare models and ask about the latest offers.",
     mediaKey: "galaxy-s-series",
     keywords: [
       "samsung",
@@ -55,10 +52,9 @@ export const products: readonly Product[] = [
       "smartphone",
       "phone",
       "mobile",
-      "demo",
     ],
     badge: "Featured",
-    variants: DEMO_VARIANTS,
+    variants: ["Phantom Black", "Titanium Silver"],
     priceLabel: PRICE_LABEL,
   },
   {
@@ -66,9 +62,9 @@ export const products: readonly Product[] = [
     name: "Galaxy Z Fold",
     categoryId: "smartphones",
     shortDescription:
-      "A foldable smartphone concept staged for the showroom gallery.",
+      "A spacious foldable display that turns your phone into a productivity studio.",
     description:
-      "The Galaxy Z Fold demo entry highlights the large-format foldable silhouette inside Electronics Villa's catalog. Pricing and technical details remain placeholders in this demonstration.",
+      "Unfold a wider world of multitasking with the Galaxy Z Fold. Its large-format foldable screen makes it easy to work, stream and connect on the go. See it in person at Electronics Villa and let our team help you choose the right Galaxy for you.",
     mediaKey: "galaxy-z-fold",
     keywords: [
       "samsung",
@@ -78,9 +74,8 @@ export const products: readonly Product[] = [
       "smartphone",
       "phone",
       "mobile",
-      "demo",
     ],
-    variants: DEMO_VARIANTS,
+    variants: ["Phantom Black", "Navy"],
     priceLabel: PRICE_LABEL,
   },
   {
@@ -88,9 +83,9 @@ export const products: readonly Product[] = [
     name: "Galaxy Z Flip",
     categoryId: "smartphones",
     shortDescription:
-      "A compact foldable concept with a pocket-ready sculptural hinge.",
+      "Pocket-ready foldable design with a compact hinge and expressive cover screen.",
     description:
-      "The Galaxy Z Flip demonstration card showcases the compact foldable format within the Electronics Villa showroom. Product specifications, availability, and pricing are not stated in this demo.",
+      "Small when folded, full-featured when open. The Galaxy Z Flip brings a compact foldable format to your everyday carry, with a cover screen that keeps you moving. Explore the range at our Samsung Authorised Brand Showroom in Delhi.",
     mediaKey: "galaxy-z-flip",
     keywords: [
       "samsung",
@@ -101,7 +96,6 @@ export const products: readonly Product[] = [
       "smartphone",
       "phone",
       "mobile",
-      "demo",
     ],
     priceLabel: PRICE_LABEL,
   },
@@ -110,9 +104,9 @@ export const products: readonly Product[] = [
     name: "Neo QLED",
     categoryId: "tvs",
     shortDescription:
-      "A large-format television concept framed for the home cinema showcase.",
+      "Cinematic picture quality and sleek design for your living room.",
     description:
-      "The Neo QLED demo listing introduces a flagship television silhouette in the Electronics Villa showroom. No screen specifications, claims, or numeric pricing are provided in this demonstration catalog.",
+      "Bring the cinema home with Neo QLED. Sharp detail, rich colour and a clean, modern silhouette make it a striking centrepiece for movie nights, sport and gaming. Ask our showroom team about current screen sizes and exclusive Samsung offers.",
     mediaKey: "neo-qled",
     keywords: [
       "samsung",
@@ -121,10 +115,9 @@ export const products: readonly Product[] = [
       "television",
       "tv",
       "home entertainment",
-      "demo",
     ],
     badge: "Featured",
-    variants: DEMO_VARIANTS,
+    variants: ["65-inch", "75-inch"],
     priceLabel: PRICE_LABEL,
   },
   {
@@ -132,9 +125,9 @@ export const products: readonly Product[] = [
     name: "OLED",
     categoryId: "tvs",
     shortDescription:
-      "A slim, gallery-inspired television concept for home entertainment.",
+      "Deep contrast and vibrant colour in a slim, gallery-inspired frame.",
     description:
-      "The OLED demonstration entry represents the television lineup inside the storefront experience. Display specifications and pricing remain placeholders in this demo.",
+      "Samsung OLED televisions deliver deep blacks and lifelike colour in a slim design that blends into your space. Visit Electronics Villa to experience the picture in person and find the right fit for your room.",
     mediaKey: "oled",
     keywords: [
       "samsung",
@@ -142,7 +135,6 @@ export const products: readonly Product[] = [
       "television",
       "tv",
       "home entertainment",
-      "demo",
     ],
     priceLabel: PRICE_LABEL,
   },
@@ -151,9 +143,9 @@ export const products: readonly Product[] = [
     name: "Galaxy Book Pro",
     categoryId: "laptops",
     shortDescription:
-      "A portable laptop concept with a clean, precision workspace silhouette.",
+      "A sleek, lightweight laptop built for focused work and everyday productivity.",
     description:
-      "Review the Galaxy Book Pro as a demonstration laptop listing inside the Electronics Villa showroom. Hardware details, availability, and pricing are purposefully omitted from this demo.",
+      "The Galaxy Book Pro is made for work, study and creative projects, with a refined design that travels easily between home, office and campus. Explore the range at Electronics Villa and ask our team about the latest Galaxy Book options.",
     mediaKey: "galaxy-book-pro",
     keywords: [
       "samsung",
@@ -163,9 +155,8 @@ export const products: readonly Product[] = [
       "notebook",
       "computer",
       "workspace",
-      "demo",
     ],
-    variants: DEMO_VARIANTS,
+    variants: ["Graphite", "Silver"],
     priceLabel: PRICE_LABEL,
   },
   {
@@ -173,9 +164,9 @@ export const products: readonly Product[] = [
     name: "Galaxy Book 360",
     categoryId: "laptops",
     shortDescription:
-      "A convertible laptop concept built to flex between focus and creation.",
+      "A flexible 2-in-1 laptop that adapts from typing to sketching.",
     description:
-      "The Galaxy Book 360 demo card explores a convertible laptop format in the showroom catalog. Specifications, availability, and numeric price remain unstated in this demonstration listing.",
+      "Flip, fold and create with the Galaxy Book 360. Its convertible design moves effortlessly from laptop mode to tablet mode for notes, sketches and entertainment. See it hands-on at our Samsung Authorised Brand Showroom.",
     mediaKey: "galaxy-book-360",
     keywords: [
       "samsung",
@@ -185,7 +176,6 @@ export const products: readonly Product[] = [
       "laptop",
       "notebook",
       "computer",
-      "demo",
     ],
     priceLabel: PRICE_LABEL,
   },
@@ -194,9 +184,9 @@ export const products: readonly Product[] = [
     name: "Galaxy Tab",
     categoryId: "tablets",
     shortDescription:
-      "An expansive tablet and stylus concept staged for creative workflows.",
+      "An expansive canvas for work, study, streaming and creativity.",
     description:
-      "The Galaxy Tab demonstration entry brings the tablet category into the Electronics Villa showroom. Screen specifications, stylus details, and pricing remain placeholders in this demo.",
+      "The Galaxy Tab brings a large, vivid screen and stylus support together in one portable device. Perfect for notes, entertainment and creative work on the move. Explore the latest tablets at Electronics Villa.",
     mediaKey: "galaxy-tab",
     keywords: [
       "samsung",
@@ -206,10 +196,9 @@ export const products: readonly Product[] = [
       "stylus",
       "s pen",
       "slate",
-      "demo",
     ],
     badge: "New",
-    variants: DEMO_VARIANTS,
+    variants: ["Graphite", "Silver"],
     priceLabel: PRICE_LABEL,
   },
   {
@@ -217,9 +206,9 @@ export const products: readonly Product[] = [
     name: "Galaxy Buds",
     categoryId: "audio",
     shortDescription:
-      "Compact wireless earbuds staged inside a metallic dark-studio charging case.",
+      "Compact wireless sound that moves with you.",
     description:
-      "The Galaxy Buds demonstration listing introduces personal wireless audio to the Electronics Villa showroom. Battery, driver, and codec specifications are intentionally omitted in this demo.",
+      "Galaxy Buds deliver clear wireless audio in a pocket-sized charging case, ideal for commutes, workouts and calls on the go. Visit our showroom to try the range and ask about the latest offers.",
     mediaKey: "galaxy-buds",
     keywords: [
       "samsung",
@@ -230,10 +219,9 @@ export const products: readonly Product[] = [
       "audio",
       "headphones",
       "sound",
-      "demo",
     ],
     badge: "New",
-    variants: DEMO_VARIANTS,
+    variants: ["Graphite", "White"],
     priceLabel: PRICE_LABEL,
   },
   {
@@ -241,9 +229,9 @@ export const products: readonly Product[] = [
     name: "Q-Series Soundbar",
     categoryId: "audio",
     shortDescription:
-      "A sculptural soundbar and wireless subwoofer pair for living room cinema.",
+      "Room-filling home theatre sound in a clean, sculptural bar.",
     description:
-      "The Q-Series Soundbar demonstration entry showcases home theater audio alongside the television range. Channel counts, wattage, and pricing are intentionally omitted in this demo.",
+      "Complete your home entertainment setup with the Q-Series Soundbar and its wireless subwoofer. Pair it with your Samsung TV for a cinematic experience at home. Ask our team about matching options and offers.",
     mediaKey: "q-series-soundbar",
     keywords: [
       "samsung",
@@ -254,7 +242,6 @@ export const products: readonly Product[] = [
       "audio",
       "home theater",
       "sound",
-      "demo",
     ],
     priceLabel: PRICE_LABEL,
   },
@@ -263,9 +250,9 @@ export const products: readonly Product[] = [
     name: "Sound Tower",
     categoryId: "audio",
     shortDescription:
-      "A freestanding party-scale audio tower staged for dynamic spaces.",
+      "Big, bold sound for parties, gatherings and outdoor get-togethers.",
     description:
-      "The Sound Tower demonstration card introduces large-format vertical audio to the Electronics Villa catalog. Output specifications, lighting features, and pricing remain placeholders in this demo.",
+      "Turn up the atmosphere with the Samsung Sound Tower. A freestanding audio system built for powerful sound and dynamic spaces. See it at Electronics Villa and find the right audio setup for your next celebration.",
     mediaKey: "sound-tower",
     keywords: [
       "samsung",
@@ -274,7 +261,6 @@ export const products: readonly Product[] = [
       "party",
       "audio",
       "sound",
-      "demo",
     ],
     priceLabel: PRICE_LABEL,
   },
@@ -283,9 +269,9 @@ export const products: readonly Product[] = [
     name: "Bespoke 4-Door Flex Refrigerator",
     categoryId: "home-appliances",
     shortDescription:
-      "A flexible four-door refrigerator concept for the modern kitchen.",
+      "Flexible storage and a modern kitchen statement in one.",
     description:
-      "The Bespoke 4-Door Flex Refrigerator demo entry demonstrates how kitchen appliances sit within Electronics Villa's showroom. Capacity, specifications, and pricing are placeholders only.",
+      "Bring tailored style and flexible storage to your kitchen with the Bespoke 4-Door Flex Refrigerator. A statement appliance designed to fit the way your home lives. Visit our showroom to explore finishes and current offers.",
     mediaKey: "bespoke-4-door-flex-refrigerator",
     keywords: [
       "samsung",
@@ -295,9 +281,8 @@ export const products: readonly Product[] = [
       "kitchen",
       "home appliance",
       "appliances",
-      "demo",
     ],
-    variants: DEMO_VARIANTS,
+    variants: ["Matte Black", "Stainless Steel"],
     priceLabel: PRICE_LABEL,
   },
   {
@@ -305,9 +290,9 @@ export const products: readonly Product[] = [
     name: "Bespoke French Door Refrigerator",
     categoryId: "home-appliances",
     shortDescription:
-      "A French-door refrigerator concept with a calm architectural presence.",
+      "Generous storage with a calm, architectural finish.",
     description:
-      "The Bespoke French Door Refrigerator demonstration listing provides a second kitchen anchor in the catalog. No capacity, specification, or price claims are made here.",
+      "The Bespoke French Door Refrigerator combines generous interior space with a clean, considered exterior. An elegant answer to everyday kitchen storage. See the latest Samsung refrigerators at Electronics Villa.",
     mediaKey: "bespoke-french-door-refrigerator",
     keywords: [
       "samsung",
@@ -318,7 +303,6 @@ export const products: readonly Product[] = [
       "kitchen",
       "home appliance",
       "appliances",
-      "demo",
     ],
     priceLabel: PRICE_LABEL,
   },
@@ -327,9 +311,9 @@ export const products: readonly Product[] = [
     name: "Bespoke Washer-Dryer",
     categoryId: "home-appliances",
     shortDescription:
-      "A front-load washer-dryer concept set into a warm, architectural laundry room.",
+      "Smart laundry care that keeps your everyday routine effortless.",
     description:
-      "The Bespoke Washer-Dryer demo entry brings laundry care into the Electronics Villa catalog. Capacity, cycle specifications, and pricing are placeholders only.",
+      "Wash and dry in one smooth cycle with the Bespoke Washer-Dryer. Designed to make laundry day simpler and keep your utility space looking refined. Ask our showroom team about the latest Samsung laundry offers.",
     mediaKey: "bespoke-washer-dryer",
     keywords: [
       "samsung",
@@ -341,9 +325,8 @@ export const products: readonly Product[] = [
       "washing machine",
       "home appliance",
       "appliances",
-      "demo",
     ],
-    variants: DEMO_VARIANTS,
+    variants: ["White", "Graphite"],
     priceLabel: PRICE_LABEL,
   },
   {
@@ -351,9 +334,9 @@ export const products: readonly Product[] = [
     name: "WindFree Wall-Mount Air Conditioner",
     categoryId: "home-appliances",
     shortDescription:
-      "A wall-mounted climate concept framed for calm, minimalist rooms.",
+      "Gentle, evenly distributed cooling for calm, comfortable rooms.",
     description:
-      "The WindFree Wall-Mount Air Conditioner demo card represents home climate care inside the Electronics Villa catalog. Performance specifications and pricing are omitted from this demo.",
+      "Stay comfortable through every season with the WindFree Wall-Mount Air Conditioner, built for quiet, gentle cooling without direct cold drafts. Explore the range and ask our team about current offers.",
     mediaKey: "windfree-wall-mount-air-conditioner",
     keywords: [
       "samsung",
@@ -364,9 +347,8 @@ export const products: readonly Product[] = [
       "cooling",
       "home appliance",
       "appliances",
-      "demo",
     ],
-    variants: DEMO_VARIANTS,
+    variants: ["Clean White", "Graphite"],
     priceLabel: PRICE_LABEL,
   },
   {
@@ -374,9 +356,9 @@ export const products: readonly Product[] = [
     name: "Galaxy Watch",
     categoryId: "wearables",
     shortDescription:
-      "A wrist-worn companion concept for a connected everyday routine.",
+      "Your everyday health and fitness companion on your wrist.",
     description:
-      "The Galaxy Watch demo listing shows how wearables sit inside the showroom. Sensors, battery claims, specifications, and pricing are intentionally absent in this demo.",
+      "Stay connected and on top of your day with Galaxy Watch. Track activity, monitor your wellbeing and keep notifications close at hand in a refined everyday design. Discover the collection at Electronics Villa.",
     mediaKey: "galaxy-watch",
     keywords: [
       "samsung",
@@ -385,7 +367,6 @@ export const products: readonly Product[] = [
       "wearable",
       "smartwatch",
       "fitness",
-      "demo",
     ],
     priceLabel: PRICE_LABEL,
   },
@@ -394,9 +375,9 @@ export const products: readonly Product[] = [
     name: "Galaxy Watch Ultra",
     categoryId: "wearables",
     shortDescription:
-      "A rugged titanium wearable concept staged for the showroom's premium tier.",
+      "A rugged titanium smartwatch built for adventure and peak performance.",
     description:
-      "The Galaxy Watch Ultra demonstration card brings a bold wearable silhouette to the Electronics Villa showcase. Technical details, availability, and pricing remain placeholders in this demo.",
+      "The Galaxy Watch Ultra is crafted for demanding days, with a bold titanium design and advanced tracking for outdoor training and everyday challenges. Try it on at our Samsung Authorised Brand Showroom.",
     mediaKey: "galaxy-watch-ultra",
     keywords: [
       "samsung",
@@ -406,9 +387,8 @@ export const products: readonly Product[] = [
       "wearable",
       "smartwatch",
       "outdoor",
-      "demo",
     ],
-    variants: DEMO_VARIANTS,
+    variants: ["Titanium Gray", "Titanium White"],
     priceLabel: PRICE_LABEL,
   },
 ];
@@ -420,7 +400,7 @@ export function getProductBySlug(slug: string): Product | undefined {
 export function getProductBySlugOrThrow(slug: string): Product {
   const product = getProductBySlug(slug);
   if (!product) {
-    throw new Error(`Unknown demo product: ${slug}`);
+    throw new Error(`Unknown product: ${slug}`);
   }
   return product;
 }

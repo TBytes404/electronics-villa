@@ -39,6 +39,7 @@ export interface ContactChannel {
   label: string;
   value: string;
   note: string;
+  href?: string;
 }
 
 export interface SocialLink {
@@ -52,20 +53,23 @@ export const CONTACT_CHANNELS: readonly ContactChannel[] = [
   {
     id: "email",
     label: "Email",
-    value: "enquiries@electronicsvilla.example",
-    note: "Demo placeholder",
+    value: "info@electronicsvilla.com",
+    note: "Email our team",
   },
   {
     id: "phone",
     label: "Phone",
-    value: "+1 555 0100",
-    note: "Demo placeholder",
+    value: "+91 99991 18723",
+    note: "Call our showroom",
+    href: "tel:+919999118723",
   },
   {
     id: "address",
     label: "Address",
-    value: "Address to be confirmed",
-    note: "Demo placeholder",
+    value:
+      "No B5/A, Kanti Nagar Ext Rd, opposite Metro Pillar No P123, Kanti Nagar Extension, Seelampur, Shahdara, New Delhi, Delhi, 110032, India",
+    note: "Visit our showroom",
+    href: "https://maps.app.goo.gl/c25YsKsDrRchxjxr9",
   },
 ];
 
@@ -73,31 +77,44 @@ export const SOCIAL_LINKS: readonly SocialLink[] = [
   {
     id: "instagram",
     name: "Instagram",
-    href: null,
-    note: "Demo placeholder — profile link not configured",
+    href: "https://www.instagram.com/electronicsvilla",
+    note: "Showroom updates",
   },
   {
     id: "facebook",
     name: "Facebook",
-    href: null,
-    note: "Demo placeholder — profile link not configured",
+    href: "https://www.facebook.com/share/1AFh9npzg8/",
+    note: "Connect with us",
+  },
+  {
+    id: "threads",
+    name: "Threads",
+    href: "https://www.threads.com/@electronicsvilla",
+    note: "Join the conversation",
   },
   {
     id: "youtube",
     name: "YouTube",
-    href: null,
-    note: "Demo placeholder — profile link not configured",
+    href: "https://youtube.com/@technicaldemoji",
+    note: "Watch product videos",
+  },
+  {
+    id: "whatsapp",
+    name: "WhatsApp Channel",
+    href: "https://www.whatsapp.com/channel/0029Vb7FvDgBfxo5d21Bz913",
+    note: "Get the latest offers",
   },
 ];
 
 export const siteConfig = {
   brandName: "Electronics Villa",
   tagline: "Powering Your Digital Life",
+  showroomLine: "Samsung Authorised Brand Showroom",
   description:
-    "A Samsung-focused electronics retailer demonstration storefront for exploring products, categories, and enquiries.",
-  demoNotice:
-    "This is an interactive demonstration storefront. Product data, pricing placeholders, contact details, and imagery slots are shown for demonstration purposes only; nothing is transmitted or fulfilled.",
-  enquiryEmail: "enquiries@electronicsvilla.example",
+    "Samsung Authorised Brand Showroom in Delhi — explore the latest Samsung smartphones, TVs, laptops, appliances and wearables with exclusive offers and benefits.",
+  showroomPromise:
+    "Samsung Authorised Brand Showroom — get exclusive offers and benefits on Samsung products, with expert guidance from our team in Delhi.",
+  enquiryEmail: "info@electronicsvilla.com",
   copyrightName: "Electronics Villa",
-  footerTagline: "Powering Your Digital Life — demo storefront experience.",
+  footerTagline: "Powering Your Digital Life — Samsung Authorised Brand Showroom.",
 } as const;

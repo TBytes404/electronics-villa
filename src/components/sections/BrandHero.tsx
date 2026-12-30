@@ -171,7 +171,7 @@ export function BrandHero() {
               className="eyebrow text-muted"
             >
               <span aria-hidden="true" className="h-px w-6 bg-line" />
-              Consumer electronics · Demo showroom
+              Consumer electronics · Samsung Authorised Brand Showroom
             </motion.p>
 
             <div className="relative mt-5 sm:mt-6">
@@ -286,7 +286,7 @@ export function BrandHero() {
                 />
               </a>
               <p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-muted">
-                12 demo products · 6 category cards
+                Explore our Samsung range in store
               </p>
             </motion.div>
           </div>

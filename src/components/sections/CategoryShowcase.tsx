@@ -113,8 +113,8 @@ export function CategoryShowcase() {
             Shop by category
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-            Six distinct corners of the Electronics Villa demo showroom, each
-            leading directly into the matching catalog view.
+            Explore Samsung smartphones, televisions, laptops, audio, tablets
+            and home appliances, each curated for everyday life.
           </p>
         </Reveal>
 

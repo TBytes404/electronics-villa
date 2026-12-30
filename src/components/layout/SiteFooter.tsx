@@ -45,9 +45,9 @@ export function SiteFooter({ year }: SiteFooterProps) {
             </p>
             <p className="mt-5 rounded-panel border border-line/70 bg-surface/60 p-3.5 text-xs leading-relaxed text-muted">
               <span className="mb-1 block font-mono text-[0.56rem] font-medium uppercase tracking-[0.2em] text-accent-soft">
-                Demo notice
+                {siteConfig.showroomLine}
               </span>
-              {siteConfig.demoNotice}
+              {siteConfig.showroomPromise}
             </p>
           </div>
 
@@ -132,7 +132,7 @@ export function SiteFooter({ year }: SiteFooterProps) {
           <p>
             © {year} {siteConfig.copyrightName}
           </p>
-          <p>Demo storefront · Placeholder media · Not a live store</p>
+          <p>Samsung Authorised Brand Showroom · New Delhi</p>
         </div>
       </div>
     </footer>

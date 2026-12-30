@@ -125,14 +125,14 @@ export function ProductDetailDialog({ onClosed }: ProductDetailDialogProps) {
                       className="w-full"
                     />
                     <p className="mt-3 hidden font-mono text-[0.58rem] uppercase tracking-[0.18em] text-muted md:block">
-                      Demo media placeholder slot · 4:3 product frame
+                      Electronics Villa · Samsung Authorised Brand Showroom
                     </p>
                   </div>
 
                   <div className="flex flex-col p-5 pr-14 sm:p-6 sm:pr-14 md:p-8 md:pr-10">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="rounded-full border border-line bg-background/60 px-2.5 py-1 font-mono text-[0.56rem] font-medium uppercase tracking-[0.18em] text-muted">
-                        Demo listing
+                        Samsung
                       </span>
                       <span className="font-mono text-[0.58rem] uppercase tracking-[0.2em] text-accent-soft">
                         {getCategoryLabel(product.categoryId)}
@@ -154,11 +154,11 @@ export function ProductDetailDialog({ onClosed }: ProductDetailDialogProps) {
                     {product.variants && product.variants.length > 0 ? (
                       <fieldset className="mt-6 border-t border-line/70 pt-5">
                         <legend className="font-mono text-[0.62rem] font-medium uppercase tracking-[0.22em] text-muted">
-                          Demo options
+                          Choose your option
                         </legend>
                         <p className="mt-1.5 text-xs leading-relaxed text-muted">
-                          Single-select demonstration options only — not
-                          product specifications or configurations.
+                          Tell us your preferred finish or size and we&apos;ll
+                          include it in your enquiry.
                         </p>
                         <div className="mt-3 flex flex-wrap gap-2">
                           {product.variants.map((variant) => (
@@ -169,7 +169,7 @@ export function ProductDetailDialog({ onClosed }: ProductDetailDialogProps) {
                             >
                               <input
                                 type="radio"
-                                name={`demo-variant-${product.slug}`}
+                                name={`variant-${product.slug}`}
                                 value={variant}
                                 checked={selectedVariant === variant}
                                 onChange={() => setSelectedVariant(variant)}
@@ -202,10 +202,9 @@ export function ProductDetailDialog({ onClosed }: ProductDetailDialogProps) {
                     </div>
 
                     <p className="mt-5 text-xs leading-relaxed text-muted">
-                      Demonstration listing: pricing, specifications, and
-                      availability are intentionally omitted. Contact details
-                      are demo placeholders and nothing is submitted to a
-                      server.
+                      Pricing and availability are confirmed on enquiry. Contact
+                      our showroom team for current Samsung offers and
+                      benefits.
                     </p>
                   </div>
                 </div>

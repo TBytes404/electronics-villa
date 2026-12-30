@@ -59,8 +59,8 @@ export function SearchDialog({ onClosed }: SearchDialogProps) {
   const trimmedQuery = query.trim();
   const hasQuery = normalizeSearchText(query).length > 0;
   const countMessage = hasQuery
-    ? `${results.length} demo ${results.length === 1 ? "product" : "products"} match “${trimmedQuery}”`
-    : `${results.length} demo products available`;
+    ? `${results.length} ${results.length === 1 ? "product" : "products"} match “${trimmedQuery}”`
+    : `${results.length} products available`;
 
   const handleOpenChange = useCallback(
     (nextOpen: boolean) => {
@@ -115,13 +115,13 @@ export function SearchDialog({ onClosed }: SearchDialogProps) {
         >
           <div className="flex items-start justify-between gap-4 border-b border-line/70 px-5 pb-4 pt-5 sm:px-6">
             <div className="min-w-0">
-              <p className="eyebrow text-accent-soft">Demo catalog search</p>
+              <p className="eyebrow text-accent-soft">Product search</p>
               <DialogTitle className="mt-2 text-xl font-semibold sm:text-2xl">
-                Search demo products
+                Search products
               </DialogTitle>
               <DialogDescription className="mt-1 text-xs sm:text-sm">
-                Search demonstration catalog data only — product names,
-                categories, and keywords. No live inventory is queried.
+                Find a product by name, category or keyword — from smartphones
+                and TVs to home appliances and wearables.
               </DialogDescription>
             </div>
             <DialogClose aria-label="Close search">
@@ -134,7 +134,7 @@ export function SearchDialog({ onClosed }: SearchDialogProps) {
               htmlFor="search-dialog-input"
               className="mb-2 block font-mono text-[0.62rem] uppercase tracking-[0.22em] text-muted"
             >
-              Search the demo catalog
+              Search the catalog
             </label>
             <div className="relative">
               <Search
@@ -220,11 +220,11 @@ export function SearchDialog({ onClosed }: SearchDialogProps) {
             ) : (
               <div className="flex flex-col items-center gap-3 rounded-panel border border-dashed border-line px-4 py-10 text-center">
                 <p className="text-sm font-medium text-foreground">
-                  No demo products match “{trimmedQuery}”.
+                  No products match “{trimmedQuery}”.
                 </p>
                 <p className="max-w-sm text-xs leading-relaxed text-muted">
-                  Try a different product name, category, or keyword. Search is
-                  limited to this demonstration catalog.
+                  Try a different product name, category or keyword, or contact
+                  our showroom team for help finding what you need.
                 </p>
                 <button
                   type="button"

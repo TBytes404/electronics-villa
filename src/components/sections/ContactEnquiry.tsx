@@ -30,11 +30,11 @@ export function ContactEnquiry() {
             Enquiry desk
           </p>
           <h3 className="mt-3 text-xl font-semibold tracking-[-0.02em] text-foreground sm:text-2xl">
-            {product ? "Product reference attached" : "Start a demo enquiry"}
+            {product ? "Product enquiry ready" : "Start your enquiry"}
           </h3>
         </div>
         <span className="shrink-0 rounded-full border border-line bg-background/60 px-2.5 py-1 font-mono text-[0.54rem] font-medium uppercase tracking-[0.18em] text-muted">
-          Demo only
+          We&apos;re here to help
         </span>
       </div>
 
@@ -64,8 +64,8 @@ export function ContactEnquiry() {
               </p>
             ) : null}
             <p className="mt-3 text-xs leading-relaxed text-muted">
-              This reference exists only in the current page session. Selecting
-              another product replaces it.
+              Your selected product will be included in the email. Choose
+              another product to replace it.
             </p>
           </>
         ) : (
@@ -74,10 +74,10 @@ export function ContactEnquiry() {
               No product reference selected
             </p>
             <p className="mt-2 text-xs leading-relaxed text-muted sm:text-sm">
-              Browse the demo catalog and choose{" "}
+              Browse our catalog and choose{" "}
               <span className="text-foreground/90">Contact / Enquire</span> on
-              any product to attach its name and optional demo option here.
-              You can still open a general demo email draft below.
+              any product to attach its details here, or compose a general
+              enquiry below.
             </p>
           </>
         )}
@@ -86,11 +86,11 @@ export function ContactEnquiry() {
       <div className="relative mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
         <a
           href={mailtoHref}
-          data-demo-mailto=""
+          data-enquiry-mailto=""
           className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-pill bg-primary px-5 py-2.5 font-mono text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-primary-foreground transition-[background-color,color] duration-200 hover:bg-accent-soft hover:text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft motion-safe:active:scale-[0.98] motion-reduce:transition-none"
         >
           <Mail aria-hidden="true" className="size-3.5" />
-          {product ? "Open demo email draft" : "Open general email draft"}
+          {product ? "Email your enquiry" : "Compose an email"}
         </a>
 
         {product ? (
@@ -107,14 +107,10 @@ export function ContactEnquiry() {
       </div>
 
       <p className="relative mt-5 text-xs leading-relaxed text-muted">
-        The draft action opens a pre-addressed{" "}
-        <code className="rounded bg-background/70 px-1 py-0.5 font-mono text-[0.68rem] text-foreground/90">
-          mailto:
-        </code>{" "}
-        message to{" "}
-        <span className="text-foreground/85">{siteConfig.enquiryEmail}</span>{" "}
-        using your own email app. Nothing is transmitted, stored, or fulfilled
-        by this demonstration storefront.
+        Opens your email app with a pre-addressed message to{" "}
+        <span className="text-foreground/85">{siteConfig.enquiryEmail}</span>,
+        including your selected product details. You can review and send it
+        yourself.
       </p>
     </div>
   );

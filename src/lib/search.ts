@@ -12,7 +12,7 @@ export function normalizeSearchText(value: string): string {
 }
 
 /**
- * Pure demo-catalog search. Empty query returns all products. Matches across
+ * Pure catalog search. Empty query returns all products. Matches across
  * name, category label, keywords, and descriptions, ignoring case/diacritics.
  */
 export function searchProducts(

@@ -88,7 +88,7 @@ function PromoBanner({
         />
 
         <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-line/70 bg-background/70 px-2.5 py-1 font-mono text-[0.54rem] font-medium uppercase tracking-[0.18em] text-muted backdrop-blur-sm">
-          Demo banner
+          Samsung Showroom
         </span>
       </div>
 
@@ -117,8 +117,7 @@ function PromoBanner({
             />
           </a>
           <span className="font-mono text-[0.56rem] uppercase tracking-[0.18em] text-muted">
-            Media slot: {promotionalMedia[promo.mediaKey].width}×
-            {promotionalMedia[promo.mediaKey].height} · 16:10
+            Exclusive offers in store
           </span>
         </div>
       </div>
@@ -153,8 +152,8 @@ export function PromotionalShowcase() {
             Stories from the showroom floor
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-            Three demonstration features staged as editorial banners, each
-            leading to a matching slice of the demo catalog.
+            Discover the latest Samsung highlights, from Galaxy AI to home
+            entertainment and intelligent appliances.
           </p>
         </Reveal>
 

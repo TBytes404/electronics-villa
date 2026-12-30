@@ -28,7 +28,7 @@ export function MediaPlaceholder({
   return (
     <div
       role="img"
-      aria-label={`${slot.label} placeholder, ${slot.width} by ${slot.height}, ${ratio}`}
+      aria-label={`${slot.label}, image available on request`}
       data-tone={slot.tone}
       data-media-placeholder=""
       data-slot-key={slot.key}
@@ -73,7 +73,7 @@ export function MediaPlaceholder({
             aria-hidden="true"
             className={compact ? "size-2.5" : "size-3"}
           />
-          {compact ? "Slot" : "Placeholder"}
+          {compact ? "View" : "Image coming soon"}
           {isOverlay ? (
             <span className="truncate text-foreground/80">
               · {slot.label} · {slot.width}×{slot.height} · {ratio}

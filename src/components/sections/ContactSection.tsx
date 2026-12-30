@@ -37,9 +37,9 @@ export function ContactSection() {
                 Let&apos;s talk about what you&apos;re looking for.
               </h2>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-                Every contact detail below is a clearly labeled demo
-                placeholder. Use the enquiry desk to attach a demo product and
-                open a pre-filled email draft in your own mail app.
+                Have a question about a Samsung product or want to check
+                availability? Reach out to our team for expert guidance and the
+                latest showroom offers.
               </p>
             </Reveal>
 
@@ -56,6 +56,12 @@ export function ContactSection() {
                     const Icon =
                       CHANNEL_ICONS[channel.id as keyof typeof CHANNEL_ICONS] ??
                       Mail;
+                    const href =
+                      channel.href ??
+                      (channel.id === "email"
+                        ? `mailto:${siteConfig.enquiryEmail}`
+                        : undefined);
+                    const isExternal = href?.startsWith("http");
                     return (
                       <li
                         key={channel.id}
@@ -69,10 +75,12 @@ export function ContactSection() {
                             <p className="font-mono text-[0.54rem] uppercase tracking-[0.2em] text-muted">
                               {channel.label} · {channel.note}
                             </p>
-                            {channel.id === "email" ? (
+                            {href ? (
                               <a
-                                href={`mailto:${siteConfig.enquiryEmail}`}
-                                className="mt-1 inline-flex break-all text-sm text-foreground transition-colors hover:text-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft motion-reduce:transition-none"
+                                href={href}
+                                target={isExternal ? "_blank" : undefined}
+                                rel={isExternal ? "noreferrer" : undefined}
+                                className="mt-1 inline-flex break-words text-sm text-foreground transition-colors hover:text-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft motion-reduce:transition-none"
                               >
                                 {channel.value}
                               </a>
@@ -92,7 +100,7 @@ export function ContactSection() {
               <div className="flex flex-col gap-5">
                 <div className="rounded-panel border border-line/70 bg-surface/50 p-5 sm:p-6">
                   <h3 className="font-mono text-[0.62rem] font-medium uppercase tracking-[0.24em] text-accent-soft">
-                    Social placeholders
+                    Follow our showroom
                   </h3>
                   <ul className="mt-4 flex flex-col gap-3">
                     {SOCIAL_LINKS.map((social) => (
@@ -103,6 +111,8 @@ export function ContactSection() {
                         {social.href ? (
                           <a
                             href={social.href}
+                            target="_blank"
+                            rel="noreferrer"
                             className="inline-flex items-center gap-1.5 text-foreground/90 transition-colors hover:text-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft motion-reduce:transition-none"
                           >
                             {social.name}
@@ -126,10 +136,10 @@ export function ContactSection() {
 
                 <div className="rounded-panel border border-line/70 bg-surface/50 p-4 sm:p-5">
                   <p className="font-mono text-[0.56rem] font-medium uppercase tracking-[0.22em] text-accent-soft">
-                    Demo placeholder notice
+                    {siteConfig.showroomLine}
                   </p>
                   <p className="mt-2 text-xs leading-relaxed text-muted sm:text-sm">
-                    {siteConfig.demoNotice}
+                    {siteConfig.showroomPromise}
                   </p>
                 </div>
               </div>

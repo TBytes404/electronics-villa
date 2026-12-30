@@ -154,7 +154,7 @@ export function FloatingPillHeader() {
               ref={searchButtonRef}
               type="button"
               data-search-trigger=""
-              aria-label="Search demo products"
+              aria-label="Search products"
               aria-haspopup="dialog"
               onClick={(event) => openSearch(event.currentTarget)}
               className={cn(

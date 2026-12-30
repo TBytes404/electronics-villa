@@ -5,19 +5,19 @@ import { siteConfig } from "@/data/site";
 
 const ABOUT_PILLARS = [
   {
-    label: "Category-first",
+    label: "Curated range",
     detail:
-      "Six clear entry points make it simple to move from a category card to the matching product slice.",
+      "Explore the latest Samsung lineup across smartphones, televisions, laptops, audio, wearables and home appliances.",
   },
   {
-    label: "Spotlight over noise",
+    label: "Expert guidance",
     detail:
-      "Product listings focus on visual presence and plain-language context instead of invented spec sheets.",
+      "Talk to our showroom team for straightforward advice and help choosing the right product for your needs.",
   },
   {
-    label: "Direct conversation",
+    label: "Exclusive offers",
     detail:
-      "Every demo product can be attached to an enquiry reference and turned into a pre-filled email draft.",
+      "Ask about current Samsung offers and benefits available at our Samsung Authorised Brand Showroom in Delhi.",
   },
 ];
 
@@ -39,15 +39,14 @@ export function AboutSection() {
               id="about-heading"
               className="mt-5 max-w-xl text-balance text-section font-semibold text-foreground"
             >
-              A considered way to explore{" "}
-              <span className="text-accent-soft">{siteConfig.brandName}</span>
-              &apos;s electronics.
+              Your Samsung showroom in the heart of{" "}
+              <span className="text-accent-soft">Delhi</span>.
             </h2>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
-              {siteConfig.brandName} is presented as a Samsung-focused
-              electronics retailer concept — a demo storefront created to show
-              how products, categories, and enquiries can feel like one
-              continuous editorial experience.
+              {siteConfig.brandName} is a{" "}
+              {siteConfig.showroomLine.toLowerCase()} in Seelampur, Delhi,
+              bringing the latest Galaxy smartphones, TVs, laptops, appliances
+              and wearables together in one place.
             </p>
           </Reveal>
 
@@ -56,10 +55,9 @@ export function AboutSection() {
             delay={0.08}
           >
             <p className="text-lg leading-relaxed text-foreground/90">
-              The idea is simple: technology should feel approachable before
-              it feels technical. This demonstration pairs a dark gallery
-              atmosphere with straightforward navigation, honest demo labels,
-              and a short path from browsing to asking a question.
+              From choosing your next Galaxy phone to upgrading your home with
+              Bespoke appliances, our team helps you compare options, understand
+              current offers and make a confident choice.
             </p>
 
             <ul className="mt-7 divide-y divide-line/70 border-y border-line/70">
@@ -102,8 +100,7 @@ export function AboutSection() {
             </div>
 
             <p className="mt-5 text-xs leading-relaxed text-muted">
-              Demonstration copy only. No years in business, awards, store
-              counts, or customer figures are claimed.
+              Visit us in Kanti Nagar Extension, Seelampur, Shahdara, New Delhi.
             </p>
           </Reveal>
         </div>

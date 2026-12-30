@@ -69,7 +69,7 @@ export function MobileNavDialog({
                 Navigation
               </DialogTitle>
               <DialogDescription className="mt-1 text-xs">
-                Primary sections and demo catalog search.
+                Explore our showroom and search the Samsung lineup.
               </DialogDescription>
             </div>
             <DialogClose aria-label="Close navigation menu">
@@ -131,16 +131,16 @@ export function MobileNavDialog({
             >
               <span>
                 <span className="block font-mono text-[0.62rem] font-medium uppercase tracking-[0.18em] text-foreground">
-                  Search demo products
+                  Search products
                 </span>
                 <span className="mt-0.5 block text-xs text-muted">
-                  Open the demo catalog search dialog
+                  Find a product by name, category or keyword
                 </span>
               </span>
               <Search aria-hidden="true" className="size-4 shrink-0 text-accent-soft" />
             </button>
             <p className="mt-4 font-mono text-[0.56rem] uppercase tracking-[0.16em] text-muted">
-              Demo placeholder · {siteConfig.enquiryEmail}
+              Need help? {siteConfig.enquiryEmail}
             </p>
           </div>
         </DialogPopup>

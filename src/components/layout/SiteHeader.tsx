@@ -80,7 +80,7 @@ export function SiteHeader() {
               ref={searchButtonRef}
               type="button"
               data-search-trigger=""
-              aria-label="Search demo products"
+              aria-label="Search products"
               aria-haspopup="dialog"
               onClick={(event) => openSearch(event.currentTarget)}
               className="inline-flex size-9 items-center justify-center rounded-full border border-line/70 bg-surface/55 text-foreground transition-colors hover:border-accent-soft/45 hover:bg-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft motion-reduce:transition-none"

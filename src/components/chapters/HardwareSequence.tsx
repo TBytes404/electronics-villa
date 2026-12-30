@@ -215,6 +215,7 @@ export function HardwareSequence() {
                   src={withBasePath(media.desktop.src)}
                   alt={media.alt}
                   fill
+                  loading="eager"
                   unoptimized
                   sizes="100vw"
                   className="z-20 object-contain drop-shadow-[0_18px_50px_rgba(7,7,9,0.18)]"
@@ -286,7 +287,7 @@ export function HardwareSequence() {
           return (
             <article key={step.id} className="relative bg-background">
               <div className="relative aspect-[9/14] w-full overflow-hidden bg-[#070709] lg:aspect-video">
-                <picture>
+                <picture className="absolute inset-0 block">
                   <source
                     media="(min-width: 1024px)"
                     srcSet={withBasePath(media.desktop.src)}

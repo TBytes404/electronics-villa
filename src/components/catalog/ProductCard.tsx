@@ -41,9 +41,6 @@ export function ProductCard({ product }: ProductCardProps) {
           className="rounded-card border-line/60"
           imageClassName="transition-transform duration-500 ease-out group-hover:scale-[1.04] group-focus-visible:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-focus-visible:scale-100"
         />
-        <span className="absolute left-2.5 top-2.5 rounded-full border border-line/80 bg-background/80 px-2 py-0.5 font-mono text-[0.54rem] font-medium uppercase tracking-[0.16em] text-muted backdrop-blur-sm">
-          Demo
-        </span>
         {product.badge ? (
           <span className="absolute right-2.5 top-2.5 rounded-full border border-accent-soft/30 bg-background/80 px-2 py-0.5 font-mono text-[0.54rem] font-medium uppercase tracking-[0.16em] text-accent-soft backdrop-blur-sm">
             {product.badge}

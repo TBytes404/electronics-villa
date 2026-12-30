@@ -17,7 +17,7 @@ export const promotions: readonly Promotion[] = [
     eyebrow: "01 / Galaxy AI",
     title: "Experience Galaxy AI",
     description:
-      "A demonstration banner for the Galaxy AI story, pairing a stacked smartphone composition with a direct path into the demo smartphone range.",
+      "Discover how Galaxy AI brings smarter everyday experiences to the latest Galaxy smartphones, from effortless photo editing to instant translation.",
     mediaKey: "galaxy-ai",
     ctaLabel: "Explore Smartphones",
     targetFilter: "smartphones",
@@ -27,7 +27,7 @@ export const promotions: readonly Promotion[] = [
     eyebrow: "02 / Home Entertainment",
     title: "Upgrade your home entertainment",
     description:
-      "A cinema-inspired banner concept for televisions, designed to lead visitors straight to the demo TV selection.",
+      "Turn your living room into a home cinema with Samsung Neo QLED and OLED televisions, crafted for stunning picture quality and immersive sound.",
     mediaKey: "home-entertainment",
     ctaLabel: "Explore TVs",
     targetFilter: "tvs",
@@ -37,7 +37,7 @@ export const promotions: readonly Promotion[] = [
     eyebrow: "03 / Intelligent Home",
     title: "Discover intelligent home appliances",
     description:
-      "A considered look at connected kitchen and climate concepts, with a shortcut to the demo home appliance catalog.",
+      "Upgrade your home with smart Bespoke refrigerators, laundry care and climate solutions designed for modern living, with exclusive offers available in store.",
     mediaKey: "intelligent-home-appliances",
     ctaLabel: "Explore Home Appliances",
     targetFilter: "home-appliances",
