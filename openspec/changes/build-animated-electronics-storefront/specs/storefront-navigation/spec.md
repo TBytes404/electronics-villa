@@ -1,0 +1,82 @@
+# Spec Delta
+
+## Purpose
+
+Provides persistent wayfinding across the single-page storefront: primary anchor navigation, current-section feedback, responsive mobile navigation, and product search.
+
+## ADDED Requirements
+
+### Requirement: Primary navigation destinations
+The header SHALL present the Electronics Villa identity and links labeled Home, Brands, Products, About, and Contact. Activating a link MUST move the viewport to the matching in-page section, update the URL fragment, and leave the section heading unobscured by the sticky header.
+
+#### Scenario: Desktop anchor navigation
+- **WHEN** a visitor activates the "Products" link in the desktop header
+- **THEN** the viewport moves to the Products section, the URL fragment becomes `#products`, and the section heading is fully visible below the header
+
+#### Scenario: Mobile anchor navigation
+- **WHEN** a visitor selects "About" from the mobile navigation
+- **THEN** the mobile navigation closes and the viewport moves to the About section with `#about` reflected in the URL
+
+### Requirement: Header appearance on scroll
+The header SHALL appear transparent or near-transparent at the top of the page and transition to a defined dark surface with a subtle boundary once the page is scrolled away from the hero start. The transition MUST NOT change the header's height or shift page content.
+
+#### Scenario: Scrolled header background
+- **WHEN** the visitor scrolls down past the top of the page
+- **THEN** the header background transitions to its dark surface and remains fixed in place without resizing the page content
+
+#### Scenario: Returning to the top
+- **WHEN** the visitor scrolls back to the top of the page
+- **THEN** the header returns to its initial transparent or near-transparent appearance
+
+### Requirement: Active navigation indicator
+The header SHALL visually indicate which of the five primary sections is currently in view, and the active link MUST expose its current state programmatically. The indicator MUST move to the newly active item without delaying or blocking navigation, and no primary item is active while none of the primary sections is in view.
+
+#### Scenario: Hero is active
+- **WHEN** the Home section occupies the primary reading area of the viewport
+- **THEN** Home is marked active visually and programmatically
+
+#### Scenario: Indicator moves with scroll
+- **WHEN** the visitor scrolls from Home into Products
+- **THEN** the active marker moves from Home to Products and the current-state attribute is removed from Home and applied to Products
+
+#### Scenario: No primary section is active
+- **WHEN** a non-navigation section, such as the promotional showcase, is the primary section in view
+- **THEN** no primary navigation item is marked active
+
+### Requirement: Mobile navigation drawer
+Below the desktop breakpoint, the header SHALL replace the primary link row with a menu control that opens a mobile navigation drawer containing all primary links. The drawer MUST keep keyboard focus within its content while open, close on Escape, outside interaction, or link selection, and return focus to the menu control after dismissal.
+
+#### Scenario: Opening the mobile drawer
+- **WHEN** a visitor activates the menu control on a narrow viewport
+- **THEN** the drawer opens with the primary links and search entry visible and focus moved into the drawer
+
+#### Scenario: Dismissing with Escape
+- **WHEN** the mobile drawer is open and the visitor presses Escape
+- **THEN** the drawer closes and focus returns to the menu control
+
+#### Scenario: Selecting a link from the drawer
+- **WHEN** the visitor selects a primary link inside the open drawer
+- **THEN** the drawer closes and the page moves to the selected section
+
+#### Scenario: Outside interaction on mobile
+- **WHEN** the drawer is open and the visitor activates content outside the drawer
+- **THEN** the drawer closes without activating the obscured page content
+
+### Requirement: Product search
+The header SHALL provide a search control that opens a search dialog for the demo catalog. Typing MUST filter products by name, category, or keyword, and the dialog MUST show an empty state when nothing matches. The dialog MUST close on Escape or outside interaction, and selecting a result MUST open that product's detail view.
+
+#### Scenario: Searching for a product
+- **WHEN** a visitor opens search and types a query that matches a product name or category
+- **THEN** the dialog lists the matching products and announces the result count
+
+#### Scenario: Opening a search result
+- **WHEN** a visitor selects a product from the search results
+- **THEN** the search dialog closes and the product detail view opens for the selected product
+
+#### Scenario: No matching products
+- **WHEN** the visitor's search query matches no product
+- **THEN** the dialog shows a clear no-results message and offers a way to clear the query
+
+#### Scenario: Dismissing search
+- **WHEN** the search dialog is open and the visitor presses Escape
+- **THEN** the dialog closes and focus returns to the header search control
