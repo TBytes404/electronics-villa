@@ -11,6 +11,12 @@ export interface StageSlide {
   description: string;
   /** Product media slot rendered full-bleed without rounded card framing. */
   mediaKey: ProductMediaKey;
+  /**
+   * Optional looping background video for this stage. When present, it
+   * replaces the still image as the full-bleed slide media; the product media
+   * slot above doubles as the video poster / fallback frame.
+   */
+  videoSrc?: string;
   /** Target filter applied when clicking the primary CTA. */
   filterId: FilterId;
   ctaLabel: string;
@@ -29,6 +35,7 @@ export const stageSlides: readonly StageSlide[] = [
     description:
       "Flagship smartphones and foldables. Browse the current range or request pricing.",
     mediaKey: "galaxy-z-flip",
+    videoSrc: "/video-1.mp4",
     filterId: "smartphones",
     ctaLabel: "Explore Smartphones",
     accentHex: "#1B64F2",
