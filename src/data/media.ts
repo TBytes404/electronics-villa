@@ -290,13 +290,13 @@ export type PromotionalMediaKey = keyof typeof promotionalMedia;
 export const brandMedia = {
   electronicsVillaMark: defineSlot({
     key: "electronics-villa-mark",
-    path: "/images/brand/electronics-villa-mark.webp",
-    width: 128,
-    height: 128,
+    path: "/images/brand/electronics-villa-mark.svg",
+    width: 64,
+    height: 64,
     alt: "Electronics Villa logo",
     label: "Electronics Villa logo",
     tone: "blue",
-    src: "/images/brand/electronics-villa-mark.webp",
+    src: "/images/brand/electronics-villa-mark.svg",
   }),
   samsungWordmark: defineSlot({
     key: "samsung-wordmark",

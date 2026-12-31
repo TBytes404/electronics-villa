@@ -176,8 +176,8 @@ export function HomeAtelierChapter() {
 
           <div className="lg:col-span-4 lg:col-start-9">
             <p className="text-base leading-relaxed text-stone-muted">
-              Climate systems, laundry and Bespoke kitchen appliances shown in
-              honest, quiet contrast — no dark showroom haze required.
+              Climate systems, laundry and Bespoke kitchen appliances —
+              designed to make everyday life at home a little easier.
             </p>
             <a
               href="#products"
