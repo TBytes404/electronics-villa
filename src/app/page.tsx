@@ -2,6 +2,8 @@ import { HardwareSequence } from "@/components/chapters/HardwareSequence";
 import { HomeAtelierChapter } from "@/components/chapters/HomeAtelierChapter";
 import { ShowroomRunway } from "@/components/chapters/ShowroomRunway";
 import { StageHero } from "@/components/chapters/StageHero";
+import { HashScrollSync } from "@/components/engine/HashScrollSync";
+import { ChapterRail } from "@/components/layout/ChapterRail";
 import { FloatingPillHeader } from "@/components/layout/FloatingPillHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { AboutSection } from "@/components/sections/AboutSection";
@@ -14,7 +16,9 @@ export default function Home() {
 
   return (
     <StorefrontProvider>
+      <HashScrollSync />
       <FloatingPillHeader />
+      <ChapterRail />
       <main id="main-content" className="flex-1">
         <StageHero />
         <HardwareSequence />

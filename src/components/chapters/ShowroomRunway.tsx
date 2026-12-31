@@ -2,15 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
+import { MaskReveal } from "@/components/animations/MaskReveal";
 import {
   ensureGsapScrollTrigger,
   prefersReducedMotion,
+  scheduleScrollRefresh,
 } from "@/components/engine/GsapRegistry";
 import { useStorefront } from "@/components/storefront/StorefrontContext";
 import type { FilterId } from "@/data/categories";
 import { mediaUrl, productMedia, type ProductMediaKey } from "@/data/media";
+import { cn } from "@/lib/utils";
 
 interface RunwayItem {
   id: string;
@@ -112,6 +115,8 @@ export function ShowroomRunway() {
         },
       });
 
+      scheduleScrollRefresh();
+
       return () => {
         tween.kill();
       };
@@ -136,19 +141,21 @@ export function ShowroomRunway() {
     >
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-4 px-5 sm:px-8 lg:mb-10 lg:flex-row lg:items-end lg:justify-between lg:px-12">
         <div>
-          <p className="flex items-center gap-3 font-mono text-[0.62rem] font-medium uppercase tracking-[0.24em] text-muted">
+          <p className="flex items-center gap-3 font-mono text-[0.72rem] font-medium uppercase tracking-[0.24em] text-muted">
             <span
               aria-hidden="true"
-              className="inline-block h-[2px] w-7 bg-primary"
+              className="inline-block h-[2px] w-7 bg-accent-text"
             />
             04 / Audio & Computing
           </p>
-          <h2
-            id="runway-heading"
-            className="mt-4 text-3xl font-bold tracking-[-0.035em] text-foreground sm:text-5xl"
-          >
-            Sound, slate, and wrist.
-          </h2>
+          <MaskReveal className="mt-4">
+            <h2
+              id="runway-heading"
+              className="text-3xl font-bold tracking-[-0.035em] text-foreground sm:text-5xl"
+            >
+              Sound, slate, and wrist.
+            </h2>
+          </MaskReveal>
         </div>
 
         <p className="max-w-sm text-sm leading-relaxed text-muted">
@@ -192,8 +199,8 @@ export function ShowroomRunway() {
                 </div>
                 <div className="mt-4 flex items-baseline justify-between gap-4 border-t border-white/14 pt-3">
                   <div>
-                    <p className="font-mono text-[0.58rem] uppercase tracking-[0.2em] text-muted">
-                      <span className="tabular-nums text-primary">
+                    <p className="font-mono text-[0.72rem] uppercase tracking-[0.2em] text-muted">
+                      <span className="tabular-nums text-accent-text">
                         {item.index}
                       </span>{" "}
                       · {item.category}
@@ -210,6 +217,7 @@ export function ShowroomRunway() {
               </a>
             );
           })}
+          <RunwayEndCard className="hidden h-[22rem] w-[22rem] lg:flex" />
         </div>
       </div>
 
@@ -218,7 +226,7 @@ export function ShowroomRunway() {
         <div
           ref={snapRef}
           onScroll={handleMobileScroll}
-          className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 sm:px-8"
+          className="no-scrollbar flex snap-x snap-mandatory gap-4 scroll-px-5 overflow-x-auto px-5 sm:scroll-px-8 sm:px-8"
         >
           {RUNWAY_ITEMS.map((item) => {
             const slot = productMedia[item.mediaKey];
@@ -244,8 +252,8 @@ export function ShowroomRunway() {
                 </div>
                 <div className="mt-3 flex items-baseline justify-between border-t border-white/14 pt-3">
                   <div>
-                    <p className="font-mono text-[0.56rem] uppercase tracking-[0.2em] text-muted">
-                      <span className="tabular-nums text-primary">
+                    <p className="font-mono text-[0.72rem] uppercase tracking-[0.2em] text-muted">
+                      <span className="tabular-nums text-accent-text">
                         {item.index}
                       </span>{" "}
                       · {item.category}
@@ -262,15 +270,51 @@ export function ShowroomRunway() {
               </a>
             );
           })}
+          <RunwayEndCard className="flex w-[78vw] max-w-[340px] shrink-0 snap-start flex-col justify-between sm:w-[46vw] lg:hidden" />
         </div>
 
         <div className="mx-5 mt-6 h-[2px] bg-white/12 sm:mx-8">
           <div
-            className="h-full origin-left bg-primary transition-transform duration-150"
+            className="h-full origin-left bg-accent-text transition-transform duration-150"
             style={{ transform: `scaleX(${Math.max(0.16, mobileProgress)})` }}
           />
         </div>
       </div>
     </section>
+  );
+}
+
+function RunwayEndCard({ className }: { className?: string }) {
+  const { filterAndScroll } = useStorefront();
+
+  return (
+    <a
+      href="#products"
+      onClick={() => filterAndScroll("all")}
+      className={cn(
+        "group flex-col justify-between border border-line/70 bg-surface p-5 transition-colors duration-200 hover:border-accent-text/50 hover:bg-elevated focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-text motion-reduce:transition-none sm:p-6",
+        className,
+      )}
+    >
+      <p className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.2em] text-accent-text">
+        05 / Catalog
+      </p>
+      <div>
+        <p className="text-2xl font-bold leading-[0.98] tracking-[-0.035em] text-foreground sm:text-3xl">
+          Explore the full lineup.
+        </p>
+        <p className="mt-3 max-w-[30ch] text-sm leading-relaxed text-muted">
+          Samsung products across seven categories — filter, compare and ask
+          for showroom pricing.
+        </p>
+        <span className="mt-6 inline-flex items-center gap-2 font-mono text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-foreground transition-colors group-hover:text-accent-text">
+          Browse all products
+          <ArrowRight
+            aria-hidden="true"
+            className="size-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none"
+          />
+        </span>
+      </div>
+    </a>
   );
 }

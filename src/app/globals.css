@@ -12,6 +12,7 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
   --color-accent-violet: var(--accent-violet);
   --color-stone-bg: var(--stone-bg);
   --color-stone-surface: var(--stone-surface);
@@ -82,7 +83,11 @@
   --muted: #9a9ca3;
   --line: rgb(255 255 255 / 0.14);
   --accent-soft: #1b64f2;
+  /* Brighter accent reserved for text on dark surfaces (8.5:1 on #070709). */
+  --accent-text: #7aa8ff;
   --accent-violet: #6d28d9;
+  --whatsapp: #25d366;
+  --whatsapp-ink: #04230f;
 
   /* Architectural warm stone light rooms (Phase 3 Home Atelier) */
   --stone-bg: #f5f4f1;
@@ -196,9 +201,9 @@
     font-size: 0.68rem;
     font-weight: 500;
     line-height: 1.4;
-    letter-spacing: 0.3em;
+    letter-spacing: 0.26em;
     text-transform: uppercase;
-    color: var(--accent-soft);
+    color: var(--accent-text);
   }
 
   .hero-atmosphere {
@@ -315,9 +320,9 @@
     opacity: 0;
     transition: opacity 240ms ease;
     background: radial-gradient(
-      240px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-      rgb(47 125 255 / 0.16),
-      transparent 62%
+      300px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgb(90 145 255 / 0.22),
+      transparent 64%
     );
   }
 
@@ -453,9 +458,109 @@
     background-color: transparent;
     color: var(--foreground);
     transition:
-      background-color 140ms var(--ease-editorial),
-      border-color 140ms var(--ease-editorial),
-      color 140ms var(--ease-editorial);
+      background-color 320ms var(--ease-editorial),
+      border-color 320ms var(--ease-editorial),
+      color 320ms var(--ease-editorial);
+  }
+
+  /* Shared action buttons — sharp editorial rectangles, two tiers. */
+  .btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    padding: 0.7rem 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition:
+      background-color 200ms var(--ease-editorial),
+      border-color 200ms var(--ease-editorial),
+      color 200ms var(--ease-editorial),
+      transform 150ms var(--ease-editorial);
+  }
+
+  .btn:active {
+    transform: scale(0.985);
+  }
+
+  .btn-solid {
+    background-color: var(--foreground);
+    color: var(--background);
+  }
+
+  .btn-solid:hover {
+    background-color: var(--primary);
+    color: #ffffff;
+  }
+
+  .btn-outline {
+    border: 1px solid rgb(255 255 255 / 0.28);
+    color: var(--foreground);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--foreground);
+    background-color: rgb(255 255 255 / 0.06);
+  }
+
+  .btn-ink {
+    background-color: var(--stone-ink);
+    color: var(--stone-bg);
+  }
+
+  .btn-ink:hover {
+    background-color: var(--primary);
+    color: #ffffff;
+  }
+
+  .btn-outline-ink {
+    border: 1px solid rgb(11 12 14 / 0.28);
+    color: var(--stone-ink);
+  }
+
+  .btn-outline-ink:hover {
+    border-color: var(--stone-ink);
+    background-color: rgb(11 12 14 / 0.05);
+  }
+
+  .btn-whatsapp {
+    background-color: var(--whatsapp);
+    color: var(--whatsapp-ink);
+  }
+
+  .btn-whatsapp:hover {
+    background-color: #4ee386;
+    color: var(--whatsapp-ink);
+  }
+
+  .scroll-cue-line {
+    transform-origin: top;
+    animation: ev-scroll-cue 2.4s var(--ease-editorial) infinite;
+  }
+
+  @keyframes ev-scroll-cue {
+    0% {
+      transform: scaleY(0);
+      transform-origin: top;
+    }
+    45% {
+      transform: scaleY(1);
+      transform-origin: top;
+    }
+    55% {
+      transform: scaleY(1);
+      transform-origin: bottom;
+    }
+    100% {
+      transform: scaleY(0);
+      transform-origin: bottom;
+    }
   }
 
   .arch-header[data-scrolled="true"] {
@@ -541,5 +646,13 @@
   }
   .motion-safe-transform {
     transform: none !important;
+  }
+  .btn,
+  .arch-header {
+    transition: none !important;
+  }
+  .scroll-cue-line {
+    animation: none !important;
+    transform: scaleY(1) !important;
   }
 }

@@ -15,7 +15,12 @@ export interface NavItem {
 
 export const primaryNav: readonly NavItem[] = [
   { id: "home", label: "Home", href: "#home", sectionId: "home" },
-  { id: "brands", label: "Brands", href: "#brands", sectionId: "brands" },
+  {
+    id: "brands",
+    label: "Highlights",
+    href: "#brands",
+    sectionId: "brands",
+  },
   {
     id: "products",
     label: "Products",
@@ -33,6 +38,47 @@ export const OBSERVED_SECTION_IDS = [
   "about",
   "contact",
 ] as const;
+
+/**
+ * Sections that drive the header's active-nav state. Chapters that are not
+ * primary nav destinations map onto their nearest nav item.
+ */
+export const SECTION_NAV_MAP: Readonly<Record<string, NavItem["id"]>> = {
+  home: "home",
+  brands: "brands",
+  "home-atelier": "products",
+  runway: "products",
+  products: "products",
+  about: "about",
+  contact: "contact",
+};
+
+export interface Chapter {
+  id: string;
+  number: string;
+  label: string;
+  href: `#${string}`;
+}
+
+export const CHAPTERS: readonly Chapter[] = [
+  { id: "home", number: "01", label: "Home", href: "#home" },
+  { id: "brands", number: "02", label: "Highlights", href: "#brands" },
+  {
+    id: "home-atelier",
+    number: "03",
+    label: "Home Appliances",
+    href: "#home-atelier",
+  },
+  {
+    id: "runway",
+    number: "04",
+    label: "Audio & Computing",
+    href: "#runway",
+  },
+  { id: "products", number: "05", label: "Catalog", href: "#products" },
+  { id: "about", number: "06", label: "About", href: "#about" },
+  { id: "contact", number: "07", label: "Contact", href: "#contact" },
+];
 
 export interface ContactChannel {
   id: string;
@@ -106,6 +152,29 @@ export const SOCIAL_LINKS: readonly SocialLink[] = [
   },
 ];
 
+/**
+ * Showroom opening hours in India Standard Time, as listed on the showroom's
+ * Google Business profile. Monday is closed; Tuesday–Sunday 11:00–20:30.
+ */
+export type ShowroomHoursRow = { id: string; days: string } & (
+  | { closed: true; open?: never; close?: never }
+  | { closed?: false; open: string; close: string }
+);
+
+export const SHOWROOM_HOURS: readonly ShowroomHoursRow[] = [
+  { id: "monday", days: "Monday", closed: true },
+  { id: "tuesday-sunday", days: "Tue – Sun", open: "11:00", close: "20:30" },
+];
+
+/** Services offered at the showroom, per the showroom's business listing. */
+export const SHOWROOM_SERVICES = [
+  "Delivery",
+  "Contactless delivery",
+  "Online booking",
+  "In-store collection",
+  "In-store shopping",
+] as const;
+
 export const siteConfig = {
   brandName: "Electronics Villa",
   tagline: "Powering Your Digital Life",
@@ -115,6 +184,10 @@ export const siteConfig = {
   showroomPromise:
     "Samsung Authorised Brand Showroom — get exclusive offers and benefits on Samsung products, with expert guidance from our team in Delhi.",
   enquiryEmail: "info@electronicsvilla.com",
+  phoneDisplay: "+91 99991 18723",
+  phoneHref: "tel:+919999118723",
+  whatsappNumber: "919999118723",
+  directionsUrl: "https://maps.app.goo.gl/c25YsKsDrRchxjxr9",
   copyrightName: "Electronics Villa",
   footerTagline: "Powering Your Digital Life — Samsung Authorised Brand Showroom.",
 } as const;

@@ -42,21 +42,23 @@ export function ProductCard({ product }: ProductCardProps) {
           imageClassName="transition-transform duration-500 ease-out group-hover:scale-[1.04] group-focus-visible:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-focus-visible:scale-100"
         />
         {product.badge ? (
-          <span className="absolute right-2.5 top-2.5 rounded-full border border-accent-soft/30 bg-background/80 px-2 py-0.5 font-mono text-[0.54rem] font-medium uppercase tracking-[0.16em] text-accent-soft backdrop-blur-sm">
+          <span className="absolute right-2.5 top-2.5 rounded-full border border-accent-soft/30 bg-background/80 px-2 py-0.5 font-mono text-[0.72rem] font-medium uppercase tracking-[0.16em] text-accent-text backdrop-blur-sm">
             {product.badge}
           </span>
         ) : null}
       </span>
 
       <span className="relative mt-4 block">
-        <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-mono text-[0.58rem] uppercase tracking-[0.16em]">
-          <span className="text-accent-soft">
+        <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-mono text-[0.72rem] uppercase tracking-[0.16em]">
+          <span className="text-accent-text">
             {getCategoryLabel(product.categoryId)}
           </span>
-          <span className="text-muted">{product.priceLabel}</span>
+          <span className="text-muted transition-colors duration-200 group-hover:text-foreground motion-reduce:transition-none">
+            Ask showroom price
+          </span>
         </span>
 
-        <span className="mt-1.5 block text-base font-medium leading-snug tracking-[-0.01em] text-foreground transition-colors duration-200 group-hover:text-accent-soft group-focus-visible:text-accent-soft motion-reduce:transition-none sm:text-lg">
+        <span className="mt-1.5 block text-base font-medium leading-snug tracking-[-0.01em] text-foreground transition-colors duration-200 group-hover:text-accent-text group-focus-visible:text-accent-text motion-reduce:transition-none sm:text-lg">
           {product.name}
         </span>
 
@@ -64,7 +66,7 @@ export function ProductCard({ product }: ProductCardProps) {
           {product.shortDescription}
         </span>
 
-        <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[0.62rem] font-medium uppercase tracking-[0.18em] text-accent-soft">
+        <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[0.72rem] font-medium uppercase tracking-[0.18em] text-accent-text">
           View details
           <ArrowUpRight
             aria-hidden="true"

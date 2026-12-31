@@ -1,6 +1,9 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
+import { MaskReveal } from "@/components/animations/MaskReveal";
 import { Reveal } from "@/components/animations/Reveal";
+import { PRODUCT_CATEGORY_IDS } from "@/data/categories";
+import { products } from "@/data/products";
 import { siteConfig } from "@/data/site";
 
 const ABOUT_PILLARS = [
@@ -21,34 +24,61 @@ const ABOUT_PILLARS = [
   },
 ];
 
+const SHOWROOM_FACTS = [
+  { value: String(products.length), label: "Samsung products" },
+  { value: String(PRODUCT_CATEGORY_IDS.length), label: "Categories" },
+  { value: "100%", label: "Authorised Samsung" },
+];
+
 export function AboutSection() {
   return (
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="section-anchor section-space border-b border-line/60 bg-background"
+      className="section-anchor border-b border-line/60 bg-background pt-16 pb-20 sm:pt-20 lg:pt-24 lg:pb-28"
     >
       <div className="shell">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
-          <Reveal className="lg:col-span-6">
-            <p className="eyebrow">
-              <span aria-hidden="true" className="h-px w-6 bg-line" />
-              04 / About
-            </p>
-            <h2
-              id="about-heading"
-              className="mt-5 max-w-xl text-balance text-section font-semibold text-foreground"
-            >
-              Your Samsung showroom in the heart of{" "}
-              <span className="text-accent-soft">Delhi</span>.
-            </h2>
-            <p className="mt-5 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
-              {siteConfig.brandName} is a{" "}
-              {siteConfig.showroomLine.toLowerCase()} in Seelampur, Delhi,
-              bringing the latest Galaxy smartphones, TVs, laptops, appliances
-              and wearables together in one place.
-            </p>
-          </Reveal>
+          <div className="lg:col-span-6">
+            <MaskReveal>
+              <p className="eyebrow">
+                <span aria-hidden="true" className="h-px w-6 bg-line" />
+                06 / About
+              </p>
+            </MaskReveal>
+            <MaskReveal className="mt-5">
+              <h2
+                id="about-heading"
+                className="max-w-xl text-balance text-section font-semibold text-foreground"
+              >
+                Your Samsung showroom in the heart of{" "}
+                <span className="text-accent-text">Delhi</span>.
+              </h2>
+            </MaskReveal>
+            <Reveal>
+              <p className="mt-5 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
+                {siteConfig.brandName} is a {siteConfig.showroomLine} in
+                Seelampur, Delhi, bringing the latest Galaxy smartphones, TVs,
+                laptops, appliances and wearables together in one place.
+              </p>
+
+              <dl className="mt-8 grid grid-cols-3 gap-px border border-line/70 bg-line/60">
+                {SHOWROOM_FACTS.map((fact) => (
+                  <div
+                    key={fact.label}
+                    className="flex flex-col bg-background px-4 py-4"
+                  >
+                    <dt className="order-2 mt-1 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-muted">
+                      {fact.label}
+                    </dt>
+                    <dd className="order-1 text-2xl font-semibold tracking-[-0.03em] text-foreground sm:text-3xl">
+                      {fact.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </Reveal>
+          </div>
 
           <Reveal
             className="lg:col-span-6 lg:col-start-7 lg:pt-2"
@@ -66,7 +96,7 @@ export function AboutSection() {
                   key={pillar.label}
                   className="grid gap-1.5 py-4 sm:grid-cols-[9.5rem_1fr] sm:gap-4"
                 >
-                  <span className="font-mono text-[0.62rem] font-medium uppercase tracking-[0.2em] text-accent-soft">
+                  <span className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.18em] text-accent-text">
                     {pillar.label}
                   </span>
                   <span className="text-sm leading-relaxed text-muted">
@@ -77,24 +107,18 @@ export function AboutSection() {
             </ul>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a
-                href="#products"
-                className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-pill border border-foreground/70 px-5 py-2.5 font-mono text-[0.66rem] font-medium uppercase tracking-[0.18em] text-foreground transition-[background-color,color,border-color] duration-200 hover:border-foreground hover:bg-foreground hover:text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft motion-safe:active:scale-[0.98] motion-reduce:transition-none"
-              >
-                Browse Products
+              <a href="#products" className="btn btn-solid group">
+                Browse products
                 <ArrowRight
                   aria-hidden="true"
                   className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
                 />
               </a>
-              <a
-                href="#contact"
-                className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-pill border border-line px-5 py-2.5 font-mono text-[0.66rem] font-medium uppercase tracking-[0.18em] text-foreground transition-[background-color,border-color] duration-200 hover:border-accent-soft/50 hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft motion-safe:active:scale-[0.98] motion-reduce:transition-none"
-              >
-                Contact the Store
+              <a href="#contact" className="btn btn-outline group">
+                Contact the store
                 <ArrowUpRight
                   aria-hidden="true"
-                  className="size-3.5 text-accent-soft transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0"
+                  className="size-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0"
                 />
               </a>
             </div>

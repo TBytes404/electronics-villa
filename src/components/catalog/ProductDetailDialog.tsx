@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowUpRight, X } from "lucide-react";
+import { ArrowUpRight, MessageCircle, Phone, X } from "lucide-react";
 
 import { MediaFrame } from "@/components/media/MediaFrame";
 import { useStorefront } from "@/components/storefront/StorefrontContext";
@@ -21,6 +21,8 @@ import {
   PRICE_LABEL,
   type ProductSlug,
 } from "@/data/products";
+import { siteConfig } from "@/data/site";
+import { buildWhatsAppHref } from "@/lib/enquiry";
 
 export interface ProductDetailDialogProps {
   onClosed: () => void;
@@ -106,6 +108,10 @@ export function ProductDetailDialog({ onClosed }: ProductDetailDialogProps) {
           initialFocus={() => true}
           finalFocus={handleFinalFocus}
         >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-2 z-30 h-1 w-10 -translate-x-1/2 rounded-full bg-white/25 md:hidden"
+          />
           {product ? (
             <>
               <DialogClose
@@ -124,17 +130,17 @@ export function ProductDetailDialog({ onClosed }: ProductDetailDialogProps) {
                       sizes="(min-width: 768px) 50vw, 94vw"
                       className="w-full"
                     />
-                    <p className="mt-3 hidden font-mono text-[0.58rem] uppercase tracking-[0.18em] text-muted md:block">
+                    <p className="mt-3 hidden font-mono text-[0.72rem] uppercase tracking-[0.18em] text-muted md:block">
                       Electronics Villa · Samsung Authorised Brand Showroom
                     </p>
                   </div>
 
                   <div className="flex flex-col p-5 pr-14 sm:p-6 sm:pr-14 md:p-8 md:pr-10">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full border border-line bg-background/60 px-2.5 py-1 font-mono text-[0.56rem] font-medium uppercase tracking-[0.18em] text-muted">
+                      <span className="rounded-full border border-line bg-background/60 px-2.5 py-1 font-mono text-[0.72rem] font-medium uppercase tracking-[0.18em] text-muted">
                         Samsung
                       </span>
-                      <span className="font-mono text-[0.58rem] uppercase tracking-[0.2em] text-accent-soft">
+                      <span className="font-mono text-[0.72rem] uppercase tracking-[0.2em] text-accent-text">
                         {getCategoryLabel(product.categoryId)}
                       </span>
                     </div>
@@ -153,7 +159,7 @@ export function ProductDetailDialog({ onClosed }: ProductDetailDialogProps) {
 
                     {product.variants && product.variants.length > 0 ? (
                       <fieldset className="mt-6 border-t border-line/70 pt-5">
-                        <legend className="font-mono text-[0.62rem] font-medium uppercase tracking-[0.22em] text-muted">
+                        <legend className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.22em] text-muted">
                           Choose your option
                         </legend>
                         <p className="mt-1.5 text-xs leading-relaxed text-muted">
@@ -175,7 +181,7 @@ export function ProductDetailDialog({ onClosed }: ProductDetailDialogProps) {
                                 onChange={() => setSelectedVariant(variant)}
                                 className="peer sr-only"
                               />
-                              <span className="inline-flex min-h-9 items-center justify-center rounded-pill border border-line bg-background/50 px-3.5 py-1.5 font-mono text-[0.62rem] font-medium uppercase tracking-[0.14em] text-muted transition-colors hover:border-accent-soft/40 hover:text-foreground peer-checked:border-accent-soft peer-checked:bg-elevated peer-checked:text-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-soft motion-reduce:transition-none">
+                              <span className="inline-flex min-h-9 items-center justify-center border border-line bg-background/50 px-3.5 py-1.5 font-mono text-[0.72rem] font-medium uppercase tracking-[0.14em] text-muted transition-colors hover:border-accent-soft/40 hover:text-foreground peer-checked:border-accent-soft peer-checked:bg-elevated peer-checked:text-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-soft motion-reduce:transition-none">
                                 {variant}
                               </span>
                             </label>
@@ -184,27 +190,51 @@ export function ProductDetailDialog({ onClosed }: ProductDetailDialogProps) {
                       </fieldset>
                     ) : null}
 
-                    <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-line/70 pt-5">
+                    <div className="mt-7 flex flex-col gap-3 border-t border-line/70 pt-5">
                       <a
-                        href="#contact"
-                        onClick={(event) => {
-                          event.preventDefault();
-                          handleEnquire();
-                        }}
-                        className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-pill bg-primary px-5 py-2.5 font-mono text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-primary-foreground transition-colors hover:bg-accent-soft hover:text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft motion-safe:active:scale-[0.98] motion-reduce:transition-none"
+                        href={buildWhatsAppHref({
+                          productSlug: product.slug,
+                          variantLabel: selectedVariant ?? undefined,
+                        })}
+                        target="_blank"
+                        rel="noreferrer"
+                        data-product-whatsapp=""
+                        className="btn btn-whatsapp w-full sm:w-auto sm:self-start"
                       >
-                        Contact / Enquire
-                        <ArrowUpRight
-                          aria-hidden="true"
-                          className="size-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0"
-                        />
+                        <MessageCircle aria-hidden="true" className="size-4" />
+                        Ask price on WhatsApp
                       </a>
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+                        <a
+                          href={siteConfig.phoneHref}
+                          className="btn btn-outline group"
+                        >
+                          <Phone aria-hidden="true" className="size-4" />
+                          Call showroom
+                        </a>
+                        <a
+                          href="#contact"
+                          onClick={(event) => {
+                            event.preventDefault();
+                            handleEnquire();
+                          }}
+                          className="group inline-flex min-h-11 items-center gap-2 px-1 font-mono text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-accent-text transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text motion-reduce:transition-none"
+                        >
+                          Contact / Enquire
+                          <ArrowUpRight
+                            aria-hidden="true"
+                            className="size-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0"
+                          />
+                        </a>
+                      </div>
                     </div>
 
                     <p className="mt-5 text-xs leading-relaxed text-muted">
-                      Pricing and availability are confirmed on enquiry. Contact
-                      our showroom team for current Samsung offers and
-                      benefits.
+                      WhatsApp opens with this product
+                      {selectedVariant ? ` (${selectedVariant})` : ""} and your
+                      message pre-filled — you choose when to send. Showroom
+                      pricing, availability and current Samsung offers are
+                      confirmed by our team.
                     </p>
                   </div>
                 </div>

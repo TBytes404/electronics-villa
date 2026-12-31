@@ -61,11 +61,11 @@ export function SiteHeader() {
           >
             <span
               aria-hidden="true"
-              className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-accent-soft/40 bg-surface/80 font-mono text-[0.55rem] font-semibold tracking-[0.04em] text-accent-soft shadow-[0_0_28px_rgba(47,125,255,0.18)]"
+              className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-accent-soft/40 bg-surface/80 font-mono text-[0.72rem] font-semibold tracking-[0.04em] text-accent-text shadow-[0_0_28px_rgba(47,125,255,0.18)]"
             >
               EV
             </span>
-            <span className="truncate font-mono text-[0.58rem] font-medium uppercase tracking-[0.2em] text-foreground transition-colors group-hover:text-accent-soft sm:text-[0.68rem] sm:tracking-[0.28em] motion-reduce:transition-none">
+            <span className="truncate font-mono text-[0.72rem] font-medium uppercase tracking-[0.2em] text-foreground transition-colors group-hover:text-accent-text sm:text-[0.72rem] sm:tracking-[0.28em] motion-reduce:transition-none">
               {siteConfig.brandName}
             </span>
           </a>

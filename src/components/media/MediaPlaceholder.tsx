@@ -66,7 +66,7 @@ export function MediaPlaceholder({
             "inline-flex max-w-full min-w-0 items-center gap-1.5 rounded-full border border-line/80 bg-background/55 font-mono uppercase text-muted backdrop-blur-sm",
             compact
               ? "px-1.5 py-0.5 text-[0.46rem] tracking-[0.12em]"
-              : "px-2 py-1 text-[0.55rem] tracking-[0.16em]",
+              : "px-2 py-1 text-[0.72rem] tracking-[0.16em]",
           )}
         >
           <ImageIcon
@@ -75,7 +75,7 @@ export function MediaPlaceholder({
           />
           {compact ? "View" : "Image coming soon"}
           {isOverlay ? (
-            <span className="truncate text-foreground/80">
+            <span className="truncate text-foreground">
               · {slot.label} · {slot.width}×{slot.height} · {ratio}
             </span>
           ) : null}
@@ -84,7 +84,7 @@ export function MediaPlaceholder({
           <span
             className={cn(
               "shrink-0 rounded-full border border-line/60 bg-background/40 px-1.5 py-0.5 font-mono text-muted backdrop-blur-sm",
-              compact ? "text-[0.45rem]" : "text-[0.55rem]",
+              compact ? "text-[0.45rem]" : "text-[0.72rem]",
             )}
           >
             {ratio}
@@ -102,7 +102,7 @@ export function MediaPlaceholder({
           <span
             className={cn(
               "truncate font-medium text-foreground",
-              compact ? "text-[0.55rem]" : "text-sm sm:text-base",
+              compact ? "text-[0.72rem]" : "text-sm sm:text-base",
             )}
           >
             {slot.label}
@@ -110,7 +110,7 @@ export function MediaPlaceholder({
           <span
             className={cn(
               "font-mono uppercase tracking-[0.12em] text-muted",
-              compact ? "text-[0.44rem]" : "text-[0.58rem]",
+              compact ? "text-[0.44rem]" : "text-[0.72rem]",
             )}
           >
             {slot.width}×{slot.height} · {ratio}

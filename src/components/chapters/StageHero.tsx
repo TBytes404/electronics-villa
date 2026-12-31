@@ -1,15 +1,16 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import {
   motion,
   useReducedMotion,
   useScroll,
   useTransform,
 } from "motion/react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { Magnetic } from "@/components/engine/Magnetic";
+import { ShowroomStatus } from "@/components/layout/ShowroomStatus";
 import { useStorefront } from "@/components/storefront/StorefrontContext";
 import { withBasePath } from "@/data/media";
 import { EASE } from "@/lib/motion";
@@ -19,16 +20,15 @@ import { EASE } from "@/lib/motion";
  *
  * - Plays /video-1.mp4 muted, looped, edge-to-edge behind matte obsidian
  *   directional scrims so headline contrast remains razor sharp.
- * - Removed the previous 6-stage changing image stack and pinning for a
- *   cleaner, calmer, flagship showroom opening.
- * - Copy focuses clearly on Electronics Villa's Samsung-only product range.
+ * - Pauses while off-screen or when the tab is hidden so the rest of the
+ *   page scrolls without a video decoding in the background.
  * - Under prefers-reduced-motion, shows the static poster frame cleanly.
  */
 export function StageHero() {
   const heroRef = useRef<HTMLElement | null>(null);
-  const searchLinkRef = useRef<HTMLButtonElement>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const prefersReducedMotion = useReducedMotion();
-  const { filterAndScroll, openSearch } = useStorefront();
+  const { filterAndScroll } = useStorefront();
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -42,6 +42,37 @@ export function StageHero() {
 
   const videoSrc = withBasePath("/video-1.mp4");
   const posterSrc = withBasePath("/images/products/galaxy-z-flip.webp");
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || prefersReducedMotion) return undefined;
+
+    let inView = true;
+
+    const syncPlayback = () => {
+      if (inView && !document.hidden) {
+        video.play().catch(() => undefined);
+      } else {
+        video.pause();
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        inView = entries[0]?.isIntersecting ?? true;
+        syncPlayback();
+      },
+      { threshold: 0.05 },
+    );
+    observer.observe(video);
+
+    document.addEventListener("visibilitychange", syncPlayback);
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", syncPlayback);
+    };
+  }, [prefersReducedMotion]);
 
   return (
     <section
@@ -60,6 +91,7 @@ export function StageHero() {
         className="pointer-events-none absolute inset-0 -z-10 bg-background will-change-transform"
       >
         <video
+          ref={videoRef}
           src={videoSrc}
           poster={posterSrc}
           autoPlay={!prefersReducedMotion}
@@ -77,7 +109,7 @@ export function StageHero() {
           className="absolute inset-0 hidden md:block"
           style={{
             background:
-              "linear-gradient(90deg, rgba(7,7,9,0.88) 0%, rgba(7,7,9,0.62) 38%, rgba(7,7,9,0.22) 72%, rgba(7,7,9,0.34) 100%)",
+              "linear-gradient(90deg, rgba(7,7,9,0.9) 0%, rgba(7,7,9,0.66) 38%, rgba(7,7,9,0.24) 72%, rgba(7,7,9,0.36) 100%)",
           }}
         />
         <div
@@ -85,7 +117,7 @@ export function StageHero() {
           className="absolute inset-0 md:hidden"
           style={{
             background:
-              "linear-gradient(180deg, rgba(7,7,9,0.58) 0%, rgba(7,7,9,0.22) 34%, rgba(7,7,9,0.72) 66%, #070709 94%)",
+              "linear-gradient(180deg, rgba(7,7,9,0.68) 0%, rgba(7,7,9,0.24) 34%, rgba(7,7,9,0.76) 64%, #070709 94%)",
           }}
         />
         <div
@@ -93,7 +125,7 @@ export function StageHero() {
           className="absolute inset-x-0 top-0 h-28"
           style={{
             background:
-              "linear-gradient(180deg, rgba(7,7,9,0.68) 0%, transparent 100%)",
+              "linear-gradient(180deg, rgba(7,7,9,0.78) 0%, transparent 100%)",
           }}
         />
         <div
@@ -111,20 +143,20 @@ export function StageHero() {
         style={
           prefersReducedMotion ? undefined : { opacity: copyOpacity, y: copyY }
         }
-        className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-14 pt-36 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24"
+        className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-16 pt-36 sm:px-8 sm:pb-20 lg:px-12 lg:pb-24"
       >
         <div className="max-w-5xl">
           <motion.p
             initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: EASE }}
-            className="flex items-center gap-3 font-mono text-[0.64rem] font-medium uppercase tracking-[0.26em] text-foreground/85"
+            className="flex items-center gap-3 font-mono text-[0.72rem] font-medium uppercase tracking-[0.24em] text-foreground"
           >
             <span
               aria-hidden="true"
               className="inline-block h-[2px] w-7 bg-primary"
             />
-            <span>Electronics Villa · Exclusively Samsung</span>
+            <span>Authorised Brand Showroom · Seelampur, Delhi</span>
           </motion.p>
 
           <div className="mt-4 overflow-hidden sm:mt-5">
@@ -143,26 +175,27 @@ export function StageHero() {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: EASE, delay: 0.14 }}
-            className="mt-5 max-w-[46ch] text-base leading-relaxed text-foreground/85 sm:text-lg"
+            className="mt-5 max-w-[48ch] text-base leading-relaxed text-foreground sm:text-lg"
           >
-            Smartphones, televisions, audio, computing, wearables, and home
-            appliances — curated exclusively from Samsung.
+            Smartphones, televisions, audio, computing, wearables and home
+            appliances — explore the full Samsung lineup in person, with expert
+            guidance and exclusive showroom offers.
           </motion.p>
 
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: EASE, delay: 0.2 }}
-            className="mt-8 flex flex-wrap items-center gap-6"
+            className="mt-8 flex flex-wrap items-center gap-3"
           >
             <Magnetic strength={0.18}>
               <a
                 href="#products"
                 data-stage-explore=""
                 onClick={() => filterAndScroll("all")}
-                className="group inline-flex min-h-12 items-center gap-3 bg-foreground px-6 py-3 font-mono text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-background transition-colors duration-200 hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none"
+                className="btn btn-solid group"
               >
-                <span>Explore Samsung Lineup</span>
+                <span>Explore Samsung lineup</span>
                 <ArrowRight
                   aria-hidden="true"
                   className="size-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none"
@@ -170,15 +203,36 @@ export function StageHero() {
               </a>
             </Magnetic>
 
-            <button
-              ref={searchLinkRef}
-              type="button"
-              onClick={(event) => openSearch(event.currentTarget)}
-              className="inline-flex min-h-12 items-center border-b border-white/35 pb-0.5 font-mono text-[0.62rem] font-medium uppercase tracking-[0.2em] text-foreground/85 transition-colors hover:border-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none"
-            >
-              Search catalog
-            </button>
+            <a href="#contact" className="btn btn-outline group">
+              <span>Visit showroom</span>
+              <ArrowUpRight
+                aria-hidden="true"
+                className="size-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
+              />
+            </a>
           </motion.div>
+
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, ease: EASE, delay: 0.3 }}
+            className="mt-6"
+          >
+            <ShowroomStatus />
+          </motion.div>
+        </div>
+
+        {/* Scroll cue */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-9 right-5 hidden flex-col items-center gap-3 sm:flex lg:right-12"
+        >
+          <span className="font-mono text-[0.72rem] uppercase tracking-[0.26em] text-foreground [writing-mode:vertical-rl]">
+            Scroll
+          </span>
+          <span className="relative block h-12 w-px overflow-hidden bg-white/20">
+            <span className="scroll-cue-line absolute inset-0 block bg-accent-text" />
+          </span>
         </div>
       </motion.div>
     </section>

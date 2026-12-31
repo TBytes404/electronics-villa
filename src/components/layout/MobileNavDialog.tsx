@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/dialog";
 import type { ActiveSectionId } from "@/components/layout/useActiveSection";
 import { primaryNav, siteConfig } from "@/data/site";
+import { buildWhatsAppHref } from "@/lib/enquiry";
 import { EASE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -64,7 +65,7 @@ export function MobileNavDialog({
         >
           <div className="flex items-start justify-between gap-4 border-b border-line/70 px-5 py-5">
             <div>
-              <p className="eyebrow text-accent-soft">Electronics Villa</p>
+              <p className="eyebrow text-accent-text">Electronics Villa</p>
               <DialogTitle className="mt-2 text-xl font-semibold">
                 Navigation
               </DialogTitle>
@@ -102,7 +103,7 @@ export function MobileNavDialog({
                         ease: EASE,
                       }}
                       className={cn(
-                        "flex items-center justify-between rounded-panel border px-3.5 py-3 font-mono text-[0.66rem] font-medium uppercase tracking-[0.2em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft motion-reduce:transition-none",
+                        "flex items-center justify-between rounded-panel border px-3.5 py-3 font-mono text-[0.72rem] font-medium uppercase tracking-[0.2em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft motion-reduce:transition-none",
                         isActive
                           ? "border-accent-soft/35 bg-elevated text-foreground"
                           : "border-transparent text-muted hover:bg-secondary hover:text-foreground",
@@ -130,18 +131,32 @@ export function MobileNavDialog({
               className="flex w-full items-center justify-between gap-3 rounded-panel border border-line bg-elevated/60 px-3.5 py-3 text-left transition-colors hover:border-accent-soft/40 hover:bg-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft motion-reduce:transition-none"
             >
               <span>
-                <span className="block font-mono text-[0.62rem] font-medium uppercase tracking-[0.18em] text-foreground">
+                <span className="block font-mono text-[0.72rem] font-medium uppercase tracking-[0.18em] text-foreground">
                   Search products
                 </span>
                 <span className="mt-0.5 block text-xs text-muted">
                   Find a product by name, category or keyword
                 </span>
               </span>
-              <Search aria-hidden="true" className="size-4 shrink-0 text-accent-soft" />
+              <Search aria-hidden="true" className="size-4 shrink-0 text-accent-text" />
             </button>
-            <p className="mt-4 font-mono text-[0.56rem] uppercase tracking-[0.16em] text-muted">
-              Need help? {siteConfig.enquiryEmail}
-            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[0.72rem] uppercase tracking-[0.16em]">
+              <span className="text-muted">Need help?</span>
+              <a
+                href={buildWhatsAppHref(null)}
+                target="_blank"
+                rel="noreferrer"
+                className="text-accent-text transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
+              >
+                WhatsApp
+              </a>
+              <a
+                href={siteConfig.phoneHref}
+                className="text-foreground transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text"
+              >
+                Call showroom
+              </a>
+            </div>
           </div>
         </DialogPopup>
       </DialogPortal>

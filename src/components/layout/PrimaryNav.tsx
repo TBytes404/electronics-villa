@@ -27,7 +27,7 @@ export function PrimaryNav({ activeId, onNavigate }: PrimaryNavProps) {
                   aria-current={isActive ? "location" : undefined}
                   onClick={() => onNavigate(item.sectionId)}
                   className={cn(
-                    "relative inline-flex min-h-9 items-center rounded-pill px-2.5 py-2 font-mono text-[0.6rem] font-medium uppercase tracking-[0.18em] transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft motion-reduce:transition-none lg:px-3 lg:text-[0.64rem]",
+                    "relative inline-flex min-h-9 items-center rounded-pill px-2.5 py-2 font-mono text-[0.72rem] font-medium uppercase tracking-[0.18em] transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft motion-reduce:transition-none lg:px-3 lg:text-[0.72rem]",
                     isActive ? "text-foreground" : "text-muted",
                   )}
                 >

@@ -62,26 +62,26 @@ function CategoryCard({
         />
         <span
           aria-hidden="true"
-          className="absolute left-3 top-3 hidden font-mono text-[0.58rem] font-medium uppercase tracking-[0.2em] text-muted sm:block"
+          className="absolute left-3 top-3 hidden font-mono text-[0.72rem] font-medium uppercase tracking-[0.2em] text-muted sm:block"
         >
           {String(index + 1).padStart(2, "0")}
         </span>
       </span>
 
       <span className="relative mt-4 flex flex-1 flex-col px-1 pb-1">
-        <span className="flex items-center justify-between gap-3 font-mono text-[0.56rem] uppercase tracking-[0.2em] text-accent-soft">
+        <span className="flex items-center justify-between gap-3 font-mono text-[0.72rem] uppercase tracking-[0.2em] text-accent-text">
           <span>Category</span>
           <span className="text-muted">
             {String(index + 1).padStart(2, "0")} / 06
           </span>
         </span>
-        <h3 className="mt-2 text-xl font-medium tracking-[-0.02em] text-foreground transition-colors duration-200 group-hover:text-accent-soft group-focus-visible:text-accent-soft motion-reduce:transition-none sm:text-2xl">
+        <h3 className="mt-2 text-xl font-medium tracking-[-0.02em] text-foreground transition-colors duration-200 group-hover:text-accent-text group-focus-visible:text-accent-text motion-reduce:transition-none sm:text-2xl">
           {item.name}
         </h3>
         <span className="mt-2 block text-sm leading-relaxed text-muted">
           {item.cue}
         </span>
-        <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[0.62rem] font-medium uppercase tracking-[0.18em] text-accent-soft">
+        <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[0.72rem] font-medium uppercase tracking-[0.18em] text-accent-text">
           {item.ctaLabel}
           <ArrowUpRight
             aria-hidden="true"

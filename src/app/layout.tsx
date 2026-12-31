@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { siteConfig } from "@/data/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,12 +13,37 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const metaTitle = "Electronics Villa — Samsung Authorised Showroom, Delhi";
+
 export const metadata: Metadata = {
-  title: "Electronics Villa",
-  description: "Powering Your Digital Life",
-  applicationName: "Electronics Villa",
+  title: {
+    default: metaTitle,
+    template: "%s | Electronics Villa",
+  },
+  description: siteConfig.description,
+  applicationName: siteConfig.brandName,
+  keywords: [
+    "Samsung showroom Delhi",
+    "Samsung Authorised Brand Showroom",
+    "Electronics Villa",
+    "Samsung Galaxy Delhi",
+    "Samsung TV showroom",
+    "Samsung appliances Delhi",
+  ],
   appleWebApp: {
-    title: "Electronics Villa",
+    title: siteConfig.brandName,
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: siteConfig.brandName,
+    title: metaTitle,
+    description: siteConfig.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: metaTitle,
+    description: siteConfig.description,
   },
 };
 

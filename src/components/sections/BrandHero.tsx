@@ -242,7 +242,7 @@ export function BrandHero() {
                       <path
                         d="M36 20h6l5 22 5-22h6L50 49h-7l-7-29Z"
                         fill="currentColor"
-                        className="text-accent-soft"
+                        className="text-accent-text"
                       />
                     </svg>
                   )}
@@ -254,7 +254,7 @@ export function BrandHero() {
               data-motion-hero=""
               variants={heroFadeUp}
               custom={1.35}
-              className="mt-7 font-mono text-[0.66rem] font-medium uppercase tracking-[0.28em] text-accent-soft"
+              className="mt-7 font-mono text-[0.72rem] font-medium uppercase tracking-[0.28em] text-accent-text"
             >
               Electronics Villa
             </motion.p>
@@ -277,7 +277,7 @@ export function BrandHero() {
               <a
                 href="#products"
                 onClick={() => filterAndScroll("all")}
-                className="group inline-flex min-h-12 items-center gap-3 rounded-pill border border-foreground/70 px-6 py-3 font-mono text-[0.68rem] font-medium uppercase tracking-[0.2em] text-foreground transition-[background-color,color,border-color] duration-200 hover:border-foreground hover:bg-foreground hover:text-background focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft motion-safe:active:scale-[0.98] motion-reduce:transition-none"
+                className="group inline-flex min-h-12 items-center gap-3 rounded-pill border border-foreground/70 px-6 py-3 font-mono text-[0.72rem] font-medium uppercase tracking-[0.2em] text-foreground transition-[background-color,color,border-color] duration-200 hover:border-foreground hover:bg-foreground hover:text-background focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft motion-safe:active:scale-[0.98] motion-reduce:transition-none"
               >
                 Explore Products
                 <ArrowDown
@@ -285,7 +285,7 @@ export function BrandHero() {
                   className="size-3.5 transition-transform duration-200 group-hover:translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
                 />
               </a>
-              <p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-muted">
+              <p className="font-mono text-[0.72rem] uppercase tracking-[0.2em] text-muted">
                 Explore our Samsung range in store
               </p>
             </motion.div>
@@ -367,7 +367,7 @@ export function BrandHero() {
             aria-label="Scroll to explore the Brands section"
             className="flex flex-col items-center gap-2 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft"
           >
-            <span className="font-mono text-[0.52rem] uppercase tracking-[0.26em] text-muted">
+            <span className="font-mono text-[0.72rem] uppercase tracking-[0.26em] text-muted">
               Scroll
             </span>
             <span className="relative h-10 w-px bg-gradient-to-b from-line via-line to-transparent">

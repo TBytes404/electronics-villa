@@ -2,11 +2,12 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 
 import {
   ensureGsapScrollTrigger,
   prefersReducedMotion,
+  scheduleScrollRefresh,
 } from "@/components/engine/GsapRegistry";
 import { useStorefront } from "@/components/storefront/StorefrontContext";
 import type { FilterId } from "@/data/categories";
@@ -36,7 +37,7 @@ const SEQUENCE_STEPS: readonly SequenceStep[] = [
     mediaKey: "galaxy-s26-series",
     filterId: "smartphones",
     ctaLabel: "Browse Smartphones",
-    accent: "#1B64F2",
+    accent: "#7AA8FF",
   },
   {
     id: "seq-bespoke-ai",
@@ -46,7 +47,7 @@ const SEQUENCE_STEPS: readonly SequenceStep[] = [
     mediaKey: "bespoke-ai",
     filterId: "home-appliances",
     ctaLabel: "Browse Home Appliances",
-    accent: "#1B64F2",
+    accent: "#7AA8FF",
   },
   {
     id: "seq-samsung-vision-ai",
@@ -56,7 +57,7 @@ const SEQUENCE_STEPS: readonly SequenceStep[] = [
     mediaKey: "samsung-vision-ai",
     filterId: "tvs",
     ctaLabel: "Browse Televisions",
-    accent: "#6D28D9",
+    accent: "#B49CFF",
   },
 ];
 
@@ -167,6 +168,8 @@ export function HardwareSequence() {
           );
       }
 
+      scheduleScrollRefresh();
+
       return () => {
         tl.kill();
       };
@@ -227,35 +230,57 @@ export function HardwareSequence() {
 
         {/* Bottom-left action beats, kept clear of the baked-in campaign copy */}
         <div className="pointer-events-none absolute inset-0 z-20">
-          {SEQUENCE_STEPS.map((step) => (
+          {SEQUENCE_STEPS.map((step, index) => (
             <div
               key={step.id}
               data-seq-text=""
               className="absolute inset-x-0 bottom-0 flex p-5 sm:p-8 lg:px-12 lg:pb-10"
             >
-              <div className="pointer-events-auto flex flex-wrap items-center gap-x-5 gap-y-3 border border-white/15 bg-background/90 px-4 py-3.5 backdrop-blur-md sm:px-5 sm:py-4">
-                <h2 className="sr-only">{step.name}</h2>
-                <p className="flex items-center gap-3 font-mono text-[0.64rem] font-medium uppercase tracking-[0.24em] text-muted">
-                  <span
-                    aria-hidden="true"
-                    className="inline-block h-[2px] w-7"
-                    style={{ backgroundColor: step.accent }}
-                  />
-                  <span className="tabular-nums text-foreground">
-                    {step.index} / {SEQUENCE_TOTAL}
-                  </span>
-                  <span>{step.eyebrow}</span>
-                </p>
+              <div className="pointer-events-auto flex flex-wrap items-center gap-x-5 gap-y-3 border border-white/15 bg-background/92 px-4 py-3.5 backdrop-blur-md sm:px-5 sm:py-4">
+                <div>
+                  <p className="flex items-center gap-3 font-mono text-[0.72rem] font-medium uppercase tracking-[0.2em] text-muted">
+                    <span
+                      aria-hidden="true"
+                      className="inline-block h-[2px] w-7"
+                      style={{ backgroundColor: step.accent }}
+                    />
+                    <span className="text-accent-text">02 / Highlights</span>
+                    <span className="tabular-nums text-foreground">
+                      {step.index} / {SEQUENCE_TOTAL}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="hidden items-center gap-1.5 sm:flex"
+                    >
+                      {SEQUENCE_STEPS.map((dotStep, dotIndex) => (
+                        <span
+                          key={dotStep.id}
+                          className={
+                            dotIndex === index
+                              ? "block size-1.5 rounded-full bg-accent-text"
+                              : "block size-1.5 rounded-full bg-white/25"
+                          }
+                        />
+                      ))}
+                    </span>
+                  </p>
+                  <h2 className="mt-1.5 text-base font-semibold tracking-[-0.01em] text-foreground sm:text-lg">
+                    {step.name}
+                    <span className="ml-2 font-normal text-muted">
+                      · {step.eyebrow}
+                    </span>
+                  </h2>
+                </div>
 
                 <span
                   aria-hidden="true"
-                  className="hidden h-5 w-px bg-white/20 sm:block"
+                  className="hidden h-9 w-px bg-white/20 sm:block"
                 />
 
                 <a
                   href="#products"
                   onClick={() => filterAndScroll(step.filterId)}
-                  className="group inline-flex min-h-11 items-center gap-3 font-mono text-[0.64rem] font-medium uppercase tracking-[0.18em] text-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                  className="group inline-flex min-h-11 items-center gap-3 font-mono text-[0.72rem] font-medium uppercase tracking-[0.18em] text-foreground transition-colors hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-text"
                 >
                   {step.ctaLabel}
                   <ArrowRight
@@ -266,6 +291,15 @@ export function HardwareSequence() {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Scroll affordance for the pinned theater */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-6 right-12 z-20 hidden items-center gap-2.5 border border-white/15 bg-background/85 px-3.5 py-2 font-mono text-[0.72rem] uppercase tracking-[0.2em] text-foreground backdrop-blur-md xl:flex"
+        >
+          <span>Keep scrolling</span>
+          <ArrowDown className="size-3.5 text-accent-text" />
         </div>
 
         {/* Hairline scroll progress track */}
@@ -302,25 +336,30 @@ export function HardwareSequence() {
                   />
                 </picture>
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 px-5 py-6 sm:px-8 sm:py-8">
+              <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 px-5 py-6 sm:px-8 sm:py-8">
                 <div>
-                  <h2 className="sr-only">{step.name}</h2>
-                  <p className="flex items-center gap-3 font-mono text-[0.6rem] font-medium uppercase tracking-[0.22em] text-muted">
+                  <p className="flex items-center gap-3 font-mono text-[0.72rem] font-medium uppercase tracking-[0.2em] text-muted">
                     <span
                       aria-hidden="true"
                       className="inline-block h-[2px] w-6"
                       style={{ backgroundColor: step.accent }}
                     />
+                    <span className="text-accent-text">02 / Highlights</span>
                     <span className="tabular-nums text-foreground">
                       {step.index} / {SEQUENCE_TOTAL}
                     </span>
-                    <span>{step.eyebrow}</span>
                   </p>
+                  <h2 className="mt-2 text-lg font-semibold tracking-[-0.02em] text-foreground">
+                    {step.name}
+                    <span className="ml-1.5 font-normal text-muted">
+                      · {step.eyebrow}
+                    </span>
+                  </h2>
                 </div>
                 <a
                   href="#products"
                   onClick={() => filterAndScroll(step.filterId)}
-                  className="group inline-flex min-h-11 items-center gap-2 border-b border-white/35 pb-0.5 font-mono text-[0.62rem] font-medium uppercase tracking-[0.18em] text-foreground transition-colors hover:border-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                  className="group inline-flex min-h-11 items-center gap-2 border-b border-white/35 pb-0.5 font-mono text-[0.72rem] font-medium uppercase tracking-[0.18em] text-foreground transition-colors hover:border-accent-text hover:text-accent-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-text"
                 >
                   {step.ctaLabel}
                   <ArrowRight

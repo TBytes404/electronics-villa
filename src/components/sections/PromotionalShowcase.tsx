@@ -87,13 +87,13 @@ function PromoBanner({
           className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-background/95 via-background/45 to-transparent"
         />
 
-        <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-line/70 bg-background/70 px-2.5 py-1 font-mono text-[0.54rem] font-medium uppercase tracking-[0.18em] text-muted backdrop-blur-sm">
+        <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-line/70 bg-background/70 px-2.5 py-1 font-mono text-[0.72rem] font-medium uppercase tracking-[0.18em] text-muted backdrop-blur-sm">
           Samsung Showroom
         </span>
       </div>
 
       <div className="relative z-10 mx-3 -mt-14 flex flex-1 flex-col rounded-panel border border-line/80 bg-background/95 p-5 shadow-[0_18px_50px_rgba(0,0,0,0.32)] backdrop-blur-md sm:mx-5 sm:-mt-20 sm:p-6 lg:p-7">
-        <p className="font-mono text-[0.58rem] font-medium uppercase tracking-[0.22em] text-accent-soft">
+        <p className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.22em] text-accent-text">
           {promo.eyebrow}
         </p>
         <h3 className="mt-3 text-balance text-2xl font-semibold leading-[1.08] tracking-[-0.03em] text-foreground sm:text-3xl">
@@ -108,7 +108,7 @@ function PromoBanner({
             href="#products"
             data-promo-cta={promo.id}
             onClick={() => filterAndScroll(promo.targetFilter)}
-            className="group/cta inline-flex min-h-11 items-center justify-center gap-2 rounded-pill bg-primary px-5 py-2.5 font-mono text-[0.66rem] font-semibold uppercase tracking-[0.16em] text-primary-foreground transition-[background-color,color] duration-200 hover:bg-accent-soft hover:text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft motion-safe:active:scale-[0.98] motion-reduce:transition-none"
+            className="group/cta inline-flex min-h-11 items-center justify-center gap-2 rounded-pill bg-primary px-5 py-2.5 font-mono text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-primary-foreground transition-[background-color,color] duration-200 hover:bg-accent-soft hover:text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft motion-safe:active:scale-[0.98] motion-reduce:transition-none"
           >
             {promo.ctaLabel}
             <ArrowUpRight
@@ -116,7 +116,7 @@ function PromoBanner({
               className="size-3.5 transition-transform duration-200 group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover/cta:translate-x-0 motion-reduce:group-hover/cta:translate-y-0"
             />
           </a>
-          <span className="font-mono text-[0.56rem] uppercase tracking-[0.18em] text-muted">
+          <span className="font-mono text-[0.72rem] uppercase tracking-[0.18em] text-muted">
             Exclusive offers in store
           </span>
         </div>

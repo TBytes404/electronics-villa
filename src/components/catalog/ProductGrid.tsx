@@ -59,7 +59,7 @@ export function ProductGrid({ products, mode }: ProductGridProps) {
       {...(isInitial
         ? {
             whileInView: "visible",
-            viewport: { once: true, amount: 0.15 },
+            viewport: { once: true, amount: 0.02 },
           }
         : { animate: "visible" })}
     >

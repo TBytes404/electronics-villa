@@ -80,12 +80,12 @@ export function StageDock({ slides, activeIndex, onSelect }: StageDockProps) {
                 ) : null}
 
                 <span
-                  className="font-mono text-[0.6rem] tabular-nums tracking-[0.14em] transition-colors"
+                  className="font-mono text-[0.72rem] tabular-nums tracking-[0.14em] transition-colors"
                   style={{ color: isActive ? slide.accentHex : undefined }}
                 >
                   {slide.index}
                 </span>
-                <span className="font-mono text-[0.68rem] font-medium uppercase tracking-[0.18em]">
+                <span className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.18em]">
                   {slide.label}
                 </span>
               </button>

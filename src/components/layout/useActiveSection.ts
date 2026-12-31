@@ -2,14 +2,15 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { OBSERVED_SECTION_IDS } from "@/data/site";
+import { OBSERVED_SECTION_IDS, SECTION_NAV_MAP } from "@/data/site";
 
 export type ActiveSectionId = (typeof OBSERVED_SECTION_IDS)[number];
 
 /**
- * Observes the five primary sections through a narrow band around the
- * upper-middle of the viewport. `promotions` is intentionally excluded so no
- * nav item is active while only that section occupies the reading band.
+ * Observes every chapter through a narrow band around the upper-middle of the
+ * viewport and maps it onto its primary nav item. Non-nav chapters (Home
+ * Appliances, Audio & Computing) keep the Products item highlighted, so the
+ * header never shows a stale or missing active state.
  */
 export function useActiveSection() {
   const [activeId, setActiveId] = useState<ActiveSectionId | null>("home");
@@ -26,11 +27,12 @@ export function useActiveSection() {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          const id = entry.target.id as ActiveSectionId;
+          const navId = SECTION_NAV_MAP[entry.target.id];
+          if (!navId) continue;
           if (entry.isIntersecting) {
-            visible.add(id);
+            visible.add(navId);
           } else {
-            visible.delete(id);
+            visible.delete(navId);
           }
         }
         const next =
@@ -40,7 +42,7 @@ export function useActiveSection() {
       { rootMargin: "-35% 0px -55% 0px", threshold: 0 },
     );
 
-    for (const id of OBSERVED_SECTION_IDS) {
+    for (const id of Object.keys(SECTION_NAV_MAP)) {
       const element = document.getElementById(id);
       if (element) {
         observer.observe(element);

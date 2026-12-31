@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { motion } from "motion/react";
 import { ArrowUpRight, Menu, Search } from "lucide-react";
 
 import { MobileNavDialog } from "@/components/layout/MobileNavDialog";
@@ -93,7 +94,7 @@ export function FloatingPillHeader() {
               <span
                 aria-hidden="true"
                 className={cn(
-                  "inline-flex size-[26px] shrink-0 items-center justify-center font-mono text-[0.58rem] font-bold tracking-[0.06em]",
+                  "inline-flex size-[26px] shrink-0 items-center justify-center font-mono text-[0.72rem] font-bold tracking-[0.06em]",
                   isLight
                     ? "bg-stone-ink text-stone-bg"
                     : "bg-foreground text-background",
@@ -104,7 +105,7 @@ export function FloatingPillHeader() {
             )}
             <span
               className={cn(
-                "truncate font-mono text-[0.65rem] font-semibold uppercase tracking-[0.22em]",
+                "truncate font-mono text-[0.72rem] font-semibold uppercase tracking-[0.22em]",
                 isLight ? "text-stone-ink" : "text-foreground",
               )}
             >
@@ -124,7 +125,7 @@ export function FloatingPillHeader() {
                       aria-current={isActive ? "location" : undefined}
                       onClick={() => setActiveSection(item.sectionId)}
                       className={cn(
-                        "relative inline-flex h-16 items-center font-mono text-[0.62rem] font-medium uppercase tracking-[0.2em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none",
+                        "relative inline-flex h-16 items-center font-mono text-[0.72rem] font-medium uppercase tracking-[0.2em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none",
                         isLight
                           ? isActive
                             ? "text-stone-ink"
@@ -136,9 +137,14 @@ export function FloatingPillHeader() {
                     >
                       {item.label}
                       {isActive ? (
-                        <span
+                        <motion.span
                           aria-hidden="true"
-                          className="absolute inset-x-0 bottom-0 h-[2px] bg-primary"
+                          layoutId="primary-nav-indicator"
+                          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                          className={cn(
+                            "absolute inset-x-0 bottom-0 h-[2px]",
+                            isLight ? "bg-primary" : "bg-accent-text",
+                          )}
                         />
                       ) : null}
                     </a>
@@ -158,10 +164,10 @@ export function FloatingPillHeader() {
               aria-haspopup="dialog"
               onClick={(event) => openSearch(event.currentTarget)}
               className={cn(
-                "inline-flex h-10 items-center gap-2 px-2 font-mono text-[0.6rem] uppercase tracking-[0.18em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none",
+                "inline-flex h-10 items-center gap-2 px-2 font-mono text-[0.72rem] uppercase tracking-[0.18em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none",
                 isLight
                   ? "text-stone-ink hover:text-primary"
-                  : "text-foreground hover:text-white/75",
+                  : "text-foreground hover:text-accent-text",
               )}
             >
               <Search aria-hidden="true" className="size-4" />
@@ -172,10 +178,8 @@ export function FloatingPillHeader() {
               href="#contact"
               onClick={() => setActiveSection("contact")}
               className={cn(
-                "hidden h-9 items-center gap-1.5 px-4 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.18em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none sm:inline-flex",
-                isLight
-                  ? "bg-stone-ink text-stone-bg hover:bg-primary hover:text-white"
-                  : "bg-foreground text-background hover:bg-primary hover:text-white",
+                "btn hidden min-h-9 px-4 py-0 sm:inline-flex",
+                isLight ? "btn-ink" : "btn-solid",
               )}
             >
               Enquire

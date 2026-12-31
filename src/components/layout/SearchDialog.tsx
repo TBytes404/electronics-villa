@@ -15,11 +15,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { productMedia } from "@/data/media";
-import {
-  PRICE_LABEL,
-  products,
-  type Product,
-} from "@/data/products";
+import { products, type Product } from "@/data/products";
 import { getCategoryLabel } from "@/data/categories";
 import { normalizeSearchText, searchProducts } from "@/lib/search";
 
@@ -115,7 +111,7 @@ export function SearchDialog({ onClosed }: SearchDialogProps) {
         >
           <div className="flex items-start justify-between gap-4 border-b border-line/70 px-5 pb-4 pt-5 sm:px-6">
             <div className="min-w-0">
-              <p className="eyebrow text-accent-soft">Product search</p>
+              <p className="eyebrow text-accent-text">Product search</p>
               <DialogTitle className="mt-2 text-xl font-semibold sm:text-2xl">
                 Search products
               </DialogTitle>
@@ -132,7 +128,7 @@ export function SearchDialog({ onClosed }: SearchDialogProps) {
           <div className="border-b border-line/70 px-5 py-4 sm:px-6">
             <label
               htmlFor="search-dialog-input"
-              className="mb-2 block font-mono text-[0.62rem] uppercase tracking-[0.22em] text-muted"
+              className="mb-2 block font-mono text-[0.72rem] uppercase tracking-[0.22em] text-muted"
             >
               Search the catalog
             </label>
@@ -152,7 +148,7 @@ export function SearchDialog({ onClosed }: SearchDialogProps) {
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search products, categories, keywords…"
                 aria-controls="search-dialog-results"
-                className="h-11 w-full rounded-pill border border-line bg-background/70 pl-9 pr-11 text-sm text-foreground outline-none transition-colors placeholder:text-muted/70 focus:border-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft motion-reduce:transition-none"
+                className="h-11 w-full border border-line bg-background/70 pl-9 pr-11 text-sm text-foreground outline-none transition-colors placeholder:text-muted focus:border-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft motion-reduce:transition-none"
               />
               {query ? (
                 <button
@@ -169,7 +165,7 @@ export function SearchDialog({ onClosed }: SearchDialogProps) {
               role="status"
               aria-live="polite"
               aria-atomic="true"
-              className="mt-3 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-muted"
+              className="mt-3 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-muted"
             >
               {countMessage}
             </p>
@@ -197,19 +193,19 @@ export function SearchDialog({ onClosed }: SearchDialogProps) {
                         className="w-14 shrink-0"
                       />
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-medium text-foreground group-hover:text-accent-soft">
+                        <span className="block truncate text-sm font-medium text-foreground group-hover:text-accent-text">
                           {product.name}
                         </span>
-                        <span className="mt-0.5 block font-mono text-[0.58rem] uppercase tracking-[0.16em] text-muted">
+                        <span className="mt-0.5 block font-mono text-[0.72rem] uppercase tracking-[0.16em] text-muted">
                           {getCategoryLabel(product.categoryId)}
                         </span>
-                        <span className="mt-0.5 block font-mono text-[0.58rem] text-muted">
-                          {PRICE_LABEL}
+                        <span className="mt-0.5 block font-mono text-[0.72rem] text-muted">
+                          Ask showroom price
                         </span>
                       </span>
                       <span
                         aria-hidden="true"
-                        className="shrink-0 font-mono text-[0.58rem] uppercase tracking-[0.16em] text-accent-soft opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+                        className="shrink-0 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-accent-text opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
                       >
                         Open →
                       </span>
@@ -229,7 +225,7 @@ export function SearchDialog({ onClosed }: SearchDialogProps) {
                 <button
                   type="button"
                   onClick={handleClearQuery}
-                  className="mt-1 inline-flex h-9 items-center justify-center rounded-pill border border-line px-4 font-mono text-[0.62rem] font-medium uppercase tracking-[0.18em] text-foreground transition-colors hover:border-accent-soft/60 hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-soft motion-reduce:transition-none"
+                  className="mt-1 inline-flex h-9 items-center justify-center border border-line px-4 font-mono text-[0.72rem] font-medium uppercase tracking-[0.18em] text-foreground transition-colors hover:border-accent-text/60 hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text motion-reduce:transition-none"
                 >
                   Clear search
                 </button>
