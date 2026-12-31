@@ -35,8 +35,8 @@ Unanswered questions must remain open rather than being guessed by developers or
 24. Who confirms stock and updates fulfilment?
 25. Invoice generation required?
 26. What are cancellation, return and exchange policies?
-27. Are Pine Labs and Paytm merchant accounts active?
-28. Both at checkout, one fallback, or one selected provider?
+27. Is the Pine Labs merchant account active and are UAT/production credentials available?
+28. Pine Labs is selected as the single checkout provider; confirm the exact Pine Labs product, enabled payment methods and EMI programmes.
 29. Which payment methods and EMI types are required?
 30. Which banks, tenures, product categories and subvention rules apply?
 31. Who reconciles payments and settlements?
@@ -79,15 +79,45 @@ Unanswered questions must remain open rather than being guessed by developers or
 ## Decision log
 | ID | Decision | Status | Why it matters |
 |---|---|---|---|
-| D-01 | Single-brand vs multi-brand | OPEN | Catalogue/navigation |
-| D-02 | Enquiry-led vs transactional | OPEN | Checkout/orders |
-| D-03 | Pincode list vs true geofence | OPEN | Delivery architecture |
-| D-04 | Pine Labs, Paytm or both | OPEN | Payment architecture |
-| D-05 | EMI types/issuers | OPEN | Provider approval |
-| D-06 | Cashback API or manual process | OPEN | Automation scope |
-| D-07 | Warranty provider/terms | OPEN | Add-on sales/claims |
-| D-08 | Delivery area/fees | OPEN | Serviceability data |
-| D-09 | Inventory source of truth | OPEN | Overselling risk |
-| D-10 | AI channels/languages/budget | OPEN | Scope and recurring cost |
-| D-11 | Admin roles/approvals | OPEN | Security and operations |
-| D-12 | Production backend/hosting | OPEN | Static site limitation |
+| D-01 | Single-brand vs multi-brand | DECIDED — Samsung-only single brand | Catalogue/navigation |
+| D-02 | Enquiry-led vs transactional | DECIDED — transactional ecommerce | Checkout/orders |
+| D-03 | Pincode list vs true geofence | DECIDED — pincode allowlist/blocklist only; no GPS/map geofence | Delivery architecture |
+| D-04 | Pine Labs, Paytm or both | DECIDED — Pine Labs only (supersedes earlier "both") | Payment architecture |
+| D-05 | EMI types/issuers | OPEN — via Pine Labs; exact EMI types/issuers TBD after merchant onboarding | Provider approval |
+| D-06 | Cashback API or manual process | DECIDED — Pine Labs cashback API; confirm exact programme, terms and API access | Automation scope |
+| D-07 | Warranty provider/terms | DECIDED — Samsung warranty; confirm official warranty display vs paid add-on, terms and activation process | Add-on sales/claims |
+| D-08 | Delivery area/fees | OPEN — service area near the store; exact pincode list, fees and ETA TBD | Serviceability data |
+| D-09 | Inventory source of truth | DECIDED — admin site is source of truth, plus online-sale automations; define exact automation scope | Overselling risk |
+| D-10 | AI channels/languages/budget | DECIDED — minimal scope; recommend read-only website chat with human handoff | Scope and recurring cost |
+| D-11 | Admin roles/approvals | DECIDED — one admin for now; audit trail still required | Security and operations |
+| D-12 | Production backend/hosting | OPEN — AWS Lightsail is a candidate; confirm runtime, database, persistent storage, backups and secrets | Static site limitation |
+
+## Reference prototype review — `../ElectronicsVilla`
+
+`../ElectronicsVilla` is a functional Next.js Pages Router prototype with a Node/SQLite API, ExcelJS import/export, GSAP/Three.js motion and a static demo snapshot. It is a **reference for commerce/admin interactions and functional scope**, not a visual replacement for the current cinematic storefront unless explicitly chosen.
+
+### Design observations
+- Light glass UI base (`#f8f9fc` surface, `#345bff` accent, Manrope), floating pill header, large editorial type and rounded surfaces.
+- Cinematic dark hero stage ("Beyond Ordinary.") with scroll-driven phone/TV sequence, followed by chapters: categories, product journey, room scenes, shop grid, offers, showroom and finale.
+- Admin is opened through the same dialog/drawer system as shopper flows.
+- Assets use paired light/dark product images, 16 numbered image slots and separate high-resolution artwork sources.
+- Patterns worth borrowing: category tiles, product grid, compare up to four products, variant selector, offer accordion, showroom/map block, WhatsApp enquiry, admin drawer, Excel workflow and day-based activity report.
+- Keep the current project's dark cinematic visual direction for the public site unless a full visual switch is approved.
+
+### Functional gaps to close in this project
+| Requirement | Prototype status | Action for our build |
+|---|---|---|
+| Pine Labs payment | Uses Razorpay only | Build Pine Labs adapter, server verification, webhooks, idempotency and refunds; do not copy Razorpay code |
+| Pincode-only serviceability (D-03) | Allowlist plus optional GPS radius | Disable GPS radius for launch; manage approved pincode list only |
+| Daily traffic | Basic visit/browser/product-view counts for one selected day | Add date range, trends, sources and dashboard |
+| Daily products viewed | Product view log keyed by anonymous browser ID | Define logged-in customer account vs anonymous session; add privacy/consent and retention rules |
+| Cashback offers | Simple per-product cashback plus expiry | Add offer catalogue with terms/eligibility and Pine Labs cashback API mapping |
+| Customer-details popup | No automatic popup; enquiry drawers only | Add configurable popup trigger/frequency |
+| Samsung details on-site | Illustrative seed data, no live feed | Admin-managed catalogue/Excel import; legal/approved source for Samsung specs and images; no redirect |
+| Google profile/login | Google Maps/profile link only; no customer login | Add Google customer sign-in and profile |
+| Warranty | Checkbox enquiry only | Add plans, terms, opt-in, accepted terms version and provider confirmation |
+| Excel import | Full workbook replace with fixed IDs/columns | Add preview, row-level validation/errors and safer update workflow |
+| AI agent | Minimal read-only catalogue chat, no persistence or lead capture | Keep minimal; add consent-based lead handoff and retention policy |
+| Admin | Single password gate and minimal reports | Single admin is acceptable for now (D-11); add audit log and secure sessions |
+| Offer design preview | Simple field editor | Add offer/banner preview before publishing |
+| Hosting/data | Node server plus SQLite | Lightsail is a candidate (D-12); confirm persistent disk/backups, secrets and database choice |

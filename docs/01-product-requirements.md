@@ -59,7 +59,7 @@ Priority is provisional: P0 launch blocker, P1 important, P2 later.
 - FR-PAY-07 (P0): Admin can inspect/reconcile payment status.
 - FR-PAY-08 (P0): Secrets remain server-side.
 
-**Open decision:** “Pine Labs and Paytm” could mean both selectable at checkout, either is acceptable, or each is for a different channel. Confirm before implementation.
+**Decision:** Pine Labs is selected as the single checkout provider (D-04). Paytm is out of scope for now. EMI types/issuers remain open (D-05) pending Pine Labs merchant onboarding.
 
 ### Refunds and cancellations
 - FR-REF-01 (P0): Customer can request cancellation/refund subject to policy.
