@@ -26,7 +26,7 @@ Unanswered questions must remain open rather than being guessed by developers or
 17. Track exact stock, in/out of stock, or showroom availability?
 18. Is there POS/ERP inventory sync?
 19. Who approves imports and price changes?
-20. CSV, XLSX or both? Should import create and update?
+20. CSV, XLSX or both? Should import create and update? (Resolved by D-13: CSV only; confirmed import creates and updates by SKU.)
 
 ## Orders/payments
 21. Guest checkout or customer accounts?
@@ -91,6 +91,7 @@ Unanswered questions must remain open rather than being guessed by developers or
 | D-10 | AI channels/languages/budget | DECIDED — minimal scope; recommend read-only website chat with human handoff | Scope and recurring cost |
 | D-11 | Admin roles/approvals | DECIDED — one admin for now; audit trail still required | Security and operations |
 | D-12 | Production backend/hosting | OPEN — AWS Lightsail is a candidate; confirm runtime, database, persistent storage, backups and secrets | Static site limitation |
+| D-13 | Catalogue bulk import format and behaviour | DECIDED — CSV only with template/export, row validation, SKU-keyed create/update preview, explicit atomic confirmation and import history | Admin operations |
 
 ## Reference prototype review — `../ElectronicsVilla`
 
@@ -101,7 +102,7 @@ Unanswered questions must remain open rather than being guessed by developers or
 - Cinematic dark hero stage ("Beyond Ordinary.") with scroll-driven phone/TV sequence, followed by chapters: categories, product journey, room scenes, shop grid, offers, showroom and finale.
 - Admin is opened through the same dialog/drawer system as shopper flows.
 - Assets use paired light/dark product images, 16 numbered image slots and separate high-resolution artwork sources.
-- Patterns worth borrowing: category tiles, product grid, compare up to four products, variant selector, offer accordion, showroom/map block, WhatsApp enquiry, admin drawer, Excel workflow and day-based activity report.
+- Patterns worth borrowing: category tiles, product grid, compare up to four products, variant selector, offer accordion, showroom/map block, WhatsApp enquiry, admin drawer, bulk import workflow and day-based activity report.
 - Keep the current project's dark cinematic visual direction for the public site unless a full visual switch is approved.
 
 ### Functional gaps to close in this project
@@ -113,10 +114,10 @@ Unanswered questions must remain open rather than being guessed by developers or
 | Daily products viewed | Product view log keyed by anonymous browser ID | Define logged-in customer account vs anonymous session; add privacy/consent and retention rules |
 | Cashback offers | Simple per-product cashback plus expiry | Add offer catalogue with terms/eligibility and Pine Labs cashback API mapping |
 | Customer-details popup | No automatic popup; enquiry drawers only | Add configurable popup trigger/frequency |
-| Samsung details on-site | Illustrative seed data, no live feed | Admin-managed catalogue/Excel import; legal/approved source for Samsung specs and images; no redirect |
+| Samsung details on-site | Illustrative seed data, no live feed | Admin-managed catalogue/CSV import; legal/approved source for Samsung specs and images; no redirect |
 | Google profile/login | Google Maps/profile link only; no customer login | Add Google customer sign-in and profile |
 | Warranty | Checkbox enquiry only | Add plans, terms, opt-in, accepted terms version and provider confirmation |
-| Excel import | Full workbook replace with fixed IDs/columns | Add preview, row-level validation/errors and safer update workflow |
+| Bulk import | Full Excel workbook replace with fixed IDs/columns | CSV import with preview, row-level validation/errors, atomic SKU-based updates and import history (D-13) |
 | AI agent | Minimal read-only catalogue chat, no persistence or lead capture | Keep minimal; add consent-based lead handoff and retention policy |
 | Admin | Single password gate and minimal reports | Single admin is acceptable for now (D-11); add audit log and secure sessions |
 | Offer design preview | Simple field editor | Add offer/banner preview before publishing |

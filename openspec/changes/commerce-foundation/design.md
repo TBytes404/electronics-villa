@@ -6,7 +6,7 @@ The current app is a Next.js 16 App Router frontend exported statically (`next.c
 
 The agreed direction (`docs/01`–`08`, decision log in `docs/07`) is Pine Labs only for later payments, pincode-list-only serviceability, a single admin, and an admin-managed catalogue as source of truth. Phase 1 deliberately stops before payments. Hosting (D-12) is still open with AWS Lightsail as a candidate; this design assumes a Node.js host with a persistent local disk, which any Lightsail-style option provides.
 
-Design mockups (`../ElectronicsVilla`) show useful admin/drawer/Excel interaction patterns but its Razorpay payment code and GPS radius are out of scope.
+Design mockups (`../ElectronicsVilla`) show useful admin/drawer/bulk-import interaction patterns but its Razorpay payment code and GPS radius are out of scope.
 
 ## Goals / Non-Goals
 
@@ -58,11 +58,11 @@ Admin lives under `/admin` with a sign-in page and protected layout: catalogue l
 
 Public storefront pages fetch published products with active published variants from the database at request time (dynamic rendering or short-lived revalidation; admin writes invalidate/revalidate). `src/data/products.ts` remains only as seed data and type/reference material, not runtime truth. Client-side category filter and search operate on the server-provided published list so behaviour matches today. Variant selection drives displayed price: positive selling price + active + in-stock/available shows price and add-to-cart; otherwise "Price on request" or unavailable and no cart action. Product detail dialog keeps its accessible focus management and WhatsApp/email enquiry handoff alongside cart controls.
 
-### 6. Excel import
+### 6. CSV import
 
-Use `exceljs` to generate the template/export and parse uploads server-side. Validation covers MIME/extension and size cap, exact required headers, row-level required fields, integer non-negative prices (rupees in workbook converted to paise), allowed category/status, duplicate SKUs, duplicate product slugs inside one workbook, and consistent product fields across rows sharing a slug. Unknown columns can be rejected or ignored consistently in the template. Valid uploads produce a persisted preview (create/update/no-change diff keyed by SKU, including price/availability/status changes) and an import token; confirmation re-checks token validity/expiry and applies all changes in one SQLite transaction. Existing items absent from the workbook are untouched. Each upload is recorded in `import_jobs`; rejected previews are still logged.
+Use a small RFC 4180-compatible CSV parser/serializer (UTF-8, quoted fields, escaped quotes and embedded newlines) instead of ExcelJS to generate a `.csv` template/export and parse uploads server-side. Validation covers `.csv` extension, MIME type and a 1 MB/5000-row cap, exact required headers, row-level required fields, non-negative rupee prices converted to integer paise, allowed category/status/stock status, duplicate SKUs within the file, SKU ownership by product slug, and consistent product fields across rows sharing a slug. Unknown columns are rejected consistently against the template. Valid uploads produce a persisted preview (create/update/no-change diff keyed by SKU, including product name/price/availability/status changes) and an import token with a 30-minute expiry; confirmation re-checks token validity/expiry and applies all changes in one SQLite transaction. Existing items absent from the file are untouched. Each upload is recorded in `import_jobs` (previewed, rejected or applied); rejected previews are still logged with error counts.
 
-Rationale: better than the reference prototype's full-workbook replace with fixed IDs/columns because it previews, reports row errors and preserves omitted items.
+Rationale: better than the reference prototype's full-workbook replace with fixed IDs/columns because it previews, reports row errors and preserves omitted items, without an Excel dependency.
 
 ### 7. Pincode serviceability
 
@@ -78,7 +78,7 @@ Admin order list returns summary fields only; order detail returns snapshots and
 
 ### 10. Testing and verification
 
-Add a lightweight test setup (Vitest) to run unit/integration tests for DB migrations/repositories, auth/session/rate-limit logic, Excel validation/preview/apply idempotency, pincode validation, cart pricing revalidation and order creation/snapshots, plus route-handler access checks. Use a temporary SQLite file per test. Storefront UI checks are done via `npm run lint` and `npm run build` plus manual scenarios in the specs; no new browser test framework is required for Phase 1.
+Add a lightweight test setup (Vitest) to run unit/integration tests for DB migrations/repositories, auth/session/rate-limit logic, CSV validation/preview/apply idempotency, pincode validation, cart pricing revalidation and order creation/snapshots, plus route-handler access checks. Use a temporary SQLite file per test. Storefront UI checks are done via `npm run lint` and `npm run build` plus manual scenarios in the specs; no new browser test framework is required for Phase 1.
 
 ## Risks / Trade-offs
 
@@ -86,7 +86,7 @@ Add a lightweight test setup (Vitest) to run unit/integration tests for DB migra
 - [SQLite connection growth under Next dev/serverless] → Use a singleton connection and a single long-lived Node server; do not deploy to serverless platforms with ephemeral disks. Revisit DB if traffic or multiple instances appear.
 - [Admin lockout if env password misconfigured] → Provide a CLI helper to generate the hash and document environment setup; fail closed with a clear configuration message.
 - [Existing storefront tests/specs assume 17 static products] → Replace demo count requirement in `product-catalog`; verify filtered/search rendering against published DB data and keep seed migration idempotent.
-- [Excel imports overwrite good data via type/format mistakes] → Reject invalid rows/file before any write, show explicit preview and apply atomically; preserve omitted SKUs.
+- [CSV imports overwrite good data via type/format mistakes] → Reject invalid rows/file before any write, show explicit preview and apply atomically; preserve omitted SKUs.
 - [Price drift between cart and checkout] → Store expected unit price in cart, recalculate server-side and require re-review on mismatch.
 - [Cart stored only in one browser] → Acceptable for guest Phase 1; document behaviour. Customer accounts are a later phase.
 - [Sensitive customer data exposure] → Protect all admin APIs/pages with session checks, limit list payload fields, avoid logging personal data in audit/import records, and document backup handling.
@@ -95,7 +95,7 @@ Add a lightweight test setup (Vitest) to run unit/integration tests for DB migra
 ## Migration Plan
 
 1. Stop publishing static export; configure environment (`DATA_DIR`, admin credential) and run database migrations on deploy.
-2. Run idempotent seed migration from `src/data/products.ts` creating published products with unpriced/unavailable default variants (one per existing variant label where present, otherwise one base variant).
+2. Run idempotent seed migration from `src/data/products.ts` creating published products with unpriced/unavailable default variants (one per existing variant label where present, otherwise one base variant). For demonstrations, run the optional idempotent `npm run db:seed:demo` script to price and stock untouched variants, add demo pincode rules and create sample unpaid order requests without overwriting admin edits.
 3. Deploy Node server; verify storefront still renders products with "Price on request" and enquiry handoff, then admin can sign in and price variants to enable cart ordering.
 4. Rollback: keep the previous static deployment available; no orders are taken until staff prices variants and Phase 2 payments exist.
 

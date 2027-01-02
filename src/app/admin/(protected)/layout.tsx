@@ -9,6 +9,7 @@ export const dynamic = "force-dynamic";
 
 const navItems = [
   { href: "/admin", label: "Catalogue" },
+  { href: "/admin/imports", label: "Import" },
   { href: "/admin/pincodes", label: "Pincodes" },
   { href: "/admin/orders", label: "Orders" },
   { href: "/admin/audit", label: "Audit" },

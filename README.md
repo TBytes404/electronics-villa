@@ -17,7 +17,8 @@ catalogue pricing, pincode serviceability and unpaid order requests.
 ```bash
 npm install
 cp .env.example .env.local
-# Generate a password hash and paste it into ADMIN_PASSWORD_HASH:
+# Generate a password hash and paste it into ADMIN_PASSWORD_HASH
+# (escape each "$" as "\$" so Next.js does not expand it as an env variable):
 npm run admin:hash -- "your-strong-password"
 npm run db:migrate
 ```
@@ -26,6 +27,18 @@ npm run db:migrate
 `./data`), applies ordered migrations and seeds the 17 existing showroom
 products with unpublished-variant pricing ("Price on request"). It is
 idempotent and safe to re-run.
+
+For a ready-to-explore demo database, run:
+
+```bash
+npm run db:seed:demo
+```
+
+This idempotent seed only fills untouched seeded variants with demo prices and
+stock, adds serviceable/manual/blocked demo pincode rules and inserts three
+sample unpaid order requests (references `EV-20270101-DEMO01`–`DEMO03`). It
+never overwrites admin price edits or creates duplicate rules/orders when
+re-run.
 
 ## Environment variables
 
@@ -68,11 +81,17 @@ admin price/catalogue changes appear without rebuilding.
    price (₹), stock status, quantity and active flag, then set the product to
    `published`. Blank or zero selling prices show "Price on request" and cannot
    be added to the storefront cart.
-3. Pincodes: add a six-digit Indian pincode as `serviceable`, `blocked` or
+3. Import (`/admin/imports`): download the CSV template or export the current
+   catalogue, edit it in a spreadsheet and save as UTF-8 `.csv`, then upload it.
+   Validation errors are listed by row/column; a valid file shows a create/
+   update/no-change preview keyed by SKU. Nothing changes until you confirm,
+   and the confirmed import applies atomically. Recent attempts, counts, status
+   and file hashes appear in import history.
+4. Pincodes: add a six-digit Indian pincode as `serviceable`, `blocked` or
    `manual confirmation`. Only serviceable pincodes can submit order requests.
-4. Storefront: choose a priced in-stock variant, add to cart, enter contact and
+5. Storefront: choose a priced in-stock variant, add to cart, enter contact and
    delivery details with explicit consent, and submit an unpaid order request.
-5. Orders: view order requests newest first (search by reference/mobile, filter
+6. Orders: view order requests newest first (search by reference/mobile, filter
    by status), open the order detail and update the follow-up status. Payment
    always remains unpaid in Phase 1; no payment gateway is called.
 
@@ -104,7 +123,9 @@ npm run build
 
 `npm test` runs Vitest against temporary SQLite databases and covers
 migrations/seed idempotency, catalogue validation, auth sessions/throttling,
-pincode rules, server cart pricing and order creation snapshots.
+CSV import validation/preview/apply/rollback, demo seed idempotency, pincode
+rules, server cart pricing, order creation snapshots and an end-to-end Phase 1
+flow.
 
 ## Learn More
 

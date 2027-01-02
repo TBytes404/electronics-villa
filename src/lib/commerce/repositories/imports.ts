@@ -77,3 +77,84 @@ export function listImportJobs(
     };
   });
 }
+
+export function updateImportJob(
+  id: number,
+  input: {
+    status: "previewed" | "applied" | "rejected";
+    summary?: Record<string, unknown>;
+    appliedAt?: string | null;
+  },
+  db: Database.Database = getDb(),
+): void {
+  db.prepare(
+    `UPDATE import_jobs
+        SET status = ?,
+            summary = COALESCE(?, summary),
+            applied_at = COALESCE(?, applied_at)
+      WHERE id = ?`,
+  ).run(
+    input.status,
+    input.summary ? JSON.stringify(input.summary) : null,
+    input.appliedAt ?? null,
+    id,
+  );
+}
+
+export interface ImportPreviewRecord {
+  token: string;
+  fileHash: string;
+  payload: string;
+  expiresAt: string;
+  consumedAt: string | null;
+}
+
+interface ImportPreviewRow {
+  token: string;
+  file_hash: string;
+  payload: string;
+  expires_at: string;
+  consumed_at: string | null;
+}
+
+export function createImportPreview(
+  input: {
+    token: string;
+    fileHash: string;
+    payload: string;
+    expiresAt: string;
+  },
+  db: Database.Database = getDb(),
+): void {
+  db.prepare(
+    `INSERT INTO import_previews (token, file_hash, payload, expires_at)
+     VALUES (?, ?, ?, ?)`,
+  ).run(input.token, input.fileHash, input.payload, input.expiresAt);
+}
+
+export function getImportPreview(
+  token: string,
+  db: Database.Database = getDb(),
+): ImportPreviewRecord | null {
+  const row = db
+    .prepare("SELECT * FROM import_previews WHERE token = ?")
+    .get(token) as ImportPreviewRow | undefined;
+  if (!row) return null;
+  return {
+    token: row.token,
+    fileHash: row.file_hash,
+    payload: row.payload,
+    expiresAt: row.expires_at,
+    consumedAt: row.consumed_at,
+  };
+}
+
+export function markImportPreviewConsumed(
+  token: string,
+  consumedAt: string,
+  db: Database.Database = getDb(),
+): void {
+  db.prepare(
+    "UPDATE import_previews SET consumed_at = ? WHERE token = ? AND consumed_at IS NULL",
+  ).run(consumedAt, token);
+}

@@ -24,7 +24,7 @@ Reviewed as a functional/design reference; see `07-open-questions-and-decisions.
 - Replace its Razorpay checkout flow with the Pine Labs adapter; keep its shopper drawer/checkout UX pattern.
 - It has a pincode allowlist plus optional GPS radius; D-03 requires pincode list only, so disable GPS radius and manage the allowlist. It is not true geofencing.
 - Its admin report shows daily visits, unique browser count and product views keyed by anonymous browser ID for one selected day. Our daily traffic and daily per-customer viewed-products requirements need a proper dashboard, date range, customer identity/consent rules and retention policy.
-- Excel support uses ExcelJS with full-workbook download/re-import and fixed columns/IDs; our bulk-import requirements additionally need preview, row-level validation/errors and safer updates.
+- The prototype's Excel support uses ExcelJS with full-workbook download/re-import and fixed columns/IDs; Phase 1 instead uses CSV with preview, row-level validation/errors and safer SKU-based updates (see Bulk import below).
 - Cashback is only a per-product amount plus offer text/expiry; outcome still needs Pine Labs cashback API integration/verification (D-06) and approved programme terms.
 - Product data, specs and images are illustrative seed data with no Samsung live feed. Showing Samsung product details on-site without redirecting requires an approved admin-managed source/sync and image rights.
 - Warranty is an enquiry checkbox only; D-07 selects Samsung, but plan terms, opt-in, accepted-terms storage and activation confirmation still need definition.
@@ -50,8 +50,8 @@ Verify ownership; confirm name/address/phone/map pin/hours/category; ensure webs
 ## AI enquiry assistant
 Phase one should be read-only against approved catalogue, current offers, delivery rules and FAQs. Use explicit uncertainty/human escalation, lead creation only after consent, rate limits, transcript retention controls and no payment/refund/order mutation tools.
 
-## Bulk import
-Proposed columns (finalise with client): `sku, product_name, brand, category, variant_name, colour, capacity, model_number, mrp, selling_price, stock_status, stock_quantity, image_url, status`. Decide whether stock quantity is authoritative or only availability is shown. Never silently overwrite price/stock.
+## Bulk import (Phase 1 CSV)
+Implemented at `/admin/imports` with a UTF-8 RFC 4180 CSV template and current-catalogue export using columns: `sku, product_slug, product_name, category, variant_name, colour, capacity, model_number, mrp, selling_price, stock_status, stock_quantity, image_reference, status`. Prices are entered in rupees and stored as paise; blank selling price means "Price on request". Uploads are limited to `.csv` files up to 1 MB and 5000 rows. The server validates headers, fields, allowed categories/statuses, duplicate SKUs, SKU ownership and consistent product fields per slug before showing a create/update/no-change preview keyed by SKU. No catalogue write happens until explicit confirmation, which applies all changes in one SQLite transaction, leaves omitted SKUs untouched, is idempotent on re-import and cannot duplicate products/variants. Every attempt (previewed, rejected or applied) records filename, SHA-256 file hash, row counts, summary and timestamps in `import_jobs`; preview tokens expire after 30 minutes. Stock quantity is authoritative when edited in the admin UI/CSV; stock status and quantity are not auto-derived from each other.
 
 ## Hosting/deployment
 D-12 is open with **AWS Lightsail** as a candidate. Confirm domain/DNS, hosting, backend runtime, database, image storage, email/SMS/WhatsApp provider, secrets management, environment separation, backups, monitoring and staff access. GitLab Pages can host static frontend files but not the trusted backend required for payments, persistent orders and admin operations. The `../ElectronicsVilla` prototype uses a Node server with SQLite and persistent storage; that is a reference option, not a final hosting/database decision.
@@ -79,7 +79,7 @@ npm run build
 npm start
 ```
 
-Migrations also run automatically on first database access if the server starts against a fresh `DATA_DIR`. The seed migration creates published products with unpriced, out-of-stock variants ("Price on request"); staff price and publish variants in `/admin` before customers can order.
+Migrations also run automatically on first database access if the server starts against a fresh `DATA_DIR`. The seed migration creates published products with unpriced, out-of-stock variants ("Price on request"); staff price and publish variants in `/admin` before customers can order. Optionally run `npm run db:seed:demo` to idempotently add demo prices/stock to untouched seeded variants, demo pincode rules and three sample unpaid order requests; it preserves existing admin edits and does not duplicate records on re-run.
 
 ### Backup and restore
 

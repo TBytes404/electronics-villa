@@ -2,7 +2,7 @@
 
 ## 1. Server runtime and data layer
 
-- [x] 1.1 Add dependencies for SQLite access, Excel handling, schema input validation and testing; verify `npm install` and `npm run lint` complete successfully.
+- [x] 1.1 Add dependencies for SQLite access, CSV handling, schema input validation and testing; verify `npm install` and `npm run lint` complete successfully.
 - [x] 1.2 Convert `next.config.ts` from static export to a Node server build while keeping basePath/image settings; verify `npm run build` and `npm start` serve the existing home page.
 - [x] 1.3 Add environment configuration for `DATA_DIR` and admin credential placeholders with `.env.example`; verify missing values fail safely and `.env*` secrets remain untracked.
 - [x] 1.4 Implement the SQLite connection singleton with WAL/foreign keys and the ordered migration runner covering products, variants, pincodes, orders, order_items, admin_sessions, audit_log, import_jobs and import_previews; verify `npm run db:migrate` creates the schema on a fresh temp file and is idempotent on re-run.
@@ -27,13 +27,13 @@
 - [x] 3.5 Update product cards and the product detail dialog to show selected variant price/availability, "Price on request" for unpriced variants and disabled cart actions for unavailable/unpriced variants while preserving enquiry and accessible dialog behaviour; verify priced and unpriced/unavailable scenarios in the UI.
 - [x] 3.6 Add catalogue API/domain tests for published-only reads, variant price presentation logic and admin save error responses; verify tests pass and admin price change appears on a fresh storefront load without rebuild.
 
-## 4. Excel catalogue import
+## 4. CSV catalogue import
 
-- [ ] 4.1 Implement `.xlsx` template download and current-catalogue export with documented headers using ExcelJS; verify tests generate both workbooks with expected columns and current rows.
-- [ ] 4.2 Implement upload validation for extension/MIME/size limit, required headers, required fields, allowed categories/statuses, numeric prices, duplicate SKUs and consistent product fields per slug; verify tests reject malformed files/rows without changing catalogue data.
-- [ ] 4.3 Implement preview generation keyed by SKU (create/update/no-change with price/availability/status diffs) and persisted preview token with expiry; verify tests show previews produce no writes and unchanged/re-imported rows are no-ops.
-- [ ] 4.4 Implement atomic confirmed import applying valid creates/updates by SKU while leaving omitted catalogue items intact, and record import job outcomes; verify tests confirm single transaction application, idempotent re-import and rollback on failure.
-- [ ] 4.5 Build admin import UI for template/export download, upload, row-error display, preview confirmation and import history; verify the UI flow creates/updates products and lists recent imports with counts and outcome.
+- [x] 4.1 Implement `.csv` template download and current-catalogue export with documented headers using a built-in RFC 4180 CSV parser/serializer; verify tests generate both files with expected columns and current rows.
+- [x] 4.2 Implement upload validation for extension/MIME/size limit, required headers, required fields, allowed categories/statuses, numeric prices, duplicate SKUs, SKU ownership and consistent product fields per slug; verify tests reject malformed files/rows without changing catalogue data.
+- [x] 4.3 Implement preview generation keyed by SKU (create/update/no-change with price/availability/status diffs) and persisted preview token with expiry; verify tests show previews produce no writes and unchanged/re-imported rows are no-ops.
+- [x] 4.4 Implement atomic confirmed import applying valid creates/updates by SKU while leaving omitted catalogue items intact, and record import job outcomes; verify tests confirm single transaction application, idempotent re-import and rollback on failure.
+- [x] 4.5 Build admin import UI for template/export download, upload, row-error display, preview confirmation and import history; verify the UI flow creates/updates products and lists recent imports with counts and outcome.
 
 ## 5. Pincode serviceability
 
@@ -58,8 +58,9 @@
 ## 8. Integration verification
 
 - [x] 8.1 Run `npm run lint`, `npm run build` and the full automated test suite; verify all pass with zero errors.
-- [ ] 8.2 Exercise the end-to-end Phase 1 flow on a migrated temp database: admin sign-in, price/publish variant, import workbook, add pincode, guest add-to-cart, checkout, admin view/update order; verify storefront shows updated data and order snapshots remain unchanged after later price edits.
+- [x] 8.2 Exercise the end-to-end Phase 1 flow on a migrated temp database: admin sign-in, price/publish variant, import CSV, add pincode, guest add-to-cart, checkout, admin view/update order; verify storefront shows updated data and order snapshots remain unchanged after later price edits.
 - [x] 8.3 Verify unauthenticated access to every admin page/API and confirm no order, customer, audit, draft-catalogue or pincode-rule data leaks; verify production `next start` serves the storefront with DB-backed catalogue.
+- [x] 8.4 Add optional idempotent demo seed (`npm run db:seed:demo`) pricing/stocking untouched seeded variants, adding demo pincode rules and sample unpaid orders; verify re-running preserves admin edits and creates no duplicates.
 
 ## Workflow follow-up
 

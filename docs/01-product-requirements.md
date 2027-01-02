@@ -81,7 +81,7 @@ Priority is provisional: P0 launch blocker, P1 important, P2 later.
 - FR-OFF-07 (P1): Campaign attribution where consent/configuration permits.
 
 ### Bulk product upload
-- FR-IMP-01 (P0): Download documented CSV/XLSX template.
+- FR-IMP-01 (P0): Download documented CSV template.
 - FR-IMP-02 (P0): Import products, variants, SKU, price, availability/stock, categories and image references as agreed.
 - FR-IMP-03 (P0): Validate before changing data.
 - FR-IMP-04 (P0): Preview create/update actions and row-level errors.
