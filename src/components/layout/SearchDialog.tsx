@@ -15,7 +15,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { productMedia } from "@/data/media";
-import { products, type Product } from "@/data/products";
+import type { Product } from "@/data/products";
 import { getCategoryLabel } from "@/data/categories";
 import { normalizeSearchText, searchProducts } from "@/lib/search";
 
@@ -24,7 +24,7 @@ export interface SearchDialogProps {
 }
 
 export function SearchDialog({ onClosed }: SearchDialogProps) {
-  const { overlay, closeSearch, selectSearchResult } = useStorefront();
+  const { overlay, closeSearch, selectSearchResult, products } = useStorefront();
   const open = overlay?.kind === "search";
   const [query, setQuery] = useState("");
   const [wasOpen, setWasOpen] = useState(open);
@@ -49,7 +49,7 @@ export function SearchDialog({ onClosed }: SearchDialogProps) {
 
   const results = useMemo(
     () => searchProducts(products, query),
-    [query],
+    [products, query],
   );
 
   const trimmedQuery = query.trim();

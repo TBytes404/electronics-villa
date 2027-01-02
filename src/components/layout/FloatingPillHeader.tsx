@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
-import { ArrowUpRight, Menu, Search } from "lucide-react";
+import { ArrowUpRight, Menu, Search, ShoppingBag } from "lucide-react";
 
 import { MobileNavDialog } from "@/components/layout/MobileNavDialog";
 import { useActiveSection } from "@/components/layout/useActiveSection";
+import { useCart } from "@/components/cart/CartContext";
 import { useStorefront } from "@/components/storefront/StorefrontContext";
 import { brandMedia, mediaUrl } from "@/data/media";
 import { primaryNav, siteConfig } from "@/data/site";
@@ -20,6 +21,7 @@ import { cn } from "@/lib/utils";
  */
 export function FloatingPillHeader() {
   const { openSearch } = useStorefront();
+  const { openCart, itemCount, ready: cartReady } = useCart();
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
@@ -156,6 +158,35 @@ export function FloatingPillHeader() {
 
           {/* Actions */}
           <div className="flex shrink-0 items-center gap-2 sm:gap-4">
+            <button
+              type="button"
+              data-cart-trigger=""
+              aria-label={
+                cartReady && itemCount > 0
+                  ? `Open cart, ${itemCount} item${itemCount === 1 ? "" : "s"}`
+                  : "Open cart"
+              }
+              aria-haspopup="dialog"
+              onClick={openCart}
+              className={cn(
+                "relative inline-flex h-10 items-center gap-2 px-2 font-mono text-[0.72rem] uppercase tracking-[0.18em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none",
+                isLight
+                  ? "text-stone-ink hover:text-primary"
+                  : "text-foreground hover:text-accent-text",
+              )}
+            >
+              <ShoppingBag aria-hidden="true" className="size-4" />
+              <span className="hidden sm:inline">Cart</span>
+              {cartReady && itemCount > 0 ? (
+                <span
+                  data-cart-count=""
+                  className="inline-flex min-w-4 items-center justify-center bg-accent-soft px-1 font-mono text-[0.62rem] leading-4 text-white"
+                >
+                  {itemCount}
+                </span>
+              ) : null}
+            </button>
+
             <button
               ref={searchButtonRef}
               type="button"

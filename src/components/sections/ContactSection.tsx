@@ -54,13 +54,13 @@ export function ContactSection() {
             <Reveal>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
                 Have a question about a Samsung product or want to check
-                availability? WhatsApp or call our showroom team for expert
-                guidance and the latest offers.
+                availability? Message, call or email our showroom team and
+                we&apos;ll confirm the details.
               </p>
             </Reveal>
 
             <Reveal className="mt-8 grid gap-5 sm:grid-cols-2" delay={0.05}>
-              <div className="rounded-panel border border-line/70 bg-surface/50 p-5 sm:p-6">
+              <div className="border-t border-line/70 pt-5">
                 <h3 className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.22em] text-accent-text">
                   Contact channels
                 </h3>
@@ -81,7 +81,7 @@ export function ContactSection() {
                         className="py-3.5 first:pt-0 last:pb-0"
                       >
                         <div className="flex items-start gap-3">
-                          <span className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-line/80 bg-background/60 text-accent-text">
+                          <span className="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center text-accent-text">
                             <Icon aria-hidden="true" className="size-3.5" />
                           </span>
                           <div className="min-w-0">
@@ -110,8 +110,8 @@ export function ContactSection() {
                 </ul>
               </div>
 
-              <div className="flex flex-col gap-5">
-                <div className="rounded-panel border border-line/70 bg-surface/50 p-5 sm:p-6">
+              <div className="flex flex-col gap-8">
+                <div className="border-t border-line/70 pt-5">
                   <div className="flex items-center gap-2">
                     <Clock
                       aria-hidden="true"
@@ -194,7 +194,7 @@ export function ContactSection() {
                   </p>
                 </div>
 
-                <div className="rounded-panel border border-line/70 bg-surface/50 p-5 sm:p-6">
+                <div className="border-t border-line/70 pt-5">
                   <h3 className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.22em] text-accent-text">
                     Follow our showroom
                   </h3>

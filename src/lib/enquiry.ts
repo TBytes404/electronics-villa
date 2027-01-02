@@ -4,6 +4,7 @@ import { siteConfig } from "@/data/site";
 export interface EnquiryReference {
   productSlug: ProductSlug;
   variantLabel?: string;
+  productName?: string;
 }
 
 /**
@@ -15,7 +16,7 @@ export function buildEnquiryMessage(
   const product = reference
     ? getProductBySlug(reference.productSlug)
     : undefined;
-  const productName = product?.name;
+  const productName = reference?.productName ?? product?.name;
 
   const lines = ["Hello Electronics Villa,"];
 
@@ -60,7 +61,7 @@ export function buildEnquiryMailto(
   const product = reference
     ? getProductBySlug(reference.productSlug)
     : undefined;
-  const productName = product?.name;
+  const productName = reference?.productName ?? product?.name;
 
   const subject = productName
     ? `Product enquiry: ${productName}`

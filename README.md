@@ -1,36 +1,112 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Electronics Villa
 
-## Getting Started
+Samsung Authorised Brand Showroom storefront and Phase 1 commerce foundation:
+a Next.js App Router app backed by SQLite, with a single-administrator portal for
+catalogue pricing, pincode serviceability and unpaid order requests.
 
-First, run the development server:
+## Requirements
+
+- Node.js 22+
+- npm 10+
+- A persistent local disk for the SQLite database (`DATA_DIR`). This app must
+  run as a long-lived Node server (`next start`); it is no longer a static export
+  and is not suited to serverless hosting with ephemeral disks.
+
+## Setup
+
+```bash
+npm install
+cp .env.example .env.local
+# Generate a password hash and paste it into ADMIN_PASSWORD_HASH:
+npm run admin:hash -- "your-strong-password"
+npm run db:migrate
+```
+
+`npm run db:migrate` opens `$DATA_DIR/electronics-villa.sqlite` (default
+`./data`), applies ordered migrations and seeds the 17 existing showroom
+products with unpublished-variant pricing ("Price on request"). It is
+idempotent and safe to re-run.
+
+## Environment variables
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `DATA_DIR` | No (default `./data`) | Directory for the SQLite database file. Relative paths resolve from the project root. |
+| `ADMIN_PASSWORD_HASH` | Production | scrypt hash printed by `npm run admin:hash -- "password"`. Required for admin sign-in in production. |
+| `ADMIN_PASSWORD` | Development only | Plaintext dev fallback; ignored when `NODE_ENV=production`. |
+| `SESSION_LIFETIME_HOURS` | No (default `12`) | Admin session lifetime in hours (capped at 72). |
+| `NEXT_PUBLIC_BASE_PATH` | No | Optional URL base path (kept from the static deployment configuration). |
+
+Missing admin credential configuration fails closed: `/admin` and admin APIs
+show a configuration error and no admin data is exposed. `.env*` files other
+than `.env.example` are git-ignored.
+
+## Run locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit `http://localhost:3000` for the storefront and
+`http://localhost:3000/admin` for the admin portal.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
+
+`next start` serves the storefront and admin APIs from the same Node process.
+Storefront pages read the published catalogue from SQLite on each request, so
+admin price/catalogue changes appear without rebuilding.
+
+## Admin workflow (Phase 1)
+
+1. Sign in at `/admin` with the configured password (rate-limited; audit-logged).
+2. Catalogue: create/edit a product, set at least one variant's SKU, selling
+   price (₹), stock status, quantity and active flag, then set the product to
+   `published`. Blank or zero selling prices show "Price on request" and cannot
+   be added to the storefront cart.
+3. Pincodes: add a six-digit Indian pincode as `serviceable`, `blocked` or
+   `manual confirmation`. Only serviceable pincodes can submit order requests.
+4. Storefront: choose a priced in-stock variant, add to cart, enter contact and
+   delivery details with explicit consent, and submit an unpaid order request.
+5. Orders: view order requests newest first (search by reference/mobile, filter
+   by status), open the order detail and update the follow-up status. Payment
+   always remains unpaid in Phase 1; no payment gateway is called.
+
+## Database backup and restore
+
+SQLite runs in WAL mode at `$DATA_DIR/electronics-villa.sqlite`.
+
+- **Backup (consistent copy):** stop the server or use SQLite's backup command,
+  then copy all database files together:
+  ```bash
+  sqlite3 "$DATA_DIR/electronics-villa.sqlite" ".backup '$DATA_DIR/backup.sqlite'"
+  ```
+  Also copy `electronics-villa.sqlite-wal` and `electronics-villa.sqlite-shm`
+  if copying files directly while the server is running.
+- **Restore:** stop the server, replace `$DATA_DIR/electronics-villa.sqlite`
+  (and remove stale `-wal`/`-shm` files) with the backup, then start the server
+  and run `npm run db:migrate` to confirm the schema is current.
+
+Backups contain customer order contact and delivery details — store them with
+access restricted to showroom staff.
+
+## Tests and checks
+
+```bash
+npm run lint
+npm test
+npm run build
+```
+
+`npm test` runs Vitest against temporary SQLite databases and covers
+migrations/seed idempotency, catalogue validation, auth sessions/throttling,
+pincode rules, server cart pricing and order creation snapshots.
 
 ## Learn More
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Next.js Documentation](https://nextjs.org/docs)
+- [SQLite](https://www.sqlite.org/docs.html)

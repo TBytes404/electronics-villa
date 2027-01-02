@@ -2,32 +2,30 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { MaskReveal } from "@/components/animations/MaskReveal";
 import { Reveal } from "@/components/animations/Reveal";
-import { PRODUCT_CATEGORY_IDS } from "@/data/categories";
-import { products } from "@/data/products";
 import { siteConfig } from "@/data/site";
 
 const ABOUT_PILLARS = [
   {
-    label: "Curated range",
+    label: "Showroom range",
     detail:
-      "Explore the latest Samsung lineup across smartphones, televisions, laptops, audio, wearables and home appliances.",
+      "Samsung smartphones, televisions, laptops, audio, tablets, wearables and home appliances in one showroom.",
   },
   {
-    label: "Expert guidance",
+    label: "In-person help",
     detail:
-      "Talk to our showroom team for straightforward advice and help choosing the right product for your needs.",
+      "Talk to our team about models, finishes, availability and what fits your space.",
   },
   {
-    label: "Exclusive offers",
+    label: "Pricing on request",
     detail:
-      "Ask about current Samsung offers and benefits available at our Samsung Authorised Brand Showroom in Delhi.",
+      "Ask the showroom for current pricing and any Samsung offers running at the time of your visit.",
   },
 ];
 
 const SHOWROOM_FACTS = [
-  { value: String(products.length), label: "Samsung products" },
-  { value: String(PRODUCT_CATEGORY_IDS.length), label: "Categories" },
-  { value: "100%", label: "Authorised Samsung" },
+  { value: "Delhi", label: "Seelampur showroom" },
+  { value: "Tue–Sun", label: "11:00 – 20:30" },
+  { value: "Samsung", label: "Authorised brand showroom" },
 ];
 
 export function AboutSection() {
@@ -51,27 +49,27 @@ export function AboutSection() {
                 id="about-heading"
                 className="max-w-xl text-balance text-section font-semibold text-foreground"
               >
-                Your Samsung showroom in the heart of{" "}
-                <span className="text-accent-text">Delhi</span>.
+                Your Samsung showroom in{" "}
+                <span className="text-accent-text">Seelampur, Delhi</span>.
               </h2>
             </MaskReveal>
             <Reveal>
               <p className="mt-5 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
                 {siteConfig.brandName} is a {siteConfig.showroomLine} in
-                Seelampur, Delhi, bringing the latest Galaxy smartphones, TVs,
-                laptops, appliances and wearables together in one place.
+                Seelampur, Delhi, with Samsung smartphones, TVs, laptops,
+                audio, tablets, appliances and wearables under one roof.
               </p>
 
-              <dl className="mt-8 grid grid-cols-3 gap-px border border-line/70 bg-line/60">
+              <dl className="mt-8 grid grid-cols-1 divide-y divide-line/70 border-y border-line/70 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
                 {SHOWROOM_FACTS.map((fact) => (
                   <div
                     key={fact.label}
-                    className="flex flex-col bg-background px-4 py-4"
+                    className="flex flex-col py-4 sm:px-4 sm:first:pl-0 sm:last:pr-0"
                   >
                     <dt className="order-2 mt-1 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-muted">
                       {fact.label}
                     </dt>
-                    <dd className="order-1 text-2xl font-semibold tracking-[-0.03em] text-foreground sm:text-3xl">
+                    <dd className="order-1 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
                       {fact.value}
                     </dd>
                   </div>
@@ -85,9 +83,9 @@ export function AboutSection() {
             delay={0.08}
           >
             <p className="text-lg leading-relaxed text-foreground/90">
-              From choosing your next Galaxy phone to upgrading your home with
-              Bespoke appliances, our team helps you compare options, understand
-              current offers and make a confident choice.
+              From choosing a Galaxy phone to fitting a Bespoke kitchen, our
+              team helps you compare models, check availability and request
+              pricing on the products you are considering.
             </p>
 
             <ul className="mt-7 divide-y divide-line/70 border-y border-line/70">

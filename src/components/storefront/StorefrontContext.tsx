@@ -3,7 +3,7 @@
 import { createContext, useContext } from "react";
 
 import type { FilterId } from "@/data/categories";
-import type { ProductSlug } from "@/data/products";
+import type { Product, ProductSlug } from "@/data/products";
 import type { EnquiryReference } from "@/lib/enquiry";
 
 export type OverlayState =
@@ -12,6 +12,7 @@ export type OverlayState =
   | null;
 
 export interface StorefrontContextValue {
+  products: readonly Product[];
   activeCategory: FilterId;
   overlay: OverlayState;
   enquiry: EnquiryReference | null;
@@ -22,7 +23,7 @@ export interface StorefrontContextValue {
   openSearch: (opener?: HTMLElement | null) => void;
   closeSearch: () => void;
   selectSearchResult: (slug: ProductSlug) => void;
-  enquire: (slug: ProductSlug, variantLabel?: string) => void;
+  enquire: (slug: ProductSlug, variantLabel?: string, productName?: string) => void;
   clearEnquiry: () => void;
 }
 

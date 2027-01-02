@@ -3,24 +3,23 @@ import type { ProductMediaKey } from "@/data/media";
 
 export const PRICE_LABEL = "Price on request" as const;
 
-export type ProductSlug =
-  | "galaxy-s-series"
-  | "galaxy-z-fold"
-  | "galaxy-z-flip"
-  | "neo-qled"
-  | "oled"
-  | "galaxy-book-pro"
-  | "galaxy-book-360"
-  | "galaxy-tab"
-  | "galaxy-buds"
-  | "q-series-soundbar"
-  | "sound-tower"
-  | "bespoke-4-door-flex-refrigerator"
-  | "bespoke-french-door-refrigerator"
-  | "bespoke-washer-dryer"
-  | "windfree-wall-mount-air-conditioner"
-  | "galaxy-watch"
-  | "galaxy-watch-ultra";
+export type ProductSlug = string;
+
+/** Variant fields exposed to the storefront (server-authoritative). */
+export interface ProductVariantOption {
+  id: number;
+  sku: string;
+  name: string;
+  colour: string | null;
+  capacity: string | null;
+  modelNumber: string | null;
+  mrpPaise: number | null;
+  sellingPricePaise: number | null;
+  stockStatus: "in_stock" | "out_of_stock";
+  active: boolean;
+  purchasable: boolean;
+  priceLabel: string;
+}
 
 export interface Product {
   slug: ProductSlug;
@@ -32,7 +31,8 @@ export interface Product {
   keywords: readonly string[];
   badge?: string;
   variants?: readonly string[];
-  priceLabel: typeof PRICE_LABEL;
+  variantOptions?: readonly ProductVariantOption[];
+  priceLabel: string;
 }
 
 export const products: readonly Product[] = [

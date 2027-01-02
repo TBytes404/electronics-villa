@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowUpRight, MessageCircle, Phone, X } from "lucide-react";
+import { ArrowUpRight, MessageCircle, Phone, ShoppingBag, X } from "lucide-react";
 
+import { useCart } from "@/components/cart/CartContext";
 import { MediaFrame } from "@/components/media/MediaFrame";
 import { useStorefront } from "@/components/storefront/StorefrontContext";
 import {
@@ -16,11 +17,7 @@ import {
 } from "@/components/ui/dialog";
 import { getCategoryLabel } from "@/data/categories";
 import { productMedia } from "@/data/media";
-import {
-  getProductBySlug,
-  PRICE_LABEL,
-  type ProductSlug,
-} from "@/data/products";
+import { PRICE_LABEL, type ProductSlug } from "@/data/products";
 import { siteConfig } from "@/data/site";
 import { buildWhatsAppHref } from "@/lib/enquiry";
 
@@ -29,7 +26,8 @@ export interface ProductDetailDialogProps {
 }
 
 export function ProductDetailDialog({ onClosed }: ProductDetailDialogProps) {
-  const { overlay, closeDetail, enquire } = useStorefront();
+  const { overlay, closeDetail, enquire, products } = useStorefront();
+  const { addItem, openCart } = useCart();
   const detailOverlay = overlay?.kind === "detail" ? overlay : null;
   const open = detailOverlay !== null;
   const openSlug = detailOverlay?.slug ?? null;
@@ -38,13 +36,17 @@ export function ProductDetailDialog({ onClosed }: ProductDetailDialogProps) {
   const [renderedSlug, setRenderedSlug] = useState<ProductSlug | null>(
     openSlug,
   );
-  const [selectedVariant, setSelectedVariant] = useState<string | null>(null);
+  const [selectedVariantId, setSelectedVariantId] = useState<number | null>(
+    null,
+  );
+  const [cartMessage, setCartMessage] = useState<string | null>(null);
   const lastOpenerRef = useRef<HTMLElement | null>(null);
   const enquiringRef = useRef(false);
 
   if (openSlug && openSlug !== renderedSlug) {
     setRenderedSlug(openSlug);
-    setSelectedVariant(null);
+    setSelectedVariantId(null);
+    setCartMessage(null);
   }
 
   useEffect(() => {
@@ -54,7 +56,29 @@ export function ProductDetailDialog({ onClosed }: ProductDetailDialogProps) {
   }, [openSlug, openOpener]);
 
   const displayedSlug = openSlug ?? renderedSlug;
-  const product = displayedSlug ? getProductBySlug(displayedSlug) : undefined;
+  const product = displayedSlug
+    ? products.find((item) => item.slug === displayedSlug)
+    : undefined;
+  const variantOptions = product?.variantOptions ?? [];
+  const selectedVariant =
+    variantOptions.find((variant) => variant.id === selectedVariantId) ??
+    variantOptions[0] ??
+    null;
+
+  const selectedPriceLabel = selectedVariant
+    ? selectedVariant.priceLabel
+    : (product?.priceLabel ?? PRICE_LABEL);
+
+  const availabilityNote = !selectedVariant
+    ? "No active options are available right now. Contact the showroom for details."
+    : selectedVariant.purchasable
+      ? "In stock — available to order online."
+      : selectedVariant.sellingPricePaise === null ||
+          selectedVariant.sellingPricePaise <= 0
+        ? "Price on request — online ordering opens once the showroom publishes a price."
+        : selectedVariant.stockStatus === "out_of_stock"
+          ? "Currently unavailable for online ordering."
+          : "This option is not available to order online.";
 
   const handleOpenChange = useCallback(
     (nextOpen: boolean) => {
@@ -87,7 +111,23 @@ export function ProductDetailDialog({ onClosed }: ProductDetailDialogProps) {
   function handleEnquire() {
     if (!product) return;
     enquiringRef.current = true;
-    enquire(product.slug, selectedVariant ?? undefined);
+    enquire(
+      product.slug,
+      selectedVariant?.name ?? undefined,
+      product.name,
+    );
+  }
+
+  function handleAddToCart() {
+    if (!product || !selectedVariant) return;
+    const result = addItem(product, selectedVariant, 1);
+    if (!result.ok) {
+      setCartMessage(result.message ?? "Could not add this option to your cart.");
+      return;
+    }
+    setCartMessage(null);
+    closeDetail();
+    openCart();
   }
 
   return (
@@ -96,7 +136,8 @@ export function ProductDetailDialog({ onClosed }: ProductDetailDialogProps) {
       onOpenChange={handleOpenChange}
       onOpenChangeComplete={(nextOpen) => {
         if (!nextOpen) {
-          setSelectedVariant(null);
+          setSelectedVariantId(null);
+          setCartMessage(null);
           onClosed();
         }
       }}
@@ -149,40 +190,56 @@ export function ProductDetailDialog({ onClosed }: ProductDetailDialogProps) {
                       {product.name}
                     </DialogTitle>
 
-                    <p className="mt-4 font-mono text-sm uppercase tracking-[0.12em] text-foreground">
-                      {product.priceLabel ?? PRICE_LABEL}
+                    <p
+                      data-variant-price=""
+                      className="mt-4 font-mono text-sm uppercase tracking-[0.12em] text-foreground"
+                    >
+                      {selectedPriceLabel}
                     </p>
 
                     <DialogDescription className="mt-4 text-sm leading-relaxed text-muted">
                       {product.description}
                     </DialogDescription>
 
-                    {product.variants && product.variants.length > 0 ? (
+                    {variantOptions.length > 0 ? (
                       <fieldset className="mt-6 border-t border-line/70 pt-5">
                         <legend className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.22em] text-muted">
                           Choose your option
                         </legend>
-                        <p className="mt-1.5 text-xs leading-relaxed text-muted">
-                          Tell us your preferred finish or size and we&apos;ll
-                          include it in your enquiry.
+                        <p
+                          data-variant-availability=""
+                          className="mt-1.5 text-xs leading-relaxed text-muted"
+                        >
+                          {availabilityNote}
                         </p>
                         <div className="mt-3 flex flex-wrap gap-2">
-                          {product.variants.map((variant) => (
+                          {variantOptions.map((variant) => (
                             <label
-                              key={variant}
+                              key={variant.id}
                               className="cursor-pointer"
-                              data-variant-option={variant}
+                              data-variant-option={variant.name}
+                              data-variant-sku={variant.sku}
+                              data-variant-purchasable={
+                                variant.purchasable ? "true" : "false"
+                              }
                             >
                               <input
                                 type="radio"
                                 name={`variant-${product.slug}`}
-                                value={variant}
-                                checked={selectedVariant === variant}
-                                onChange={() => setSelectedVariant(variant)}
+                                value={variant.id}
+                                checked={selectedVariant?.id === variant.id}
+                                onChange={() => {
+                                  setSelectedVariantId(variant.id);
+                                  setCartMessage(null);
+                                }}
                                 className="peer sr-only"
                               />
-                              <span className="inline-flex min-h-9 items-center justify-center border border-line bg-background/50 px-3.5 py-1.5 font-mono text-[0.72rem] font-medium uppercase tracking-[0.14em] text-muted transition-colors hover:border-accent-soft/40 hover:text-foreground peer-checked:border-accent-soft peer-checked:bg-elevated peer-checked:text-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-soft motion-reduce:transition-none">
-                                {variant}
+                              <span className="inline-flex min-h-9 flex-col items-start justify-center border border-line bg-background/50 px-3.5 py-1.5 font-mono text-[0.72rem] font-medium uppercase tracking-[0.14em] text-muted transition-colors hover:border-accent-soft/40 hover:text-foreground peer-checked:border-accent-soft peer-checked:bg-elevated peer-checked:text-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-soft motion-reduce:transition-none">
+                                <span>{variant.name}</span>
+                                <span className="mt-0.5 text-[0.62rem] tracking-[0.1em] text-muted">
+                                  {variant.priceLabel}
+                                  {variant.purchasable ? "" : " · unavailable"}
+                                </span>
                               </span>
                             </label>
                           ))}
@@ -191,19 +248,42 @@ export function ProductDetailDialog({ onClosed }: ProductDetailDialogProps) {
                     ) : null}
 
                     <div className="mt-7 flex flex-col gap-3 border-t border-line/70 pt-5">
-                      <a
-                        href={buildWhatsAppHref({
-                          productSlug: product.slug,
-                          variantLabel: selectedVariant ?? undefined,
-                        })}
-                        target="_blank"
-                        rel="noreferrer"
-                        data-product-whatsapp=""
-                        className="btn btn-whatsapp w-full sm:w-auto sm:self-start"
-                      >
-                        <MessageCircle aria-hidden="true" className="size-4" />
-                        Ask price on WhatsApp
-                      </a>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <button
+                          type="button"
+                          disabled={!selectedVariant?.purchasable}
+                          onClick={handleAddToCart}
+                          data-add-to-cart={product.slug}
+                          className="btn btn-solid w-full disabled:cursor-not-allowed disabled:opacity-45 sm:w-auto"
+                        >
+                          <ShoppingBag aria-hidden="true" className="size-4" />
+                          {selectedVariant?.purchasable
+                            ? "Add to cart"
+                            : "Not available to order"}
+                        </button>
+                        <a
+                          href={buildWhatsAppHref({
+                            productSlug: product.slug,
+                            productName: product.name,
+                            variantLabel: selectedVariant?.name,
+                          })}
+                          target="_blank"
+                          rel="noreferrer"
+                          data-product-whatsapp=""
+                          className="btn btn-whatsapp"
+                        >
+                          <MessageCircle aria-hidden="true" className="size-4" />
+                          Ask price on WhatsApp
+                        </a>
+                      </div>
+                      {cartMessage ? (
+                        <p
+                          role="status"
+                          className="text-xs leading-relaxed text-amber-200"
+                        >
+                          {cartMessage}
+                        </p>
+                      ) : null}
                       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
                         <a
                           href={siteConfig.phoneHref}
@@ -231,8 +311,8 @@ export function ProductDetailDialog({ onClosed }: ProductDetailDialogProps) {
 
                     <p className="mt-5 text-xs leading-relaxed text-muted">
                       WhatsApp opens with this product
-                      {selectedVariant ? ` (${selectedVariant})` : ""} and your
-                      message pre-filled — you choose when to send. Showroom
+                      {selectedVariant ? ` (${selectedVariant.name})` : ""} and
+                      your message pre-filled — you choose when to send. Showroom
                       pricing, availability and current Samsung offers are
                       confirmed by our team.
                     </p>

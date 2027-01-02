@@ -416,6 +416,28 @@
     }
   }
 
+  /* Cart / checkout: right-side panel wide enough for forms */
+  .dialog-popup--cart {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    width: min(100vw, 34rem);
+    height: 100dvh;
+    max-height: none;
+    border-top: 0;
+    border-right: 0;
+    border-bottom: 0;
+    border-radius: 0;
+    transform: translateX(0);
+  }
+
+  .dialog-popup--cart[data-starting-style],
+  .dialog-popup--cart[data-ending-style] {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+
   /* Mobile drawer: right-side panel */
   .dialog-popup--drawer {
     top: 0;

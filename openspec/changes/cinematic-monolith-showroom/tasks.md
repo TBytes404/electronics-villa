@@ -30,12 +30,12 @@
 
 ## Phase 4 — Open Gallery Catalog & Editorial Reset
 
-- [ ] 4.1 Redesign `CategoryShowcase`, `ProductShowcase`, and `ProductCard` from repetitive rounded bordered boxes into **open hairline gallery tiles / flush edge-to-edge thumbnails** while preserving all search, filtering, detail dialogs, and enquiry handoffs.
-- [ ] 4.2 Refine `AboutSection`, `ContactSection`, and `SiteFooter` with bold architectural typography, sharp hairlines, and honest retail copy (zero invented metrics or filler slogans).
+- [x] 4.1 Redesign `CategoryShowcase`, `ProductShowcase`, and `ProductCard` from repetitive rounded bordered boxes into **open hairline gallery tiles / flush edge-to-edge thumbnails** while preserving all search, filtering, detail dialogs, and enquiry handoffs.
+- [x] 4.2 Refine `AboutSection`, `ContactSection`, and `SiteFooter` with bold architectural typography, sharp hairlines, and honest retail copy (zero invented metrics or filler slogans).
 
 ## Phase 5 — Final Verification & Production Audit
 
-- [ ] 5.1 Run `npm run lint` and `npm run build` cleanly.
+- [x] 5.1 Run `npm run lint` and `npm run build` cleanly.
 - [ ] 5.2 Audit real production build metrics (LCP, CLS, INP, image bytes, JS chunk weight) in browser DevTools/Lighthouse across desktop and simulated mobile.
 - [ ] 5.3 Verify all 4 breakpoints (`1440px`, `1280px`, `768px`, `390px`), `prefers-reduced-motion: reduce`, `<noscript>`, keyboard flows, and touch swipe.
 - [ ] 5.4 Run final 10-point Noqode anti-AI-slop visual review and update `public/images/README.md`.

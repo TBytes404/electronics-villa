@@ -55,3 +55,37 @@ Proposed columns (finalise with client): `sku, product_name, brand, category, va
 
 ## Hosting/deployment
 D-12 is open with **AWS Lightsail** as a candidate. Confirm domain/DNS, hosting, backend runtime, database, image storage, email/SMS/WhatsApp provider, secrets management, environment separation, backups, monitoring and staff access. GitLab Pages can host static frontend files but not the trusted backend required for payments, persistent orders and admin operations. The `../ElectronicsVilla` prototype uses a Node server with SQLite and persistent storage; that is a reference option, not a final hosting/database decision.
+
+## Phase 1 operations — Node server and SQLite
+
+The storefront and admin portal now run as a long-lived Node.js server (Next.js `next build` / `next start`), not a static export. Host on a persistent-disk Node host (for example AWS Lightsail, per D-12) and do not deploy to serverless platforms with ephemeral storage.
+
+### Environment
+
+- `DATA_DIR` — directory holding `electronics-villa.sqlite`; defaults to `./data` relative to the project root. Ensure the service user can read/write this directory.
+- `ADMIN_PASSWORD_HASH` — scrypt hash produced by `npm run admin:hash -- "password"`. Required in production; the admin portal fails closed with a configuration error when missing.
+- `ADMIN_PASSWORD` — development-only fallback, ignored when `NODE_ENV=production`.
+- `SESSION_LIFETIME_HOURS` — admin session lifetime, default 12, maximum 72.
+- `NEXT_PUBLIC_BASE_PATH` — optional base path, preserved from the static configuration.
+
+Keep `.env.local` (and any environment secret) untracked; `.env.example` documents the placeholders.
+
+### Migrations and startup
+
+```bash
+npm install
+npm run db:migrate   # idempotent; creates schema and seeds 17 showroom products
+npm run build
+npm start
+```
+
+Migrations also run automatically on first database access if the server starts against a fresh `DATA_DIR`. The seed migration creates published products with unpriced, out-of-stock variants ("Price on request"); staff price and publish variants in `/admin` before customers can order.
+
+### Backup and restore
+
+The SQLite database uses WAL mode with foreign keys enabled.
+
+- Online/consistent backup: `sqlite3 "$DATA_DIR/electronics-villa.sqlite" ".backup '$DATA_DIR/backup.sqlite'"` and copy the backup file offline. If copying the live files directly, include `electronics-villa.sqlite`, `-wal` and `-shm` together while writes are paused.
+- Restore: stop the server, replace `$DATA_DIR/electronics-villa.sqlite` with the backup and remove stale `-wal`/`-shm` files, start the server and run `npm run db:migrate`.
+- Backups contain customer contact and delivery details from unpaid order requests; restrict access and set a retention schedule before production orders are accepted.
+- Rollback to the pre-commerce static site is possible because Phase 1 changes no payment credentials; no orders should be treated as paid until Phase 2 adds Pine Labs.

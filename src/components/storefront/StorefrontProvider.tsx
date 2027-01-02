@@ -3,6 +3,8 @@
 import { useCallback, useMemo, useRef, useState, type ReactNode } from "react";
 
 import { MotionProvider } from "@/components/animations/MotionProvider";
+import { CartDialog } from "@/components/cart/CartDialog";
+import { CartProvider } from "@/components/cart/CartContext";
 import { ProductDetailDialog } from "@/components/catalog/ProductDetailDialog";
 import { SearchDialog } from "@/components/layout/SearchDialog";
 import {
@@ -11,14 +13,15 @@ import {
   type StorefrontContextValue,
 } from "@/components/storefront/StorefrontContext";
 import type { FilterId } from "@/data/categories";
-import type { ProductSlug } from "@/data/products";
+import type { Product, ProductSlug } from "@/data/products";
 import type { EnquiryReference } from "@/lib/enquiry";
 
 export interface StorefrontProviderProps {
+  products: readonly Product[];
   children: ReactNode;
 }
 
-export function StorefrontProvider({ children }: StorefrontProviderProps) {
+export function StorefrontProvider({ products, children }: StorefrontProviderProps) {
   const [activeCategory, setActiveCategory] = useState<FilterId>("all");
   const [overlay, setOverlay] = useState<OverlayState>(null);
   const [enquiry, setEnquiry] = useState<EnquiryReference | null>(null);
@@ -71,14 +74,18 @@ export function StorefrontProvider({ children }: StorefrontProviderProps) {
     }
   }, []);
 
-  const enquire = useCallback((slug: ProductSlug, variantLabel?: string) => {
-    setEnquiry({
-      productSlug: slug,
-      ...(variantLabel ? { variantLabel } : {}),
-    });
-    pendingContactScrollRef.current = true;
-    setOverlay(null);
-  }, []);
+  const enquire = useCallback(
+    (slug: ProductSlug, variantLabel?: string, productName?: string) => {
+      setEnquiry({
+        productSlug: slug,
+        ...(variantLabel ? { variantLabel } : {}),
+        ...(productName ? { productName } : {}),
+      });
+      pendingContactScrollRef.current = true;
+      setOverlay(null);
+    },
+    [],
+  );
 
   const clearEnquiry = useCallback(() => {
     setEnquiry(null);
@@ -102,6 +109,7 @@ export function StorefrontProvider({ children }: StorefrontProviderProps) {
 
   const value = useMemo<StorefrontContextValue>(
     () => ({
+      products,
       activeCategory,
       overlay,
       enquiry,
@@ -116,6 +124,7 @@ export function StorefrontProvider({ children }: StorefrontProviderProps) {
       clearEnquiry,
     }),
     [
+      products,
       activeCategory,
       overlay,
       enquiry,
@@ -133,11 +142,14 @@ export function StorefrontProvider({ children }: StorefrontProviderProps) {
 
   return (
     <StorefrontContext.Provider value={value}>
-      <MotionProvider>
-        {children}
-        <SearchDialog onClosed={handleSearchClosed} />
-        <ProductDetailDialog onClosed={handleDetailClosed} />
-      </MotionProvider>
+      <CartProvider>
+        <MotionProvider>
+          {children}
+          <SearchDialog onClosed={handleSearchClosed} />
+          <ProductDetailDialog onClosed={handleDetailClosed} />
+          <CartDialog />
+        </MotionProvider>
+      </CartProvider>
     </StorefrontContext.Provider>
   );
 }

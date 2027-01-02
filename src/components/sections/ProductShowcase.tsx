@@ -11,14 +11,14 @@ import {
   ProductGrid,
   type ProductGridMode,
 } from "@/components/catalog/ProductGrid";
+import { PincodeChecker } from "@/components/commerce/PincodeChecker";
 import { useStorefront } from "@/components/storefront/StorefrontContext";
-import { getProductsByCategory, products } from "@/data/products";
 import { siteConfig } from "@/data/site";
 import { buildWhatsAppHref } from "@/lib/enquiry";
 import { EASE } from "@/lib/motion";
 
 export function ProductShowcase() {
-  const { activeCategory } = useStorefront();
+  const { activeCategory, products } = useStorefront();
   const [trackedCategory, setTrackedCategory] = useState(activeCategory);
   const [gridMode, setGridMode] = useState<ProductGridMode>("initial");
 
@@ -29,7 +29,10 @@ export function ProductShowcase() {
     setGridMode("quick");
   }
 
-  const visibleProducts = getProductsByCategory(activeCategory);
+  const visibleProducts =
+    activeCategory === "all"
+      ? products
+      : products.filter((product) => product.categoryId === activeCategory);
 
   return (
     <section
@@ -51,13 +54,14 @@ export function ProductShowcase() {
               id="products-heading"
               className="max-w-2xl text-balance text-section font-semibold text-foreground"
             >
-              Explore Samsung Products
+              The full showroom catalog
             </h2>
           </MaskReveal>
 
           <div className="flex shrink-0 flex-col gap-3 md:items-end md:pb-1">
             <p className="max-w-sm text-sm leading-relaxed text-muted sm:text-base">
-              Discover technology designed around your life.
+              Filter the showroom range by category, then open any product for
+              details and a pre-filled enquiry.
             </p>
             <p
               role="status"
@@ -72,14 +76,19 @@ export function ProductShowcase() {
           </div>
         </div>
 
-        {/* Sticky filter bar — horizontal snap row on mobile, wrapping row on desktop */}
-        <div className="sticky top-16 z-30 -mx-5 mt-7 border-y border-line/60 bg-background/92 backdrop-blur-md sm:-mx-8 lg:mx-0 lg:border-x">
-          <div className="flex items-center py-2 lg:px-3">
+        {/* Sticky hairline filter index — horizontal scroll on mobile, wrapping on desktop */}
+        <div className="sticky top-16 z-30 -mx-5 mt-7 border-y border-line/70 bg-background/95 backdrop-blur-md sm:-mx-8 lg:mx-0">
+          <div className="flex items-center py-2">
             <CatalogFilter />
           </div>
         </div>
 
-        <div className="mt-7">
+        <div className="mt-6 max-w-xl border border-line/70 bg-surface/40 p-4 sm:p-5">
+          <p className="eyebrow">Delivery serviceability</p>
+          <PincodeChecker className="mt-3" inputId="showcase-pincode" />
+        </div>
+
+        <div className="mt-10">
           <motion.div
             layout
             transition={{ duration: 0.35, ease: EASE }}
@@ -92,7 +101,7 @@ export function ProductShowcase() {
           </motion.div>
         </div>
 
-        <Reveal className="mt-12 flex flex-col gap-5 border border-line/70 bg-surface/60 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <Reveal className="mt-14 flex flex-col gap-5 border-t border-line/70 pt-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="eyebrow">Need a hand?</p>
             <h3 className="mt-3 text-xl font-semibold tracking-[-0.02em] text-foreground sm:text-2xl">
@@ -100,7 +109,7 @@ export function ProductShowcase() {
             </h3>
             <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted">
               Tell us what you&apos;re looking for — our showroom team will
-              confirm availability, showroom pricing and current offers.
+              confirm availability and showroom pricing.
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">

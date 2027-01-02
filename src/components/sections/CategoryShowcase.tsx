@@ -7,7 +7,6 @@ import {
   StaggerContainer,
   StaggerItem,
 } from "@/components/animations/StaggerContainer";
-import { useSpotlight } from "@/components/animations/usePointerEffects";
 import { MediaFrame } from "@/components/media/MediaFrame";
 import { useStorefront } from "@/components/storefront/StorefrontContext";
 import {
@@ -29,6 +28,10 @@ const BENTO_SPANS = [
 const MEDIA_HOVER_CLASS =
   "transition-transform duration-500 ease-out group-hover:scale-[1.04] group-focus-visible:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-focus-visible:scale-100";
 
+/**
+ * Open gallery category tile: flush edge-to-edge photograph with a hairline
+ * caption rail. No outer card frame, no border box, no pointer spotlight.
+ */
 function CategoryCard({
   item,
   index,
@@ -37,51 +40,40 @@ function CategoryCard({
   index: number;
 }) {
   const { filterAndScroll } = useStorefront();
-  const spotlightRef = useSpotlight<HTMLAnchorElement>();
 
   return (
     <a
-      ref={spotlightRef}
       href="#products"
       data-category-card={item.id}
       onClick={() => filterAndScroll(item.filterId)}
-      className="group relative flex h-full flex-col rounded-panel border border-line/70 bg-surface p-3 outline-none transition-[border-color,background-color,box-shadow,transform] duration-300 hover:border-accent-soft/35 hover:bg-elevated/60 hover:shadow-[0_18px_50px_rgba(0,0,0,0.35)] focus-visible:border-accent-soft/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-soft motion-safe:hover:-translate-y-1 motion-safe:focus-visible:-translate-y-1 motion-reduce:transform-none motion-reduce:transition-none"
+      className="group block h-full outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
     >
-      <span
-        aria-hidden="true"
-        className="spotlight-overlay overflow-hidden rounded-panel"
-      />
-
-      <span className="relative block">
+      <span className="relative block overflow-hidden bg-surface">
         <MediaFrame
           slot={productMedia[item.mediaKey]}
           aspect="product"
           sizes="(min-width: 1024px) 50vw, (min-width: 640px) 46vw, 92vw"
+          className="rounded-none border-0"
           imageClassName={MEDIA_HOVER_CLASS}
           placeholderClassName={MEDIA_HOVER_CLASS}
         />
-        <span
-          aria-hidden="true"
-          className="absolute left-3 top-3 hidden font-mono text-[0.72rem] font-medium uppercase tracking-[0.2em] text-muted sm:block"
-        >
-          {String(index + 1).padStart(2, "0")}
-        </span>
       </span>
 
-      <span className="relative mt-4 flex flex-1 flex-col px-1 pb-1">
-        <span className="flex items-center justify-between gap-3 font-mono text-[0.72rem] uppercase tracking-[0.2em] text-accent-text">
-          <span>Category</span>
+      <span className="mt-4 flex flex-1 flex-col border-t border-line/70 pt-3">
+        <span className="flex items-center justify-between gap-3 font-mono text-[0.72rem] uppercase tracking-[0.2em]">
+          <span className="text-accent-text">Category</span>
           <span className="text-muted">
-            {String(index + 1).padStart(2, "0")} / 06
+            {String(index + 1).padStart(2, "0")} /{" "}
+            {String(categoryShowcase.length).padStart(2, "0")}
           </span>
         </span>
-        <h3 className="mt-2 text-xl font-medium tracking-[-0.02em] text-foreground transition-colors duration-200 group-hover:text-accent-text group-focus-visible:text-accent-text motion-reduce:transition-none sm:text-2xl">
+        <h3 className="mt-2 text-xl font-semibold tracking-[-0.02em] text-foreground transition-colors duration-200 group-hover:text-accent-text group-focus-visible:text-accent-text motion-reduce:transition-none sm:text-2xl">
           {item.name}
         </h3>
-        <span className="mt-2 block text-sm leading-relaxed text-muted">
+        <span className="mt-1.5 block text-sm leading-relaxed text-muted">
           {item.cue}
         </span>
-        <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[0.72rem] font-medium uppercase tracking-[0.18em] text-accent-text">
+        <span className="mt-3 inline-flex items-center gap-1.5 font-mono text-[0.72rem] font-medium uppercase tracking-[0.18em] text-foreground/80 transition-colors duration-200 group-hover:text-accent-text group-focus-visible:text-accent-text motion-reduce:transition-none">
           {item.ctaLabel}
           <ArrowUpRight
             aria-hidden="true"
@@ -104,7 +96,7 @@ export function CategoryShowcase() {
         <Reveal className="max-w-3xl">
           <p className="eyebrow">
             <span aria-hidden="true" className="h-px w-6 bg-line" />
-            01 / Brands
+            01 / Categories
           </p>
           <h2
             id="brands-heading"
@@ -113,13 +105,13 @@ export function CategoryShowcase() {
             Shop by category
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-            Explore Samsung smartphones, televisions, laptops, audio, tablets
-            and home appliances, each curated for everyday life.
+            Smartphones, televisions, laptops, audio, tablets, wearables and
+            home appliances — pick a category to filter the catalog.
           </p>
         </Reveal>
 
         <StaggerContainer
-          className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-12 lg:gap-6"
+          className="mt-10 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:mt-12 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-14"
           stagger={0.06}
         >
           {categoryShowcase.map((item, index) => (

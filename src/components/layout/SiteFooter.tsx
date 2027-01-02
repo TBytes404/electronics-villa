@@ -123,7 +123,7 @@ export function SiteFooter({ year }: SiteFooterProps) {
               ) : (
                 <span
                   aria-hidden="true"
-                  className="inline-flex size-9 items-center justify-center rounded-full border border-accent-text/40 bg-surface font-mono text-[0.72rem] font-semibold text-accent-text"
+                  className="inline-flex size-9 items-center justify-center border border-accent-text/40 bg-surface font-mono text-[0.72rem] font-semibold text-accent-text"
                 >
                   EV
                 </span>
@@ -135,12 +135,12 @@ export function SiteFooter({ year }: SiteFooterProps) {
             <p className="mt-4 text-sm leading-relaxed text-muted">
               {siteConfig.footerTagline}
             </p>
-            <p className="mt-5 rounded-panel border border-line/70 bg-surface/60 p-3.5 text-xs leading-relaxed text-muted">
+            <div className="mt-5 border-t border-line/70 pt-3.5 text-xs leading-relaxed text-muted">
               <span className="mb-1 block font-mono text-[0.72rem] font-medium uppercase tracking-[0.18em] text-accent-text">
                 {siteConfig.showroomLine}
               </span>
               {siteConfig.showroomPromise}
-            </p>
+            </div>
           </div>
 
           <nav aria-label="Footer primary">

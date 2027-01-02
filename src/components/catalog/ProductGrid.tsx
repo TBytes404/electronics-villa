@@ -53,7 +53,7 @@ export function ProductGrid({ products, mode }: ProductGridProps) {
 
   return (
     <motion.ul
-      className="grid grid-cols-1 gap-5 min-[440px]:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-8"
+      className="grid grid-cols-1 gap-x-5 gap-y-10 min-[440px]:grid-cols-2 sm:gap-x-6 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-12"
       variants={isInitial ? initialGridVariants : quickGridVariants}
       initial="hidden"
       {...(isInitial

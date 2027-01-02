@@ -38,7 +38,7 @@ export function CatalogFilter() {
                   aria-hidden="true"
                   layoutId="active-category-indicator"
                   transition={{ duration: DURATION.fast, ease: EASE }}
-                  className="absolute inset-0 -z-10 border border-accent-text/40 bg-elevated"
+                  className="absolute inset-x-0 bottom-0 -z-10 h-[2px] bg-accent-text"
                 />
               ) : null}
               <span className="relative z-10">{filter.label}</span>

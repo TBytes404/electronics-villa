@@ -5,7 +5,7 @@ import { Check, Copy, Mail, MessageCircle, Phone, X } from "lucide-react";
 
 import { useStorefront } from "@/components/storefront/StorefrontContext";
 import { getCategoryLabel } from "@/data/categories";
-import { getProductBySlug, PRICE_LABEL } from "@/data/products";
+import { getProductBySlug } from "@/data/products";
 import { siteConfig } from "@/data/site";
 import {
   buildEnquiryMailto,
@@ -14,7 +14,7 @@ import {
 } from "@/lib/enquiry";
 
 export function ContactEnquiry() {
-  const { enquiry, clearEnquiry } = useStorefront();
+  const { enquiry, clearEnquiry, products } = useStorefront();
   const [copied, setCopied] = useState(false);
   const copiedTimerRef = useRef<number | null>(null);
 
@@ -26,7 +26,10 @@ export function ContactEnquiry() {
     };
   }, []);
 
-  const product = enquiry ? getProductBySlug(enquiry.productSlug) : undefined;
+  const product = enquiry
+    ? (products.find((item) => item.slug === enquiry.productSlug) ??
+      getProductBySlug(enquiry.productSlug))
+    : undefined;
   const message = buildEnquiryMessage(enquiry);
   const mailtoHref = buildEnquiryMailto(enquiry);
   const whatsappHref = buildWhatsAppHref(enquiry);
@@ -47,13 +50,8 @@ export function ContactEnquiry() {
   return (
     <div
       id="contact-enquiry"
-      className="relative overflow-hidden rounded-panel border border-line/80 bg-surface p-5 shadow-[0_24px_70px_rgba(0,0,0,0.28)] sm:p-7"
+      className="relative border-t border-line/80 bg-surface/60 p-5 sm:p-7"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-20 -top-24 size-56 rounded-full bg-primary/10 blur-3xl"
-      />
-
       <div className="relative">
         <p className="eyebrow">
           <span aria-hidden="true" className="h-px w-5 bg-line" />
@@ -68,7 +66,7 @@ export function ContactEnquiry() {
         role="status"
         aria-live="polite"
         aria-atomic="true"
-        className="relative mt-5 rounded-card border border-line/70 bg-background/60 p-4 sm:p-5"
+        className="relative mt-5 border border-line/70 bg-background/60 p-4 sm:p-5"
       >
         {product ? (
           <>
@@ -100,7 +98,7 @@ export function ContactEnquiry() {
                   {enquiry.variantLabel}
                 </span>
               ) : (
-                PRICE_LABEL
+                product.priceLabel
               )}
             </p>
           </>
@@ -115,7 +113,7 @@ export function ContactEnquiry() {
       </div>
 
       {/* Message preview shared by every channel */}
-      <div className="relative mt-4 border border-line/70 bg-background/40 p-4">
+      <div className="relative mt-4 border-t border-line/70 pt-4">
         <p className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.2em] text-muted">
           Message preview
         </p>
